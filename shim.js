@@ -53,8 +53,9 @@ function coll(c){
       async delete(){lastW[c+'/'+id]=Date.now();const {error}=await sb.from('docs').delete().eq('col',c).eq('id',String(id));if(error)throw error}}}
   };return api}
 
-function importBtn(){
-  if(localStorage.getItem('aderiz_imp_v1')||document.getElementById('impb'))return;
+async function importBtn(){
+  if(document.getElementById('impb'))return;
+  try{const {count,error}=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','cuaderno');if(!error&&count>0)return}catch(e){}
   const b=document.createElement('button');b.id='impb';b.textContent='⬆ Importar datos';
   b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99998;background:#7b1e3a;color:#fff;border:0;border-radius:22px;padding:12px 18px;font:600 15px system-ui;box-shadow:0 2px 10px #0004';
   const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.style.display='none';
