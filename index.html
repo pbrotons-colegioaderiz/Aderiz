@@ -956,6 +956,9 @@ body:not(.x) #app .card h3{font:700 12px 'JetBrains Mono',ui-monospace,monospace
 #app .card.empty{border:1px dashed #cdaa62;background:var(--s1)}
 #app .it.sel{box-shadow:inset 3px 0 #cdaa62;background:var(--ac2)}
 #app .it:hover{background:var(--s1)}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)!important}.split>*{min-width:0}.tool{flex-wrap:wrap}.tool input,.tool select{min-width:0;max-width:100%}}
+#app .card .sw,#app .row2 .sw{max-width:100%;overflow-x:auto;scrollbar-width:none}#app .card .sw::-webkit-scrollbar,#app .row2 .sw::-webkit-scrollbar{display:none}#app .sw button{flex:none}
+#app{overflow-x:clip}
 @media(max-width:700px){#pghd{margin:8px 10px 2px;padding:10px 14px}#pghd h1{font-size:17px}#pghd span{display:none}}
 </style></head><body>
 <header class="top">
