@@ -3549,7 +3549,9 @@ async function load(id){if(DATA[id])return DATA[id];let d=null;try{const o=await
 const timers={};
 function save(id){clearTimeout(timers[id]);timers[id]=setTimeout(async()=>{try{const o=await dbo();if(o)await o.collection('primaria').doc(id).set(clone(DATA[id]))}catch(e){}updHdr()},700)}
 async function setMode(m){ST.mode=m;localStorage.setItem('et_mode',m);paintBtn();if(m==='pri'||m==='all')await openPrim();else closePrim()}
-function segEl(){const d=E('div',{class:'etseg'});[['pri','Primaria'],['sec','Secundaria'],['all','Juntas']].forEach(([m,l])=>d.append(E('button',{class:ST.mode===m?'on':'',onclick:()=>{if(ST.mode===m&&m==='sec')return;if(m==='pri')ST.view='sub';if(m==='all')ST.view='all';setMode(m)}},l)));return d}
+function segEl(){const d=E('div',{class:'etseg',role:'group','aria-label':'Etapas'});const P=ST.mode==='pri'||ST.mode==='all',S=ST.mode==='sec'||ST.mode==='all';
+  const go=(p,s)=>{const m=p&&s?'all':p?'pri':'sec';if(m===ST.mode)return;ST.view=m==='all'?'all':m==='pri'?'sub':ST.view;setMode(m)};
+  [['Primaria',P,()=>go(!P,S)],['Secundaria',S,()=>go(P,!S)]].forEach(([l,on,fn])=>{const bt=E('button',{class:on?'on':'','aria-pressed':on?'true':'false',title:on?'Pulsa para quitarla de la vista':'Pulsa para añadirla a la vista',onclick:()=>{if(on&&P!==S&&!(P&&S)){return}fn()}},(P&&S?'✓ ':'')+l);d.append(bt)});return d}
 function paintBtn(){const b=$('#etb');if(!b)return;b.replaceChildren(...segEl().children)}
 function menu(ev){let m=$('#etm');if(m){m.remove();return}
   m=E('div',{id:'etm'});
