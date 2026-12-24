@@ -47,10 +47,25 @@ function coll(c){
       async get(){const {data}=await sb.from('docs').select('id,data').eq('col',c).eq('id',String(id)).maybeSingle();return data?{id:data.id,exists:true,data:()=>data.data}:{id:String(id),exists:false,data:()=>undefined}},
       async delete(){lastW[c+'/'+id]=Date.now();const {error}=await sb.from('docs').delete().eq('col',c).eq('id',String(id));if(error)throw error}}}
   };return api}
+
+function importBtn(){
+  if(localStorage.getItem('aderiz_imp_v1')||document.getElementById('impb'))return;
+  const b=document.createElement('button');b.id='impb';b.textContent='⬆ Importar datos';
+  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99998;background:#7b1e3a;color:#fff;border:0;border-radius:22px;padding:12px 18px;font:600 15px system-ui;box-shadow:0 2px 10px #0004';
+  const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.style.display='none';
+  b.onclick=()=>f.click();
+  f.onchange=async()=>{try{const file=f.files[0];if(!file)return;b.textContent='Importando…';b.disabled=true;
+    const seed=JSON.parse(await file.text());let n=0;
+    for(const c of Object.keys(seed)){const rows=Object.entries(seed[c]).map(([id,data])=>({col:c,id,data,updated_at:new Date().toISOString()}));
+      for(let i=0;i<rows.length;i+=20){const {error}=await sb.from('docs').upsert(rows.slice(i,i+20));if(error)throw error;n+=Math.min(20,rows.length-i)}}
+    localStorage.setItem('aderiz_imp_v1','1');alert('✓ Importados '+n+' datos. La app se va a recargar.');location.reload()}
+    catch(e){b.disabled=false;b.textContent='⬆ Importar datos';alert('No se pudo importar: '+(e.message||e))}};
+  document.body.appendChild(b);document.body.appendChild(f);
+}
 const DB={collection:coll};
 const DLS={async save({filename,data}){const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000);return{ok:true}}};
 window.claude={use:async function(n){
-  if(n==='db'){await ensureSession();return DB}
+  if(n==='db'){await ensureSession();importBtn();return DB}
   if(n==='downloads')return DLS;
   if(window.__gmcp&&n==='mcp')return window.__gmcp;
   throw new Error('no disponible: '+n)}};
