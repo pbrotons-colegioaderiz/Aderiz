@@ -4010,4 +4010,13 @@ S.card=function(){
 const st=document.createElement('style');st.textContent=`.nv-n{padding:12px 16px;margin-bottom:12px;border-left:5px solid #cdaa62}.nv-nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.nv-ni{border-top:1px solid var(--bd);margin-top:8px;padding-top:8px;font-size:13px}.nv-nd small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--mut);margin-top:6px}.nv-a{background:#e8f3ea;border-radius:6px;padding:4px 8px;margin-top:2px}.nv-b{background:#f7e9e9;border-radius:6px;padding:4px 8px;margin-top:2px;text-decoration:line-through;opacity:.8}`;document.head.append(st);
 setTimeout(()=>S.check(false),6000);
 })();
+/* ---- Tipografía OpenDyslexic ---- */
+(function(){
+try{if(!FONTS.some(f=>f[0]==='dys'))FONTS.splice(1,0,['dys','OpenDyslexic','OpenDyslexic,"Comic Sans MS",sans-serif','','Pensada para facilitar la lectura (dislexia)'])}catch(e){return}
+if(!document.getElementById('dyscss')){const s=document.createElement('style');s.id='dyscss';s.textContent=`html.dys body,html.dys body *:not(svg):not(path):not(i){font-family:OpenDyslexic,"Comic Sans MS",sans-serif!important;letter-spacing:0!important}html.dys body{line-height:1.55}html.dys body{font-size:.88em}html.dys .tabs button,html.dys .etseg button,html.dys .btn{font-size:12.5px!important;letter-spacing:0!important}html.dys .brand h1,html.dys #ptx{letter-spacing:0!important}html.dys .top small,html.dys #ptx,html.dys #ppc,html.dys .flab,html.dys label{font-family:OpenDyslexic,sans-serif!important}`;document.head.append(s)}
+const base=applyLook;
+applyLook=function(){base.apply(this,arguments);const on=LOOK.f==='dys';document.documentElement.classList.toggle('dys',on);
+  if(on&&!document.getElementById('gf-dys')){['400','700'].forEach(w=>{const l=document.createElement('link');l.id=w==='400'?'gf-dys':'gf-dys'+w;l.rel='stylesheet';l.href='https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/'+w+'.css';document.head.append(l)})}};
+try{applyLook()}catch(e){}
+})();
 </script></body></html>
