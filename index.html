@@ -994,7 +994,12 @@ html.dk #pal .pbox,html.dk #impm>div,html.dk #neem>.card{background:var(--card)!
 html.dk .pgr,html.dk .pgrow,html.dk .tmh{border-color:var(--bd)!important}html.dk .pgc:not(.tm){background:var(--s1)!important;color:var(--tx)}html.dk .pgc.er{background:transparent!important}
 html.dk .hoy .hs{background:linear-gradient(90deg,var(--s1),var(--card))}
 html.dk .hoy .hb.now{background:linear-gradient(90deg,rgba(205,170,98,.22),rgba(205,170,98,.04))}
-#palb,#palb:hover{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;box-shadow:none!important;gap:0!important;display:grid!important;place-items:center;font-size:0!important}#palb::after,#palb::before{content:none!important;display:none!important}#palb svg{width:19px!important;height:19px!important;stroke-width:1.8!important;stroke-linejoin:round}@media(max-width:700px){#palb,#palb:hover{width:34px!important}}
+#palb,#palb:hover{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;box-shadow:none!important;gap:0!important;display:grid!important;place-items:center;font-size:0!important}#palb::after,#palb::before{content:none!important;display:none!important}#palb svg{width:19px!important;height:19px!important;stroke-width:1.8!important;stroke-linejoin:round}@media(max-width:700px){#palb,#palb:hover{width:34px!important}}#pomo>.card>div:first-child>*:not(button),#rt>.card>div:first-child>*:not(button),#wcalc .cmh>b,#wcalc .cmh>b *{color:#fff!important}#pomo>.card>div:first-child button,#rt>.card>div:first-child button,#wcalc .cmh button{color:var(--ac)!important}
+#wcalc .cmh{display:flex;align-items:center;gap:6px;padding:6px 10px;background:linear-gradient(115deg,var(--ac),var(--ac-d));color:#fff;font-size:13px;font-weight:600;letter-spacing:.2px}
+#wcalc .cmh b{flex:1;display:flex;align-items:center;gap:6px;font-size:13px!important}
+#wcalc .cmh button{background:#fff!important;border:1px solid #d9d2ce!important;border-radius:8px;padding:0 8px;height:26px;font-weight:700;cursor:pointer}
+html.dk #wcalc .cmh{background:linear-gradient(115deg,var(--ac),var(--ac-d))}
+
 #wdock>a{box-sizing:border-box;height:38px!important;min-width:36px!important;width:36px;padding:0 7px!important;font-size:12px!important;gap:4px!important;border-width:2px!important}#wdock>a svg{width:18px;height:18px}#wdock>a:hover{filter:brightness(.97);transform:translateY(-1px)}
 @media(max-width:700px){#pghd{margin:8px 10px 2px;padding:10px 14px}#pghd h1{font-size:17px}#pghd span{display:none}}
 </style></head><body>
@@ -4113,5 +4118,14 @@ render=function(){base.apply(this,arguments);try{
   const d=new Date(TODAY+'T12:00:00');const ds=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}).replace('.','');
   h.innerHTML='<div><small>'+t[0].toUpperCase()+'</small><h1>'+t[1]+'</h1></div><span>'+ds+'</span>';
 }catch(e){}};
+})();
+
+;(function(){const o=window.caRender;if(typeof o!=='function')return;
+window.caRender=function(){o();const w=document.getElementById('wcalc');if(!w||w.querySelector('.cmh'))return;
+const k=[...w.children];if(k.length<3)return;const cl=k[0].querySelector('button');
+const h=el('div',{class:'cmh'},el('b',{},'Calculadora'),el('button',{title:'Minimizar',onclick:cl?cl.onclick:null},'–'));
+h.querySelector('b').insertAdjacentHTML('afterbegin','<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg>');
+const bd=el('div',{style:'padding:10px 12px'});bd.append(k[1],k[2]);k[0].remove();
+w.append(h,bd);w.style.padding='0';w.style.overflow='hidden';w.style.width='270px';w.style.borderRadius='10px';w.style.boxShadow='0 6px 20px -8px rgba(40,10,20,.35)'}
 })();
 </script></body></html>
