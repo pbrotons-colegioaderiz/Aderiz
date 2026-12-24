@@ -959,6 +959,42 @@ body:not(.x) #app .card h3{font:700 12px 'JetBrains Mono',ui-monospace,monospace
 @media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)!important}.split>*{min-width:0}.tool{flex-wrap:wrap}.tool input,.tool select{min-width:0;max-width:100%}}
 #app .card .sw,#app .row2 .sw{max-width:100%;overflow-x:auto;scrollbar-width:none}#app .card .sw::-webkit-scrollbar,#app .row2 .sw::-webkit-scrollbar{display:none}#app .sw button{flex:none}
 #app{overflow-x:clip}
+/* ---- Modo oscuro completo ---- */
+html.dk input,html.dk select,html.dk textarea{background:var(--s1)!important;color:var(--tx)!important;border-color:var(--bd)!important;color-scheme:dark}
+html.dk input::placeholder,html.dk textarea::placeholder{color:var(--mut)!important;opacity:1}
+html.dk select:disabled,html.dk input:disabled{opacity:.55}
+html.dk option{background:var(--card);color:var(--tx)}
+html.dk input[type=checkbox],html.dk input[type=radio]{accent-color:#cdaa62}
+html.dk input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.85)}
+html.dk .subbar,html.dk .subbar.on,html.dk #sub{background:var(--w)!important;border-color:var(--bd)!important}
+html.dk .sw button.on,html.dk #filt .sw button.on{background:var(--ac2)!important;color:#fff!important;box-shadow:0 0 0 1px #cdaa62 inset}
+html.dk .sw button{color:var(--mut)}html.dk .sw button.on{color:#fff!important}
+html.dk #nav button.on,html.dk #nav button.on *{color:#fff!important}
+html.dk #nav button{color:#b9b0b4}
+html.dk .gbt th,html.dk .gbt td{border-color:#33333a!important}
+html.dk .gbt td,html.dk .gbt td *:not(.gc[class*=lv]):not(.fail){color:var(--tx)}
+html.dk #app .gbt td select,html.dk #app .gbt td input{background:transparent!important;color:var(--tx)!important;border-color:transparent!important}
+html.dk #app .gbt td.gcell select{color:var(--tx)!important;opacity:1}
+html.dk .gbt .sticky{background:var(--w)!important;color:var(--tx)!important}html.dk .gbt thead .sticky{background:var(--s1)!important}
+html.dk .gbt tbody tr:hover td{background:rgba(255,255,255,.04)}
+html.dk .mh{background:var(--s2)!important;color:#e7b7c5!important;border-color:var(--bd)!important}
+html.dk .it{border-color:var(--bd)!important}html.dk .dl{background:var(--s2)!important;color:var(--tx)!important;border-color:var(--bd)!important}
+html.dk .btn:not(.pri):not(.sm.pri){background:var(--s1);color:var(--tx);border-color:var(--bd)}
+html.dk .pnew,html.dk .btn.pri{color:#fff!important}
+html.dk .pdot,html.dk .tag{box-shadow:none}
+html.dk [style*="dashed"]{border-color:#5a4a50!important}
+html.dk .btn[style*="dashed"],html.dk button[style*="dashed"]{background:transparent!important;color:var(--mut)!important}
+html.dk .nv-st button.on{background:var(--ac2);color:#fff;border-color:#cdaa62}
+html.dk .nv-st button{background:var(--s1);color:var(--tx)}
+html.dk .nv-ch button{background:var(--s1);color:var(--tx)}html.dk .nv-ch button.on{background:#ece8ea;color:#18181b}
+html.dk .nv-a{background:#1f3a29}html.dk .nv-b{background:#442629}
+html.dk .nv-c{background:var(--card)}html.dk .nv-m{background:var(--ac2)}
+html.dk .card.empty{background:var(--s1);color:var(--mut)}
+html.dk #pal .pbox,html.dk #impm>div,html.dk #neem>.card{background:var(--card)!important;color:var(--tx)}
+html.dk .pgr,html.dk .pgrow,html.dk .tmh{border-color:var(--bd)!important}html.dk .pgc:not(.tm){background:var(--s1)!important;color:var(--tx)}html.dk .pgc.er{background:transparent!important}
+html.dk .hoy .hs{background:linear-gradient(90deg,var(--s1),var(--card))}
+html.dk .hoy .hb.now{background:linear-gradient(90deg,rgba(205,170,98,.22),rgba(205,170,98,.04))}
+#palb,#palb:hover{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;box-shadow:none!important;gap:0!important;display:grid!important;place-items:center;font-size:0!important}#palb::after{content:""!important}
 #wdock>a{box-sizing:border-box;height:38px!important;min-width:36px!important;width:36px;padding:0 7px!important;font-size:12px!important;gap:4px!important;border-width:2px!important}#wdock>a svg{width:18px;height:18px}#wdock>a:hover{filter:brightness(.97);transform:translateY(-1px)}
 @media(max-width:700px){#pghd{margin:8px 10px 2px;padding:10px 14px}#pghd h1{font-size:17px}#pghd span{display:none}}
 </style></head><body>
