@@ -994,9 +994,9 @@ html.dk #pal .pbox,html.dk #impm>div,html.dk #neem>.card{background:var(--card)!
 html.dk .pgr,html.dk .pgrow,html.dk .tmh{border-color:var(--bd)!important}html.dk .pgc:not(.tm){background:var(--s1)!important;color:var(--tx)}html.dk .pgc.er{background:transparent!important}
 html.dk .hoy .hs{background:linear-gradient(90deg,var(--s1),var(--card))}
 html.dk .hoy .hb.now{background:linear-gradient(90deg,rgba(205,170,98,.22),rgba(205,170,98,.04))}
-#palb,#palb:hover{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;box-shadow:none!important;gap:0!important;display:grid!important;place-items:center;font-size:0!important}#palb::after,#palb::before{content:none!important;display:none!important}#palb svg{width:19px!important;height:19px!important;stroke-width:1.8!important;stroke-linejoin:round}@media(max-width:700px){#palb,#palb:hover{width:34px!important}}#pomo>.card>div:first-child>*:not(button),#rt>.card>div:first-child>*:not(button),#wcalc .cmh>b,#wcalc .cmh>b *{color:#fff!important}#pomo>.card>div:first-child button,#rt>.card>div:first-child button,#wcalc .cmh button{color:var(--ac)!important}
+#palb,#palb:hover{width:38px!important;height:38px!important;min-width:0!important;padding:0!important;border-radius:10px!important;box-shadow:none!important;gap:0!important;display:grid!important;place-items:center;font-size:0!important}#palb::after,#palb::before{content:none!important;display:none!important}#palb svg{width:19px!important;height:19px!important;stroke-width:1.8!important;stroke-linejoin:round}@media(max-width:700px){#palb,#palb:hover{width:34px!important}}:is(#pomo,#rt,#wam)>.card>div:first-child :not(button):not(button *),#wcalc .cmh>b,#wcalc .cmh>b *{color:#fff!important}:is(#pomo,#rt,#wam)>.card>div:first-child button,#wcalc .cmh button{color:var(--ac)!important}@media(max-width:700px){.top h1{font-size:16px!important;letter-spacing:1px!important;white-space:nowrap}.top small{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}#wcalc{transform:scale(.84);transform-origin:bottom right;width:320px!important}
 #wcalc .cmh{display:flex;align-items:center;gap:6px;padding:6px 10px;background:linear-gradient(115deg,var(--ac),var(--ac-d));color:#fff;font-size:13px;font-weight:600;letter-spacing:.2px}
-#wcalc .cmh b{flex:1;display:flex;align-items:center;gap:6px;font-size:13px!important}
+#wcalc .cmh b{flex:1;display:flex;align-items:center;gap:6px;font-size:15px!important}
 #wcalc .cmh button{background:#fff!important;border:1px solid #d9d2ce!important;border-radius:8px;padding:0 8px;height:26px;font-weight:700;cursor:pointer}
 html.dk #wcalc .cmh{background:linear-gradient(115deg,var(--ac),var(--ac-d))}
 
@@ -4126,6 +4126,8 @@ const k=[...w.children];if(k.length<3)return;const cl=k[0].querySelector('button
 const h=el('div',{class:'cmh'},el('b',{},'Calculadora'),el('button',{title:'Minimizar',onclick:cl?cl.onclick:null},'–'));
 h.querySelector('b').insertAdjacentHTML('afterbegin','<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg>');
 const bd=el('div',{style:'padding:10px 12px'});bd.append(k[1],k[2]);k[0].remove();
-w.append(h,bd);w.style.padding='0';w.style.overflow='hidden';w.style.width='270px';w.style.borderRadius='10px';w.style.boxShadow='0 6px 20px -8px rgba(40,10,20,.35)'}
+w.append(h,bd);w.style.padding='0';w.style.overflow='hidden';w.style.borderRadius='10px';w.style.boxShadow='0 6px 20px -8px rgba(40,10,20,.35)'}
 })();
+
+;(function(){const h=document.querySelector('.top h1');if(h)h.textContent='Colegio Adériz';try{document.title='Colegio Adériz'}catch(e){}})();
 </script></body></html>
