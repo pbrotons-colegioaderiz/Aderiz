@@ -14,7 +14,7 @@ function ensureSession(){
     if(s&&(s.user.email||'').toLowerCase()===OWNER){res(s);return}
     if(s)await sb.auth.signOut();
     const o=document.createElement('div');o.id='lg';
-    o.innerHTML='<div class="c"><h1>Adériz</h1><p>Entra con tu correo del colegio. Te enviaremos un enlace para acceder, sin contraseña.</p><input id="lgm" type="email" autocomplete="email" placeholder="pbrotons@colegioaderiz.com" value="'+OWNER+'"><button id="lgb">Enviarme el enlace</button><div class="e" id="lge"></div><div class="s">Después de enviarlo, abre el correo en este mismo dispositivo y pulsa el enlace.</div></div>';
+    o.innerHTML='<div class="c"><h1>Adériz</h1><p>Entra con tu correo del colegio. Te enviaremos un enlace para acceder, sin contraseña.</p><input id="lgm" type="email" autocomplete="email" placeholder="pbrotons@colegioaderiz.com" value="'+OWNER+'"><input id="lgp" type="password" autocomplete="current-password" placeholder="Contraseña"><button id="lgq">Entrar con contraseña</button><button id="lgb" style="background:#fff;color:#7b1e3a;border:1px solid #7b1e3a;margin-top:8px">Enviarme el enlace por correo</button><div class="e" id="lge"></div><div class="s">Después de enviarlo, abre el correo en este mismo dispositivo y pulsa el enlace.</div></div>';
     document.body.appendChild(o);
     const btn=o.querySelector('#lgb'),err=o.querySelector('#lge'),inp=o.querySelector('#lgm');
     btn.onclick=async()=>{const em=inp.value.trim().toLowerCase();err.style.color='#b3261e';err.textContent='';
@@ -24,6 +24,11 @@ function ensureSession(){
       btn.disabled=false;btn.textContent='Enviarme el enlace';
       if(error){err.textContent='No se pudo enviar: '+error.message;return}
       err.style.color='#2d7a3e';err.textContent='✓ Enlace enviado. Revisa tu correo y púlsalo.'};
+    const bq=o.querySelector('#lgq'),pw=o.querySelector('#lgp');
+    bq.onclick=async()=>{err.style.color='#b3261e';err.textContent='';bq.disabled=true;bq.textContent='Entrando…';
+      const {error}=await sb.auth.signInWithPassword({email:inp.value.trim().toLowerCase(),password:pw.value});
+      bq.disabled=false;bq.textContent='Entrar con contraseña';if(error)err.textContent='No se pudo entrar: '+error.message};
+    pw.addEventListener('keydown',e=>{if(e.key==='Enter')bq.click()});
     sb.auth.onAuthStateChange((ev,ss)=>{if(ss&&(ss.user.email||'').toLowerCase()===OWNER){o.remove();res(ss)}});
   });
   return sessionP;
