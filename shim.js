@@ -55,17 +55,19 @@ function coll(c){
 
 async function importBtn(){
   if(document.getElementById('impb'))return;
-  try{const {count,error}=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col','cuaderno');if(!error&&count>0)return}catch(e){}
-  const b=document.createElement('button');b.id='impb';b.textContent='⬆ Importar datos';
-  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99998;background:#7b1e3a;color:#fff;border:0;border-radius:22px;padding:12px 18px;font:600 15px system-ui;box-shadow:0 2px 10px #0004';
-  const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.style.display='none';
-  b.onclick=()=>f.click();
+  const cnt=async c=>{try{const {count,error}=await sb.from('docs').select('id',{count:'exact',head:true}).eq('col',c);return error?('error: '+error.message):count}catch(e){return '?'}};
+  const b=document.createElement('button');b.id='impb';b.textContent='☁ Datos…';
+  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99998;background:#7b1e3a;color:#fff;border:0;border-radius:22px;padding:10px 16px;font:600 14px system-ui;box-shadow:0 2px 10px #0004;max-width:70vw';
+  const f=document.createElement('input');f.type='file';f.accept='.json,application/json,*/*';f.style.display='none';
+  const refresh=async()=>{const [a,c,fi,n,t,no]=await Promise.all(['ajustes','cuaderno','fichas','nee','tutoria','notas'].map(cnt));b.textContent='☁ ajustes '+a+' · cuaderno '+c+' · fichas '+fi+' · NEE '+n+' · tutoría '+t+' · notas '+no+'  ⬆ Importar';b._c=[a,c,fi,n]};
+  refresh();
+  b.onclick=()=>{if(b._c&&Number(b._c[1])>0&&!confirm('Ya hay datos del cuaderno, fichas y NEE en la nube. Si importas, se sobrescribirán con el archivo. ¿Continuar?'))return;f.click()};
   f.onchange=async()=>{try{const file=f.files[0];if(!file)return;b.textContent='Importando…';b.disabled=true;
     const seed=JSON.parse(await file.text());let n=0;
     for(const c of Object.keys(seed)){const rows=Object.entries(seed[c]).map(([id,data])=>({col:c,id,data,updated_at:new Date().toISOString()}));
       for(let i=0;i<rows.length;i+=20){const {error}=await sb.from('docs').upsert(rows.slice(i,i+20));if(error)throw error;n+=Math.min(20,rows.length-i)}}
-    localStorage.setItem('aderiz_imp_v1','1');alert('✓ Importados '+n+' datos. La app se va a recargar.');location.reload()}
-    catch(e){b.disabled=false;b.textContent='⬆ Importar datos';alert('No se pudo importar: '+(e.message||e))}};
+    alert('✓ Importados '+n+' datos. La app se va a recargar.');location.reload()}
+    catch(e){b.disabled=false;refresh();alert('No se pudo importar: '+(e.message||e))}};
   document.body.appendChild(b);document.body.appendChild(f);
 }
 const DB={collection:coll};
