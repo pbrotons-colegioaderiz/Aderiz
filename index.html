@@ -1396,6 +1396,16 @@ body.anglisten #angel .ag-rest-r{display:none}
 #wam .wam2{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:44px}
 #wam .wat{font-size:11px;color:var(--mut)}
 #wam .wab{background:var(--cb);color:#fff;border-radius:999px;font:700 11.5px Inter,system-ui;min-width:20px;height:20px;padding:0 6px;display:flex;align-items:center;justify-content:center}
+#wam .walist:has(.wcv-m){display:flex;flex-direction:column;overflow:hidden}
+#wam .wcv-h{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--bd);background:var(--w)}
+#wam .wcv-b{border:0;background:transparent;font-size:22px;color:var(--tx);cursor:pointer;padding:2px 8px}
+#wam .wcv-m{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:5px;background:#efe7df}
+#wam .wcv-d{align-self:center;font-size:11px;color:#555;background:#fff8;border-radius:8px;padding:2px 10px;margin:6px 0}
+#wam .wcv-r{display:flex}#wam .wcv-r.me{justify-content:flex-end}
+#wam .wcv-bb{max-width:82%;padding:6px 9px 4px;border-radius:10px;font-size:14px;line-height:1.35;background:#fff;color:#111;box-shadow:0 1px 1px #0002;white-space:pre-wrap;word-break:break-word}
+#wam .wcv-r.me .wcv-bb{background:#f3d9e1}
+#wam .wcv-s{font-size:11.5px;font-weight:700;color:#7b1e3a}
+#wam .wcv-t{font-size:10px;color:#777;text-align:right;margin-top:2px}
 #wam .wast{padding:22px 16px;color:var(--mut);font-size:13.5px;line-height:1.4;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
 </style></head><body>
 <header class="top">
@@ -4905,7 +4915,7 @@ setInterval(()=>{const v=document.getElementById('wavr'),ph0=document.getElement
 /* ---- WhatsApp con interfaz propia (APK 1.3): lista de chats de Aderiz, no leídos, orden ---- */
 ;(function(){
 if(!(window.AndroidApp&&typeof AndroidApp.waData==='function'))return;
-let D={state:'off',chats:[]},started=false,q='',lastK='';
+let D={state:'off',chats:[]},started=false,q='',lastK='',V=null;
 const WAS=()=>{try{AndroidApp.waStart()}catch(e){}};
 const parse=()=>{try{return JSON.parse(AndroidApp.waData())}catch(e){return null}};
 const names=()=>(WA.chats||[]).map(c=>String(c.n||'').toLowerCase().trim()).filter(Boolean);
@@ -4919,8 +4929,19 @@ function list(){let L=(D.chats||[]).filter(c=>WM.only===false||!names().length||
   if(s==='unread')L=L.map((c,i)=>[c,i]).sort((a,b)=>((b[0].u>0)-(a[0].u>0))||(b[0].u-a[0].u)||(a[1]-b[1])).map(x=>x[0]);
   else if(s==='az')L=L.slice().sort((a,b)=>a.n.localeCompare(b.n,'es'));
   return L}
-function openChat(c){try{AndroidApp.waFilter(JSON.stringify(names()),WM.only!==false&&names().length>0)}catch(e){}try{AndroidApp.waOpen(c.n)}catch(e){}}
+function openChat(c){try{AndroidApp.waFilter(JSON.stringify(names()),WM.only!==false&&names().length>0)}catch(e){}try{AndroidApp.waOpen(c.n)}catch(e){}V={n:c.n,a:c.a||''};paint()}
+function closeChat(){V=null;try{AndroidApp.waClose()}catch(e){}paint()}
+function convo(box){const o=D.open&&V&&String(D.open.n||'').toLowerCase().trim()===String(V.n).toLowerCase().trim()?D.open:null;
+  const top=el('div',{class:'wcv-h'},el('button',{class:'wcv-b',onclick:closeChat},'←'),el('span',{class:'waav',style:V.a?'background:#ddd url('+V.a+') center/cover':'background:'+hue(V.n)},V.a?'':ini(V.n)),el('b',{},V.n));
+  const body=el('div',{class:'wcv-m',id:'wcvm'});
+  if(!o)body.append(el('div',{class:'wast'},'Abriendo la conversación…'));
+  else if(!o.m.length)body.append(el('div',{class:'wast'},'No veo mensajes todavía. Espera un momento o pulsa ↻.'));
+  else{let ld='';o.m.forEach(m=>{if(m.d&&m.d!==ld){ld=m.d;body.append(el('div',{class:'wcv-d'},m.d))}
+    body.append(el('div',{class:'wcv-r '+(m.o?'me':'th')},el('div',{class:'wcv-bb'},(!m.o&&m.s&&m.s!==V.n?el('div',{class:'wcv-s'},m.s):null),el('div',{class:'wcv-x'},m.x),el('div',{class:'wcv-t'},m.t||''))))})}
+  box.append(top,body);const nb=o?o.m.length:0;if(V.k!==nb){V.k=nb;setTimeout(()=>{const e=document.getElementById('wcvm');if(e)e.scrollTop=e.scrollHeight},30)}}
 function paint(){const box=document.getElementById('walist');if(!box)return;box.replaceChildren();
+  const tbx=document.querySelector('#wam .watb');if(tbx)tbx.style.display=V?'none':'';
+  if(V&&D.state==='list'){convo(box);return}
   const tot=(D.chats||[]).filter(c=>WM.only===false||!names().length||inList(c.n)).reduce((a,c)=>a+(c.u||0),0);
   const u=document.getElementById('wauc');if(u)u.textContent=tot?tot+' sin leer':'';
   if(D.state==='qr'){box.append(el('div',{class:'wast'},el('b',{},'Vincula WhatsApp'),el('p',{},'Pulsa el botón, y en la pantalla de WhatsApp Web elige «Vincular con el número de teléfono» (o escanea el QR con otro móvil). Después vuelve aquí.'),el('button',{class:'btn pri',onclick:()=>{try{AndroidApp.waFull(true)}catch(e){}}},'Abrir WhatsApp Web')));return}
@@ -4958,7 +4979,7 @@ window.wamRender=function(){
   const tb=el('div',{class:'watb'},inp,el('div',{class:'sw'},[['unread','No leídos'],['recent','Recientes'],['az','A–Z']].map(([k,l])=>el('button',{class:so===k?'on':'',onclick:()=>{WM.sort=k;wamSave();wamRender()}},l))));
   card.append(head,menu,tb,el('div',{id:'walist',class:'walist'}));w.append(card);w.style.display='';paint()};
 if(!window.__wamOut){window.__wamOut=1;document.addEventListener('click',e=>{const m=document.getElementById('wamenu');if(m&&m.classList.contains('on')&&!e.target.closest('#wamenu,.wagear'))m.classList.remove('on')})}
-setInterval(()=>{const d=parse();if(!d)return;const k=d.state+'|'+JSON.stringify(d.chats);if(k===lastK)return;lastK=k;D=d;window.__waD=d;
+setInterval(()=>{const d=parse();if(!d)return;const k=d.state+'|'+JSON.stringify(d.chats)+'|'+JSON.stringify(d.open||null)+'|'+(V?V.n:'');if(k===lastK)return;lastK=k;D=d;window.__waD=d;
   if(!WM.open){const tot=(d.chats||[]).filter(c=>WM.only===false||!names().length||inList(c.n)).reduce((a,c)=>a+(c.u||0),0);if(tot!==WM.unread){WM.unread=tot;try{dockRender()}catch(e){}}}
   paint()},1500);
 try{if(localStorage.getItem('prog_waon')==='1'){started=true;setTimeout(WAS,3500)}}catch(e){}
