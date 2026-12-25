@@ -1348,6 +1348,17 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 @keyframes agsh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.75);opacity:.5}}
 @media print{#angel{display:none!important}}
 #angl .angch{display:flex;gap:6px;justify-content:center}#angl .angch button{border:1.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:5px 12px;font:700 12px Inter,system-ui;cursor:pointer}#angl .angch button.on{background:var(--ac);color:#fff}
+#angbub{position:fixed;z-index:8950;max-width:320px;background:var(--cb,#7b1e3a);color:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:600 16px/1.35 system-ui,sans-serif;padding:11px 15px;animation:angin .15s ease-out}
+#angbub .angbt{max-height:38vh;overflow:auto;white-space:pre-wrap}
+#angbub .angbp{margin-top:4px;font-weight:400;opacity:.9;font-size:14px}
+#angbub::after{content:"";position:absolute;left:calc(var(--tx,40px) - 9px);border:9px solid transparent}
+#angbub.up::after{top:100%;border-top-color:var(--cb,#7b1e3a)}
+#angbub.dn::after{bottom:100%;border-bottom-color:var(--cb,#7b1e3a)}
+#angbub .angdots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+#angbub .angdots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5;display:block}
+@media(prefers-reduced-motion:no-preference){#angbub .angdots i{animation:angdot 1.2s infinite both!important}#angbub .angdots i:nth-child(2){animation-delay:.2s!important}#angbub .angdots i:nth-child(3){animation-delay:.4s!important}}
+@keyframes angdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+@media print{#angbub{display:none!important}}
 #angl .angchat{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 #angl .angchat .me{align-self:flex-end;max-width:85%;background:var(--cb,#7b1e3a);color:#fff;border-radius:14px 14px 3px 14px;padding:7px 11px;white-space:pre-wrap}
 #angl .angchat .bot{align-self:flex-start;max-width:90%;background:rgba(123,30,58,.06);border-left:3px solid var(--ac,#7b1e3a);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap}
@@ -4961,18 +4972,37 @@ try{if(window.claude&&typeof claude.use==='function')claude.use('dictation').the
 const NAT=()=>!!(window.AndroidApp&&typeof AndroidApp.micStart==='function');
 let NMODE='ptt',natWake=false;
 window.__angVoice=(t,x)=>{
-  if(NMODE==='wake'){if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
+  if(NMODE==='wake'){if(t==='partial'&&!waitNext&&!panelShown()){const mm=String(x).match(NAMERE);if(mm)window.__angBub('listen',(mm[2]||'').trim())}if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
   const g=TG.on;if(!g)return;
   if(t==='start')g.st('listening');else if(t==='partial')g.part(x);else if(t==='final'){g.fin(x);if(wakeOn())setTimeout(wakeStart,900)}
   else if(t==='end')g.st('idle');
   else if(t==='error'){g.st('idle');g.err&&g.err(x);if(wakeOn())setTimeout(wakeStart,900)}};
+window.__angBub=(mode,text)=>{
+  let b=document.getElementById('angbub');clearTimeout(window.__angBubT);
+  if(mode==='hide'){b&&b.remove();return}
+  if(mode==='hidelisten'){if(b&&b.dataset.m==='listen')b.remove();return}
+  const a=document.getElementById('angel');if(!a)return;
+  if(!b){b=document.createElement('div');b.id='angbub';b.onclick=()=>b.remove();document.body.append(b)}
+  b.dataset.m=mode;b.replaceChildren();
+  const dots=()=>{const d=document.createElement('span');d.className='angdots';d.innerHTML='<i></i><i></i><i></i>';return d};
+  const t=document.createElement('div');t.className='angbt';
+  if(mode==='listen'){t.append('Te escucho',dots());b.append(t);if(text){const q=document.createElement('div');q.className='angbp';q.textContent=text;b.append(q)}}
+  else if(mode==='think'){t.append(dots());b.append(t)}
+  else{t.textContent=text;b.append(t);window.__angBubT=setTimeout(()=>b.remove(),Math.max(15000,String(text).length*110))}
+  const r=a.getBoundingClientRect(),bw=b.offsetWidth,cx=r.left+r.width/2,left=Math.max(8,Math.min(innerWidth-bw-8,cx-40));
+  b.style.left=left+'px';b.style.setProperty('--tx',Math.max(18,Math.min(bw-18,cx-left))+'px');
+  if(r.top>230){b.className='up';b.style.top='auto';b.style.bottom=(innerHeight-r.top+12)+'px'}else{b.className='dn';b.style.bottom='auto';b.style.top=(r.bottom+12)+'px'}};
+const NAMERE=/(angelito|arc[aá]ngel(?:es)?|san miguel|san gabriel|san rafael|miguel|gabriel|rafael)[\s,.:;!?¿¡]*(.*)$/i;
+const panelShown=()=>{const p=document.getElementById('angl');return !!p&&p.style.display!=='none'};
+function bgo(t){if(panelShown()){window.__angGo&&window.__angGo(t);return}
+  window.angelito(true);const o=document.getElementById('angl');if(o)o.style.display='none';window.__angBub('think');window.__angGo&&window.__angGo(t)}
 let wr=null,waitNext=false;const wakeOn=()=>{try{return localStorage.getItem('prog_angwake')==='1'}catch(e){return false}};
 function wakeHandle(t){
-  if(waitNext){waitNext=false;if(window.__angAsk){window.__angAsk(t)}return}
-  const m=String(t).match(/(angelito|arc[aá]ngel(?:es)?|san miguel|san gabriel|san rafael|miguel|gabriel|rafael)[\s,.:;!?¿¡]*(.*)$/i);if(!m)return;
+  if(waitNext){waitNext=false;bgo(t);return}
+  const m=String(t).match(NAMERE);if(!m){window.__angBub('hidelisten');return}
   const nm=norm(m[1]);if(/miguel/.test(nm))setAngel('miguel');else if(/gabriel/.test(nm))setAngel('gabriel');else if(/rafael/.test(nm))setAngel('rafael');
-  window.angelito(true);const rest=(m[2]||'').trim();
-  if(rest.length>2){window.__angAsk&&window.__angAsk(rest)}else{waitNext=true;const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}}
+  const rest=(m[2]||'').trim();
+  if(rest.length>2){bgo(rest)}else{waitNext=true;if(panelShown()){const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}else{window.__angBub('listen','');setTimeout(()=>{if(waitNext){waitNext=false;window.__angBub('hidelisten')}},12000)}}}
 function wakeStart(){if(!wakeOn())return;if(NAT()){NMODE='wake';natWake=true;document.body.classList.add('angwake');try{AndroidApp.micStart(true)}catch(e){}return}if(!SRC||wr)return;document.body.classList.add('angwake');
   try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;
     wr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)wakeHandle(e.results[i][0].transcript)}};
@@ -4983,11 +5013,12 @@ function wakeSet(on){try{localStorage.setItem('prog_angwake',on?'1':'0')}catch(e
   if(on)wakeStart();else{document.body.classList.remove('angwake');natWake=false;try{wr&&wr.stop()}catch(e){}if(NAT()){try{AndroidApp.micStop()}catch(e){}NMODE='ptt'}}}
 document.addEventListener('pointerdown',()=>{if(wakeOn()&&!wr&&!natWake)wakeStart()},{once:true,capture:true});
 window.angelito=function(keep){
-  let o=document.getElementById('angl');if(o){if(keep)return;o.remove();return}
+  let o=document.getElementById('angl');if(o){if(keep)return;if(o.style.display==='none'){o.style.display='';window.__angBub('hide');window.__angPlace&&window.__angPlace();return}o.remove();return}
+  window.__angBub('hide');
   o=document.createElement('div');o.id='angl';document.body.append(o);
   let sel=null,filt='',msg='',showP=false;
   const el2=(t,a,...k)=>{const e=document.createElement(t);Object.entries(a||{}).forEach(([x,v])=>{if(x==='class')e.className=v;else if(x.startsWith('on'))e[x]=v;else if(v!=null)e.setAttribute(x,v)});k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e};
-  const close=()=>o.remove();
+  const close=()=>{o.remove();window.__angBub('hide')};
   function navCmd(t){const m=String(t).match(/^\s*(?:abre|abrir|ve a|ir a|llévame a|llevame a|muestra|ens[eé]ñame)\s+(?:la\s+|el\s+|los\s+|las\s+)?(?:pesta[nñ]a\s+|herramienta\s+)?(.+?)\s*$/i);if(!m)return false;const q=norm(m[1]);
     if(/whatsapp|wasap|guasap/.test(q)){WM.open=true;try{wamSave()}catch(e){}wamRender();return true}
     const bs=[...document.querySelectorAll('#nav button,.navw .tabs button')];const b=bs.find(x=>norm(x.textContent).includes(q))||bs.find(x=>q.includes(norm(x.textContent))&&norm(x.textContent).length>3);
@@ -4999,8 +5030,9 @@ window.angelito=function(keep){
   async function ask(t){t=String(t||'').trim();if(!t)return;
     const AK=window.angelKey(),AA=window.ANGELES,nom=AK==='todos'?'los tres arcángeles (San Miguel, San Gabriel y San Rafael)':AA[AK].n;
     CH.push({role:'user',content:t});const last={role:'assistant',content:''};CH.push(last);draw();
+    const bub=()=>{const pp=document.getElementById('angl');if(pp&&pp.style.display==='none')window.__angBub('say',last.content||'…')};
     let S=null;try{S=AIOK()?await window.claude.use('sample'):null}catch(e){S=null}
-    if(!S){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();return}
+    if(!S){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();bub();return}
     const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Los patronos del colegio son los tres arcángeles. Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
     const hist=CH.slice(0,-1).map((m,i)=>({role:m.role,content:i===0?sys+'\n\nPaula: '+m.content:m.content}));
     const tools=[
@@ -5008,10 +5040,10 @@ window.angelito=function(keep){
         if(hit.length===1){sel=hit[0];msg=String(inp.mensaje||'');return 'Preparado para '+hit[0].n+'. Paula lo revisa y pulsa Abrir el chat.'}
         return hit.length?'Hay varias: '+hit.slice(0,6).map(x=>x.n).join(', '):'No encuentro a esa persona en la lista.'}},
       {name:'abrir_pestana',description:'Abre una pestaña o herramienta de la aplicación (por ejemplo Correo, Tutoría, Temario, WhatsApp).',inputSchema:{type:'object',properties:{nombre:{type:'string'}},required:['nombre']},execute:async inp=>navCmd('abre '+inp.nombre)?'Abierto.':'No encuentro esa pestaña.'}];
-    try{const r=await S(hist,{cache:false,modelTier:'default',tools,onText:({text})=>{last.content=text;const b=botEl();if(b){b.textContent=text;scrollCh()}}});
+    try{const r=await S(hist,{cache:false,modelTier:'default',tools,onText:({text})=>{last.content=text;const b=botEl();if(b){b.textContent=text;scrollCh()}bub()}});
       last.content=(r&&r.text)||last.content||'…'}
     catch(e){last.content=e&&e.code==='not_granted'?'Necesito tu permiso para poder contestarte. Vuelve a preguntarme y acepta.':e&&e.code==='rate_limited'?'Voy muy rápido y me he cansado un momento. Prueba otra vez en un minuto.':(e&&e.text)||'No he podido contestarte ahora. Prueba de nuevo.'}
-    draw();setTimeout(scrollCh,50)}
+    draw();bub();setTimeout(scrollCh,50)}
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
@@ -5051,7 +5083,14 @@ window.angelito=function(keep){
   const place=()=>{const a=document.getElementById('angel');if(!a)return;const r=a.getBoundingClientRect(),W=Math.min(380,innerWidth-16);o.style.width=W+'px';
     o.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';
     if(r.top>innerHeight/2){o.style.top='auto';o.style.bottom=(innerHeight-r.top+6)+'px';o.style.setProperty('--mh',Math.max(220,r.top-20)+'px')}else{o.style.bottom='auto';o.style.top=(r.bottom+6)+'px';o.style.setProperty('--mh',Math.max(220,innerHeight-r.bottom-20)+'px')}};
-  window.__angAsk=ask;draw()};
+  window.__angAsk=ask;window.__angPlace=()=>place();
+  window.__angGo=t=>{t=String(t||'').trim();if(!t)return;
+    if(navCmd(t)){close();window.__angBub('say','Listo, te lo he abierto.');return}
+    const r=parse(t,people());
+    if(r){if(r.hit.length){msg=r.body;if(r.hit.length===1){sel=r.hit[0]}else{filt=norm(r.q);sel=null}o.style.display='';window.__angBub('hide');draw();return}
+      window.__angBub('say','No encuentro a «'+r.q+'» en tu lista.');return}
+    ask(t)};
+  draw()};
 })();
 
 
