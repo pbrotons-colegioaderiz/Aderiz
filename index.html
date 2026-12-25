@@ -1325,6 +1325,12 @@ body.dark #wam .wamenu{background:#2a1f24;border-color:rgba(255,255,255,.15)}bod
 #angl .angav{width:32px;height:32px;border-radius:50%;background:var(--cb,#7b1e3a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 #angl .angn{flex:1;min-width:0;font-weight:600}#angl .angt{font-size:11px;color:var(--mut,#7a6a70)}#angl .angt.new{color:#1f7a3a;font-weight:700}
 body.dark #angl .angc{background:#2a1f24;color:#f3e9ec}body.dark #angl .angi{background:#1f171b}
+#cuhdr{}
+.cur.prof{border-left:4px solid #b8892b;background:#fbf4e2}
+.tag.tprof{background:#f3e3b3;color:#6b4a0a;border:1px solid #d9b865}
+.cufb{margin:0 0 12px}
+#angel .angbadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#e8b93a;color:#5e1730;font:800 12px/22px Inter,system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);pointer-events:none;animation:angbp 1.6s ease-in-out infinite}
+@keyframes angbp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 #angel{touch-action:none;user-select:none;-webkit-user-select:none;position:fixed;left:12px;bottom:12px;z-index:8800;width:64px;height:68px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 4px rgba(60,20,30,.25))}
 body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 #angel.ag-drag{cursor:grabbing;transform:scale(1.18);filter:drop-shadow(0 8px 10px rgba(60,20,30,.35))}
@@ -3024,10 +3030,10 @@ function viewHoy(){
      {const w=el('div');w.append(c1,c3);g.append(w);c1.dataset.x='1'}}}
   if(!c1.dataset.x)g.append(c1);
   const c2=el('div',{class:'card pad'});c2.append(el('h3',{},'🎂 Cumpleaños'));
-  const r=[];for(let k=0;k<=14;k++){const i=addD(TODAY,k);bdOn(i).forEach(x=>r.push(Object.assign({k,iso:i},x)));PRF.forEach(t=>{if(t.b&&t.b.slice(5)===i.slice(5))r.push({k,iso:i,n:t.n,g:'Profesorado',age:+i.slice(0,4)-+t.b.slice(0,4),pr:1})})}
+  const r=[];for(let k=0;k<=14;k++){const i=addD(TODAY,k);bdOn(i).forEach(x=>r.push(Object.assign({k,iso:i},x)));PRF.forEach(t=>{if(t.b&&t.b.slice(5)===i.slice(5))r.push({k,iso:i,n:t.n,g:'Profesorado',age:+i.slice(0,4)-+t.b.slice(0,4),pr:1,ny:t.ny})})}
   if(!bdAll().length)c2.append(el('div',{class:'mut'},'Añade las fechas en Evaluación → Alumnas.'));
   else if(!r.length){const nx=bdAll().map(x=>Object.assign({d:nextBd(x.b)},x)).sort((a,b)=>a.d.localeCompare(b.d))[0];c2.append(el('div',{class:'mut'},'Nadie cumple años en los próximos 14 días. El siguiente: '+fullN(nx.n)+' ('+nx.g+'), '+longD(nx.d)+'.'))}
-  else r.forEach(x=>c2.append(el('div',{class:'hb'+(x.k===0?' now':'')},el('span',{class:'hd'},x.k===0?'Hoy':x.k===1?'Mañana':DIAS7[new Date(x.iso+'T12:00:00Z').getUTCDay()].slice(0,3)+' '+(+x.iso.slice(8))),el('span',{class:'hn'},x.pr?x.n:fullN(x.n)),el('span',{class:'tag '+(x.pr?'':gcls(x.g))},x.g),el('span',{class:'mut'},x.age+' años'))));
+  else r.forEach(x=>c2.append(el('div',{class:'hb'+(x.k===0?' now':'')},el('span',{class:'hd'},x.k===0?'Hoy':x.k===1?'Mañana':DIAS7[new Date(x.iso+'T12:00:00Z').getUTCDay()].slice(0,3)+' '+(+x.iso.slice(8))),el('span',{class:'hn'},x.pr?x.n:fullN(x.n)),el('span',{class:'tag '+(x.pr?'':gcls(x.g))},x.g),el('span',{class:'mut'},x.ny?'':x.age+' años'))));
   c2.append(el('a',{href:'#',class:'hl',onclick:e=>{e.preventDefault();tab='cum';render()}},'Ver todos los cumpleaños →'));
   g.append(c2);box.append(g);return box;
 }
@@ -3050,10 +3056,39 @@ function viewSeg(){
         g.o.trim()?el('div',{style:'margin-top:4px;white-space:pre-wrap',class:'mut'},el('b',{},'Observaciones: '),g.o.trim()):null))})};
   q.oninput=draw;draw();return box;
 }
+let CUF='todos',PRM='';
+const bdAllP=()=>bdAll().concat(PRF.filter(t=>t.b).map(t=>({id:t.id,n:t.n,g:'Profesorado',b:t.b,pr:1,ny:t.ny})));
+const cufBar=()=>el('div',{class:'cufb'},el('div',{class:'sw'},[['todos','Todos'],['al','Alumnas'],['pr','🎓 Profesorado']].map(([k,l])=>el('button',{class:CUF===k?'on':'',onclick:()=>{CUF=k;render()}},l))));
+async function prSync(quiet){
+  const say=m=>{PRM=m;const e=document.getElementById('prst');if(e)e.textContent=m};
+  const nm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,'').replace(/\s+/g,' ').trim();
+  try{
+    if(!quiet)say('Leyendo el calendario…');
+    const CAL='c_90030b7f366ed23a79ed923f9a8d5a85bff40f8f7d4cc172dc637c86e4fbbc60@group.calendar.google.com';
+    const seen={},out=[];let tok='',pg=0;
+    do{const inp={calendarId:CAL,startTime:TODAY+'T00:00:00',endTime:addD(TODAY,366)+'T23:59:00',pageSize:250,orderBy:'startTime'};if(tok)inp.pageToken=tok;
+      const r=await gcall('Google Calendar','list_events',inp);const ev=(r&&(r.events||r.items))||[];
+      ev.forEach(e=>{const m=String(e.summary||'').trim().match(/^cumple(?:a[ñn]os)?(?:\s+de)?\s+(.+)$/i);if(!m)return;
+        const d=(e.start&&(e.start.date||String(e.start.dateTime||'').slice(0,10)))||'';if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;
+        const n=m[1].replace(/\s+/g,' ').trim().replace(/^(?:don|do[ñn]a|d\.|d[ñn]a\.?)\s+/i,'');if(!n)return;
+        const id=e.recurringEventId||e.id;if(seen[id])return;seen[id]=1;out.push({n,b:'1900'+d.slice(4)})});
+      tok=(r&&r.nextPageToken)||'';pg++}while(tok&&pg<6);
+    if(!out.length){if(!quiet)say('No he encontrado cumpleaños en el calendario interno.');return}
+    const keep=PRF.filter(t=>t.src!=='gc'),names={};keep.forEach(t=>{names[nm(t.n)]=1});
+    const gcs=[];out.forEach(x=>{const k=nm(x.n);if(names[k])return;names[k]=1;gcs.push({id:'gc_'+k.replace(/ /g,'_'),n:x.n,b:x.b,ny:1,src:'gc'})});
+    PRF=keep.concat(gcs);savePRF();try{localStorage.setItem('prog_prsync',TODAY)}catch(e){}
+    say('Hecho: '+gcs.length+' cumpleaños del profesorado traídos del calendario.');if(tab==='cum')render();
+  }catch(e){if(!quiet)say('No he podido leer el calendario ('+String((e&&e.message)||e).slice(0,80)+').')}}
+setTimeout(()=>{try{if(localStorage.getItem('prog_prsync')!==TODAY)prSync(true)}catch(e){}},6000);
+function prCard(){const n=PRF.filter(t=>t.src==='gc').length;
+  return el('div',{class:'card pad',style:'margin-top:14px;border-left:4px solid #b8892b'},el('h3',{style:'margin:0 0 4px'},'🎓 Cumpleaños del profesorado'),
+    el('p',{class:'mut',style:'margin:0 0 10px'},'Se traen del «Calendario interno Adériz» de tu Google Calendar'+(n?' ('+n+' ahora mismo)':'')+'. Se actualizan solos una vez al día. También puedes añadir profesores a mano en «Aviso de cumpleaños».'),
+    el('div',{class:'row2'},el('button',{class:'btn pri',onclick:()=>prSync()},'🔄 Sincronizar ahora')),
+    el('div',{id:'prst',class:'mut',style:'margin-top:8px;min-height:18px'},PRM))}
 function viewCum(){
-  const box=el('div');const list=bdAll();
+  const box=el('div');const list=bdAllP().filter(x=>CUF==='todos'||(CUF==='pr')===!!x.pr);box.append(cufBar());
   const nsync=Object.values(GCM.bmap||{}).filter(x=>x&&x.id).length;
-  if(!list.length){box.append(el('div',{class:'card pad'},el('b',{},'Aún no hay fechas de nacimiento.'),el('p',{class:'mut'},'Añádelas en Evaluación → Alumnas (campo de fecha junto a cada nombre).')));return box}
+  if(!list.length){box.append(el('div',{class:'card pad'},el('b',{},CUF==='pr'?'Aún no hay cumpleaños del profesorado.':'Aún no hay fechas de nacimiento.'),el('p',{class:'mut'},'Añádelas en Evaluación → Alumnas (campo de fecha junto a cada nombre).')),prCard());return box}
   const ord=list.map(x=>Object.assign({d:nextBd(x.b)},x)).sort((a,b)=>a.d.localeCompare(b.d)||a.n.localeCompare(b.n,'es'));
   const dl=d=>Math.round((new Date(d+'T12:00:00Z')-new Date(TODAY+'T12:00:00Z'))/86400000);
   const when=n=>n===0?'¡Hoy!':n===1?'Mañana':'En '+n+' días';
@@ -3063,10 +3098,10 @@ function viewCum(){
   box.append(el('div',{class:'cuhero'+(fn===0?' today':'')},
     el('div',{class:'cuhb'},el('div',{class:'cuhn'},fn===0?'🎉':String(fn)),el('div',{class:'cuhl'},fn===0?'¡HOY!':fn===1?'día':'días')),
     el('div',{class:'cuhm'},el('div',{class:'cuhk'},fn===0?'Hoy es el cumpleaños de':'Próximo cumpleaños'),
-      el('div',{class:'cuht'},same.map(x=>shortN(x.n)).join(' y ')),
-      el('div',{class:'cuhs'},fwd+' '+(+f.d.slice(8))+' de '+MESN[+f.d.slice(5,7)].toLowerCase()+' · cumple '+age(f)+' años · '+f.g)),
-    el('div',{class:'cuhr'},el('div',{class:'cuhk'},'Después'),...ord.filter(x=>x.d!==f.d).slice(0,3).map(x=>el('div',{class:'cuhq'},el('b',{},(+x.d.slice(8))+' '+MESN[+x.d.slice(5,7)].slice(0,3).toLowerCase()),el('span',{},shortN(x.n)),el('i',{},when(dl(x.d))))))));
-  box.append(el('div',{class:'cuh'},el('h3',{style:'margin:0'},'Todo el año'),el('span',{class:'mut'},list.length+' alumnas con fecha de nacimiento')));
+      el('div',{class:'cuht'},same.map(x=>x.pr?x.n:shortN(x.n)).join(' y ')),
+      el('div',{class:'cuhs'},fwd+' '+(+f.d.slice(8))+' de '+MESN[+f.d.slice(5,7)].toLowerCase()+' · '+(f.ny?'cumpleaños':'cumple '+age(f)+' años')+' · '+(f.pr?'🎓 Profesorado':f.g))),
+    el('div',{class:'cuhr'},el('div',{class:'cuhk'},'Después'),...ord.filter(x=>x.d!==f.d).slice(0,3).map(x=>el('div',{class:'cuhq'},el('b',{},(+x.d.slice(8))+' '+MESN[+x.d.slice(5,7)].slice(0,3).toLowerCase()),el('span',{},x.pr?x.n:shortN(x.n)),el('i',{},when(dl(x.d))))))));
+  box.append(el('div',{class:'cuh'},el('h3',{style:'margin:0'},'Todo el año'),el('span',{class:'mut'},(CUF==='pr'?list.length+' del profesorado':CUF==='al'?list.length+' alumnas con fecha de nacimiento':list.length+' personas · '+list.filter(x=>x.pr).length+' del profesorado'))));
   const byM={};ord.forEach(x=>{(byM[x.d.slice(0,7)]=byM[x.d.slice(0,7)]||[]).push(x)});
   const ms=[];let y=+TODAY.slice(0,4),m=+TODAY.slice(5,7);for(let i=0;i<12;i++){ms.push(y+'-'+String(m).padStart(2,'0'));m++;if(m>12){m=1;y++}}
   const mg=el('div',{class:'cum'});
@@ -3074,11 +3109,11 @@ function viewCum(){
     mg.append(el('div',{class:'cumc'+(now?' now':'')+(L.length?'':' empty')},
       el('div',{class:'cumh'},el('span',{},MESN[+key.slice(5)]+' '+key.slice(0,4)),el('em',{},L.length?String(L.length):'—')),
       ...(L.length?L.map(x=>{const n=dl(x.d),wd=DIAS7[new Date(x.d+'T12:00:00Z').getUTCDay()];
-        return el('div',{class:'cur'+(n<=7?' soon':''),title:fullN(x.n)},el('div',{class:'cubd'},el('b',{},String(+x.d.slice(8))),el('span',{},wd.slice(0,3))),
-          el('div',{class:'cumn'},el('div',{class:'cunm'},shortN(x.n)),el('div',{class:'cusb'},'cumple '+age(x)+' · '+when(n).toLowerCase().replace('¡hoy!','hoy'))),
-          el('span',{class:'tag '+gcls(x.g)},x.g))}):[el('div',{class:'cuem'},'Sin cumpleaños')])))});
+        return el('div',{class:'cur'+(n<=7?' soon':'')+(x.pr?' prof':''),title:x.pr?x.n:fullN(x.n)},el('div',{class:'cubd'},el('b',{},String(+x.d.slice(8))),el('span',{},wd.slice(0,3))),
+          el('div',{class:'cumn'},el('div',{class:'cunm'},x.pr?x.n:shortN(x.n)),el('div',{class:'cusb'},(x.ny?'cumpleaños':'cumple '+age(x))+' · '+when(n).toLowerCase().replace('¡hoy!','hoy'))),
+          el('span',{class:'tag '+(x.pr?'tprof':gcls(x.g))},x.pr?'🎓 Profesorado':x.g))}):[el('div',{class:'cuem'},'Sin cumpleaños')])))});
   box.append(mg);
-  const g=el('div',{class:'card pad',style:'margin-top:14px'},el('h3',{style:'margin:0 0 4px'},'📅 Cumpleaños en Google Calendar'),
+  box.append(prCard());const g=el('div',{class:'card pad',style:'margin-top:14px'},el('h3',{style:'margin:0 0 4px'},'📅 Cumpleaños en Google Calendar'),
     el('p',{class:'mut',style:'margin:0 0 12px'},'Crea un evento de día completo que se repite cada año para cada alumno, con recordatorio. '+(nsync?`Ya creados: ${nsync}.`:'Aún no has creado ninguno.')),
     el('div',{class:'row2'},el('b',{},'Recordatorio'),el('select',{style:'flex:none;width:auto',onchange:e=>{GCP.bmin=e.target.value;saveGCP()}},...[['none','Ninguno'],['900','El día antes a las 9:00'],['540','El día antes a las 15:00'],['2340','Dos días antes a las 9:00']].map(([v,l])=>el('option',{value:v,selected:GCP.bmin===v},l)))),
     el('div',{class:'row2',style:'margin-top:12px'},el('button',{class:'btn pri',onclick:bdSync},'🔄 Añadir a Google Calendar'),el('button',{class:'btn',onclick:bdIcs},'Descargar .ics')),
@@ -5071,6 +5106,7 @@ window.angelito=function(keep){
     const AK=window.angelKey(),AA=window.ANGELES,nom=AK==='todos'?'los tres arcángeles (San Miguel, San Gabriel y San Rafael)':AA[AK].n;
     CH.push({role:'user',content:t});const last={role:'assistant',content:''};CH.push(last);draw();
     const bub=()=>{const pp=document.getElementById('angl');if(pp&&pp.style.display==='none')window.__angBub('say',last.content||'…')};
+    if(window.__angNovQ&&window.__angNovQ(t)){last.content=window.__angNovText();draw();bub();return}
     let S=null;try{S=AIOK()?await window.claude.use('sample'):null}catch(e){S=null}
     if(!S&&!window.__sb){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();bub();return}
     const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
@@ -5098,7 +5134,7 @@ window.angelito=function(keep){
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
     card.append(el2('div',{class:'angh'},el2('b',{},AN.n),el2('span',{style:'display:flex;gap:4px'},el2('button',{onclick:()=>{showOpt=!showOpt;draw()},title:'Opciones'},'⚙'),el2('button',{onclick:close,title:'Cerrar'},'✕'))));
-    card.append(colors(),el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
+    card.append(el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
     if(!CH.length){card.append(el2('div',{class:'angchat',style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)},el2('div',{class:'bot'},'Hola Paula 😊 ¿En qué te ayudo? Escríbeme aquí abajo o toca el micrófono.')))}
     if(CH.length){const box=el2('div',{class:'angchat','data-c':AK==='todos'?'#7b1e3a':AA[AK].c,style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)});CH.forEach(m=>box.append(el2('div',{class:m.role==='user'?'me':'bot'},m.content||'…')));card.append(box,el2('div',{class:'angm',style:'text-align:right'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a)',onclick:e=>{e.preventDefault();CH.length=0;draw()}},'Borrar la conversación')));setTimeout(scrollCh,0)}
     const asist=el2('input',{type:'text',class:'angi',placeholder:(AIOK()||window.__sb)?'Escribe un mensaje…':'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
@@ -5115,6 +5151,7 @@ window.angelito=function(keep){
       else if(DICT){DICT.start().catch(e=>{hint.textContent=(e&&e.code==='not_granted')?'No me has dado permiso para el micrófono.':'No puedo usar el micrófono aquí.'})}
       else{try{const r=new SRC();r.lang='es-ES';r.interimResults=true;r.onresult=e=>{let tx='',f=false;for(const x of e.results){tx+=x[0].transcript;if(x.isFinal)f=true}TG.on.part(tx);if(f)TG.on.fin(tx)};r.onend=()=>mic.classList.remove('on');r.onerror=e=>{mic.classList.remove('on');hint.textContent=e.error==='not-allowed'?'No me has dado permiso para el micrófono.':'No te he oído bien.'};TG.sr=r;r.start();mic.classList.add('on')}catch(e){hint.textContent='No puedo usar el micrófono aquí.'}}}},'🎤'):null;
     card.append(el2('div',{class:'angs'},asist,mic,el2('button',{class:'angb',onclick:go},'Enviar')),hint);
+    if(window.AndroidApp&&AndroidApp.ovSet){const ovo=(()=>{try{return AndroidApp.ovOn()}catch(e){return false}})();card.append(el2('div',{class:'angm angx',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();try{AndroidApp.ovSet(!ovo)}catch(x){}setTimeout(draw,600)}},ovo?'🪟 Angelito sobre otras apps: activado · tocar para quitar':'🪟 Mostrar el angelito sobre otras apps')))}
     if(SRC||NAT())card.append(el2('div',{class:'angm angx',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();wakeSet(!wakeOn());draw()}},wakeOn()?'👂 Escuchándote: di «Angelito…» · tocar para apagar':'👂 Que me escuche siempre (di «Angelito…»)')));
     if(sel){
       card.append(el2('div',{class:'angsel'},el2('b',{},sel.n),el2('button',{onclick:()=>{sel=null;draw()}},'cambiar')));
@@ -5154,8 +5191,8 @@ const gk=()=>'angelito';
 window.ANGELES=AR;window.angelKey=gk;
 const DEF={prog_angtun:'#ffffff',prog_anghair:'#6b4226'};
 const lum=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h);if(!m)return 1;const n=parseInt(m[1],16);return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
-window.angelStyle={get:k=>{try{return localStorage.getItem(k)||DEF[k]}catch(e){return DEF[k]}},
-  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}window.angelStyle.apply()},
+window.angelStyle={get:k=>DEF[k],
+  set:()=>{},
   apply:()=>{const e=document.getElementById('angel');if(!e)return;const t=window.angelStyle.get('prog_angtun'),h=window.angelStyle.get('prog_anghair');
     e.style.setProperty('--tun',t);e.style.setProperty('--hair',h);e.style.setProperty('--sash',lum(t)>.6?'#7b1e3a':'#e8b93a')}};
 const feather=`<g transform="rotate(-18 16 11)"><ellipse cx="16" cy="11" rx="12.500" ry="10" fill="url(#agw)" stroke="#dcc486" stroke-width="1.300"/></g><g transform="rotate(14 20 23)"><ellipse cx="20" cy="23.500" rx="8.500" ry="7" fill="url(#agw)" stroke="#dcc486" stroke-width="1.300"/></g><g transform="rotate(-18 16 11)"><ellipse cx="16" cy="11" rx="11.600" ry="9.100" fill="url(#agw)"/></g><g transform="rotate(14 20 23)"><ellipse cx="20" cy="23.500" rx="7.600" ry="6.100" fill="url(#agw)"/></g><circle cx="13" cy="9.500" r="3" fill="#f6ebcf"/><circle cx="19" cy="23" r="2" fill="#f6ebcf"/>`;
@@ -5241,5 +5278,35 @@ window.setNav=v=>{s('prog_nav',v);apply()};
 addEventListener('scroll',top,{passive:true});addEventListener('resize',()=>{top()});
 setInterval(()=>{if(NAVM()==='side')top()},400);
 apply();
+})();
+
+/* ---- Angelito: novedades ---- */
+;(function(){
+const NV={mail:0,ok:false};
+async function mailCheck(){try{const r=await gcall('Gmail','search_threads',{query:'in:inbox is:unread category:primary',pageSize:25,view:'THREAD_VIEW_MINIMAL'});NV.mail=((r&&r.threads)||[]).length;NV.ok=true}catch(e){}}
+function waUnread(){try{const d=window.__waD;if(!d||!d.chats)return {u:0,c:0};
+  const names=((WA&&WA.chats)||[]).map(c=>String(c.n||'').toLowerCase().trim()).filter(Boolean);
+  const inL=n=>{const l=String(n).toLowerCase().trim();return names.some(x=>l===x||l.includes(x)||(l.length>2&&x.includes(l)))};
+  const L=d.chats.filter(c=>c.u>0&&(WM.only===false||!names.length||inL(c.n)));return {u:L.reduce((a,c)=>a+c.u,0),c:L.length}}catch(e){return {u:0,c:0}}}
+function items(){const it=[];const w=waUnread();
+  if(w.u)it.push({n:w.u,t:w.u+' mensaje'+(w.u>1?'s':'')+' de WhatsApp sin leer'+(w.c>1?' en '+w.c+' chats':'')});
+  if(NV.mail)it.push({n:NV.mail,t:NV.mail+' correo'+(NV.mail>1?'s':'')+' sin leer'});
+  try{if(ALR&&ALR.n)it.push({n:ALR.n,t:ALR.n+' solicitud'+(ALR.n>1?'es':'')+' de información o entrevista'})}catch(e){}
+  try{const b=bdPeople(TODAY);if(b.length)it.push({n:b.length,t:'hoy cumple años '+b.map(x=>x.n+(x.t==='pr'?' (profesorado)':'')).join(', ')})}catch(e){}
+  return it}
+window.__angNovText=()=>{const it=items();return it.length?'Tienes novedades:\n• '+it.map(x=>x.t).join('\n• '):'No hay novedades por ahora 😊'};
+window.__angOpen=()=>{const o=document.getElementById('angl');if(o&&o.style.display!=='none')return;window.angelito&&window.angelito()};
+window.__angNovQ=t=>/novedad|algo nuevo|qu[eé] hay de nuevo|qu[eé] me he perdido|tengo (algo|mensajes|correos)/i.test(String(t));
+let lastKey='',lastTot=-1,t0=Date.now(),pend=false;
+function tick(){const it=items(),tot=it.reduce((a,x)=>a+x.n,0),key=JSON.stringify(it.map(x=>x.n));
+  const a=document.getElementById('angel');if(a){let b=a.querySelector('.angbadge');
+    if(tot>0){if(!b){b=document.createElement('span');b.className='angbadge';a.appendChild(b)}b.textContent=tot>99?'99+':String(tot);a.title='Novedades: '+it.map(x=>x.t).join(' · ')}
+    else if(b)b.remove()}
+  if(key!==lastKey){lastKey=key;
+    try{if(window.AndroidApp&&AndroidApp.setNov)AndroidApp.setNov(tot,it.map(x=>x.t).join('\n'))}catch(e){}
+    if(tot>0&&tot>lastTot)pend=true;lastTot=tot}
+  if(pend&&tot>0&&Date.now()-t0>7000){pend=false;const pp=document.getElementById('angl');if(!pp||pp.style.display==='none'){try{window.__angBub('say','Tienes novedades: '+it.map(x=>x.t).join(' · '))}catch(e){}}}}
+setTimeout(()=>{mailCheck();setInterval(mailCheck,300000)},4000);
+setInterval(tick,2500);
 })();
 </script></body></html>
