@@ -1364,7 +1364,12 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 #angl .angchat .bot{align-self:flex-start;max-width:90%;background:rgba(123,30,58,.06);border-left:3px solid var(--ac,#7b1e3a);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap}
 body.dark #angl .angchat .bot{background:rgba(255,255,255,.07)}
 #angl .angmic.on{background:#c0392b;animation:angpulse 1s ease-in-out infinite}@keyframes angpulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}
-body.angwake #angel::after{content:'👂';position:absolute;right:-2px;top:-2px;font-size:15px;filter:none}
+#angel .ag-earg{display:none}
+body.angwake #angel .ag-earg,body.anglisten #angel .ag-earg{display:inline}
+body.angwake #angel .ag-rest-r,body.anglisten #angel .ag-rest-r{display:none}
+#angel .ag-wv{opacity:.85}
+@media(prefers-reduced-motion:no-preference){#angel .ag-wv{animation:angwv 1.4s ease-in-out infinite both!important}#angel .ag-wv.w2{animation-delay:.25s!important}}
+@keyframes angwv{0%,100%{opacity:.2}50%{opacity:1}}
 #wam .watb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--w);border-bottom:1px solid var(--bd)}
 #wam .wasr{flex:1 1 140px;min-width:0;border:1px solid var(--bd);background:var(--s1,#fff);color:var(--tx);border-radius:999px;padding:7px 12px;font-size:13px}
 #wam .watb .sw button{font-size:12px;padding:5px 10px}
@@ -4979,8 +4984,9 @@ window.__angVoice=(t,x)=>{
   else if(t==='error'){g.st('idle');g.err&&g.err(x);if(wakeOn())setTimeout(wakeStart,900)}};
 window.__angBub=(mode,text)=>{
   let b=document.getElementById('angbub');clearTimeout(window.__angBubT);
-  if(mode==='hide'){b&&b.remove();return}
-  if(mode==='hidelisten'){if(b&&b.dataset.m==='listen')b.remove();return}
+  if(mode==='hide'){b&&b.remove();document.body.classList.remove('anglisten');return}
+  if(mode==='hidelisten'){if(b&&b.dataset.m==='listen'){b.remove();document.body.classList.remove('anglisten')}return}
+  document.body.classList.toggle('anglisten',mode==='listen');
   const a=document.getElementById('angel');if(!a)return;
   if(!b){b=document.createElement('div');b.id='angbub';b.onclick=()=>b.remove();document.body.append(b)}
   b.dataset.m=mode;b.replaceChildren();
@@ -5065,7 +5071,7 @@ window.angelito=function(keep){
     const mic=canMic?el2('button',{class:'angb angmic',title:'Hablarle',onclick:()=>{
       if(mic.classList.contains('on')){try{NAT()?AndroidApp.micStop():DICT?DICT.stop():TG.sr&&TG.sr.stop()}catch(e){}return}
       done=false;const fin=t=>{if(done)return;done=true;asist.value=t;mic.classList.remove('on');setTimeout(()=>{if(asist.isConnected)go()},250)};
-      TG.on={part:t=>{asist.value=t},fin,st:s=>mic.classList.toggle('on',s==='listening')};
+      TG.on={part:t=>{asist.value=t},fin,st:s=>{mic.classList.toggle('on',s==='listening');document.body.classList.toggle('anglisten',s==='listening')}};
       if(NAT()){TG.on.err=c=>{hint.textContent=c==='perm'?'No me has dado permiso para el micrófono (Ajustes del móvil > Aplicaciones > Aderiz > Permisos).':c==='nosr'?'Este móvil no tiene reconocimiento de voz instalado.':c==='nomatch'?'No te he oído. Prueba otra vez, un poco más cerca.':'No he podido escucharte ahora.'};
         NMODE='ptt';try{AndroidApp.micStop()}catch(e){}setTimeout(()=>{try{AndroidApp.micStart(false)}catch(e){}},250)}
       else if(DICT){DICT.start().catch(e=>{hint.textContent=(e&&e.code==='not_granted')?'No me has dado permiso para el micrófono.':'No puedo usar el micrófono aquí.'})}
@@ -5116,14 +5122,14 @@ return `<div class="ag-scene" style="--d:-${(i||0)*1.1}s"><div class="ag-fl"><di
 <path d="M14 49c1-5 1.500-9 3-12M30 49c-1-5-1.500-9-3-12M22 50v-8" fill="none" stroke="#e3d9de" stroke-width=".9" stroke-linecap="round"/>
 <path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c}" stroke-width="3.200" stroke-linecap="round"/>
 <path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c2}" stroke-width=".7" stroke-dasharray="1.500 2" stroke-linecap="round" opacity=".6"/>
-<circle cx="10" cy="40" r="3.200" fill="url(#agh)"/><circle cx="34" cy="40" r="3.200" fill="url(#agh)"/>
+<circle cx="10" cy="40" r="3.200" fill="url(#agh)"/><circle class="ag-rest-r" cx="34" cy="40" r="3.200" fill="url(#agh)"/>
 <ellipse cx="17" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/><ellipse cx="27" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/>
 <circle cx="22" cy="22" r="14" fill="url(#agh)"/>
 <path d="M8.500 20c.5-8 6-13 13.500-13s13 5 13.500 13c-3.500-4.200-8-5.800-13.500-5.800S12 15.800 8.500 20z" fill="${a.h}"/>
 <path d="M22 7.500c-2.200-3 2-4.600 3.600-2.500" fill="none" stroke="${a.h}" stroke-width="2" stroke-linecap="round"/>
 <circle cx="16.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="27.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="17.200" cy="23.800" r=".7" fill="#fff"/><circle cx="28.200" cy="23.800" r=".7" fill="#fff"/>
 <circle cx="12.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/><circle cx="31.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/>
-<path d="M19 30c1.800 2 4.200 2 6 0" fill="none" stroke="#a3524a" stroke-width="1.400" stroke-linecap="round"/></svg><div class="ag-sh"></div></div></div>`}
+<path d="M19 30c1.800 2 4.200 2 6 0" fill="none" stroke="#a3524a" stroke-width="1.400" stroke-linecap="round"/><g class="ag-earg"><path d="M32 41C37.500 39 39.500 32 38 26" fill="none" stroke="#d9ced4" stroke-width="5.400" stroke-linecap="round"/><path d="M32 41C37.500 39 39.500 32 38 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="37.800" cy="24" rx="3.600" ry="4.200" fill="url(#agh)" stroke="#e2a982" stroke-width=".7"/><path d="M36.400 21.800c.9-1.400 2.700-1.400 3.500.1M36.200 24.200c1.300.9 2.500.9 3.600 0" fill="none" stroke="#e2a982" stroke-width=".7" stroke-linecap="round"/><path class="ag-wv" d="M42.200 20c1.500 2.200 1.500 5.600 0 7.800" fill="none" stroke="#e8b93a" stroke-width="1.200" stroke-linecap="round"/><path class="ag-wv w2" d="M45 17.500c2.600 3.200 2.600 8.800 0 12" fill="none" stroke="#e8b93a" stroke-width="1.200" stroke-linecap="round"/></g></svg><div class="ag-sh"></div></div></div>`}
 const build=k=>k==='todos'?['miguel','gabriel','rafael'].map(one).join(''):one(k,0);
 const d=document.createElement('div');d.id='angel';d.setAttribute('role','button');
 window.setAngel=k=>{if(!AR[k]&&k!=='todos')k='gabriel';try{localStorage.setItem('prog_angel',k)}catch(e){}d.classList.toggle('trio',k==='todos');d.innerHTML=build(k);d.title=(k==='todos'?'Los tres arcángeles':AR[k].n)+' · tu ayudante';d.setAttribute('aria-label',d.title)};
