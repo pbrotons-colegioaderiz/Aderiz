@@ -4985,9 +4985,9 @@ let DICT=null;const TG={on:null,sr:null};
 try{if(window.claude&&typeof claude.use==='function')claude.use('dictation').then(d=>{if(!d)return;DICT=d;d.onPartial(({text})=>TG.on&&TG.on.part(text));d.onFinal(({text})=>TG.on&&TG.on.fin(text));d.onState(({state})=>TG.on&&TG.on.st(state))}).catch(()=>{})}catch(e){}
 const NAT=()=>!!(window.AndroidApp&&typeof AndroidApp.micStart==='function');
 let NMODE='ptt',natWake=false;
-let lsT=0;const hear=on=>{clearTimeout(lsT);document.body.classList.toggle('anglisten',!!on);if(on)lsT=setTimeout(()=>document.body.classList.remove('anglisten'),2200)};
+let lsT=0;const hear=(on,ms)=>{clearTimeout(lsT);document.body.classList.toggle('anglisten',!!on);if(on)lsT=setTimeout(()=>document.body.classList.remove('anglisten'),ms||2200)};
 window.__angVoice=(t,x)=>{
-  if(NMODE==='wake'){if(t==='partial')hear(true);else if(t==='final'||t==='end'||t==='error')hear(false);if(t==='partial'&&!waitNext&&!panelShown()){const mm=String(x).match(NAMERE);if(mm)window.__angBub('listen',(mm[2]||'').trim())}if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
+  if(NMODE==='wake'){if(t==='partial'){if(waitNext||NAMERE.test(String(x)))hear(true)}else if((t==='final'||t==='end'||t==='error')&&!waitNext)hear(false);if(t==='partial'&&!waitNext&&!panelShown()){const mm=String(x).match(NAMERE);if(mm)window.__angBub('listen',(mm[2]||'').trim())}if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
   const g=TG.on;if(!g)return;
   if(t==='start')g.st('listening');else if(t==='partial')g.part(x);else if(t==='final'){g.fin(x);if(wakeOn())setTimeout(wakeStart,900)}
   else if(t==='end')g.st('idle');
@@ -5014,13 +5014,13 @@ function bgo(t){if(panelShown()){window.__angGo&&window.__angGo(t);return}
   window.angelito(true);const o=document.getElementById('angl');if(o)o.style.display='none';window.__angBub('think');window.__angGo&&window.__angGo(t)}
 let wr=null,waitNext=false;const wakeOn=()=>{try{return localStorage.getItem('prog_angwake')==='1'}catch(e){return false}};
 function wakeHandle(t){
-  if(waitNext){waitNext=false;bgo(t);return}
+  if(waitNext){waitNext=false;hear(false);bgo(t);return}
   const m=String(t).match(NAMERE);if(!m){window.__angBub('hidelisten');return}
   const nm=norm(m[1]);if(/miguel/.test(nm))setAngel('miguel');else if(/gabriel/.test(nm))setAngel('gabriel');else if(/rafael/.test(nm))setAngel('rafael');
-  const rest=(m[2]||'').trim();
-  if(rest.length>2){bgo(rest)}else{waitNext=true;if(panelShown()){const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}else{window.__angBub('listen','');setTimeout(()=>{if(waitNext){waitNext=false;window.__angBub('hidelisten')}},12000)}}}
+  const rest=(m[2]||'').trim();hear(true,2500);
+  if(rest.length>2){bgo(rest)}else{waitNext=true;hear(true,12000);if(panelShown()){const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}else{window.__angBub('listen','');setTimeout(()=>{if(waitNext){waitNext=false;hear(false);window.__angBub('hidelisten')}},12000)}}}
 function wakeStart(){if(!wakeOn())return;if(NAT()){NMODE='wake';natWake=true;document.body.classList.add('angwake');try{AndroidApp.micStart(true)}catch(e){}return}if(!SRC||wr)return;document.body.classList.add('angwake');
-  try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;wr.onspeechstart=()=>hear(true);wr.onspeechend=()=>hear(false);
+  try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;
     wr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)wakeHandle(e.results[i][0].transcript)}};
     wr.onend=()=>{wr=null;if(wakeOn())setTimeout(wakeStart,500)};
     wr.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){try{localStorage.setItem('prog_angwake','0')}catch(x){}document.body.classList.remove('angwake')}};
