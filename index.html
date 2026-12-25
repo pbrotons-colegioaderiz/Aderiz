@@ -4753,7 +4753,7 @@ window.actCard=function(){
   if(!m){c.append(el('div',{class:'a2m'},'Todavía no hay ningún correo «REPASO DE ACTUALIDAD».'));return c}
   const n=dAgo(m.date);const when=n<=0?'hoy':n===1?'ayer':'hace '+n+' días';
   const who=String((m.addressDisplayNames&&m.addressDisplayNames[0]&&m.addressDisplayNames[0].displayName)||m.sender||'').replace(/<.*>/,'').trim();
-  c.append(el('div',{class:'a2s'},el('b',{},fdt(m.date)),el('span',{class:'a2w'+(n>4?' old':'')},when),who?el('span',{class:'a2f'},'· '+who):null));
+  c.append(el('div',{class:'a2s'},el('b',{},fdt(m.date)),el('span',{class:'a2w'+(n>4?' old':'')},when)));
   let tx=String(m.plaintextBody||'').split(/\*?AVISO LEGAL/i)[0].replace(/[*_]/g,'').replace(/\s+/g,' ').trim();
   if(tx.length>3)c.append(el('div',{class:'a2t'},tx.length>220?tx.slice(0,217)+'…':tx));
   const L=[];ms.forEach(x=>(x.attachments||[]).forEach((a,i)=>L.push([x,a,i])));
