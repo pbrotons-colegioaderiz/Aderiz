@@ -5075,7 +5075,7 @@ window.angelito=function(keep){
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
-    card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AN.n),el2('span',{style:'display:flex;gap:4px'},el2('button',{onclick:()=>{showOpt=!showOpt;draw()},title:'Opciones'},'⚙'),el2('button',{onclick:close,title:'Cerrar'},'✕'))));
+    card.append(el2('div',{class:'angh'},el2('b',{},AN.n),el2('span',{style:'display:flex;gap:4px'},el2('button',{onclick:()=>{showOpt=!showOpt;draw()},title:'Opciones'},'⚙'),el2('button',{onclick:close,title:'Cerrar'},'✕'))));
     card.append(colors(),el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
     if(!CH.length){card.append(el2('div',{class:'angchat',style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)},el2('div',{class:'bot'},'Hola Paula 😊 ¿En qué te ayudo? Escríbeme aquí abajo o toca el micrófono.')))}
     if(CH.length){const box=el2('div',{class:'angchat','data-c':AK==='todos'?'#7b1e3a':AA[AK].c,style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)});CH.forEach(m=>box.append(el2('div',{class:m.role==='user'?'me':'bot'},m.content||'…')));card.append(box,el2('div',{class:'angm',style:'text-align:right'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a)',onclick:e=>{e.preventDefault();CH.length=0;draw()}},'Borrar la conversación')));setTimeout(scrollCh,0)}
