@@ -7,7 +7,7 @@ let tok=LS('prog_gtok'),exp=+LS('prog_gexp')||0;
 
 (function(){const h=location.hash||'';if(h.indexOf('access_token=')<0||h.indexOf('state=gmcp')<0)return;
   const q=new URLSearchParams(h.slice(1));const t=q.get('access_token');if(t){tok=t;exp=Date.now()+(+q.get('expires_in')||3600)*1000;SS('prog_gtok',tok);SS('prog_gexp',String(exp))}
-  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}SS('prog_gsl','')})();
 const valid=()=>tok&&Date.now()<exp-60000;
 const NOAV=()=>{const e=new Error('NOAVAIL');return e};
 async function api(url,opt){
@@ -90,9 +90,15 @@ const REDIR=()=>location.origin+location.pathname;
 async function connect(){let cid=LS('prog_gcid');if(!cid){cid=await ask();if(!/\.apps\.googleusercontent\.com$/.test(cid)){if(cid)alert('Ese ID no parece válido.');return}SS('prog_gcid',cid)}
   const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:REDIR(),response_type:'token',scope:SC,include_granted_scopes:'true',login_hint:OWNER,state:'gmcp',prompt:LS('prog_gdone')?'':'consent'});
   SS('prog_gdone','1');location.href=u}
+/* renovación silenciosa: al abrir la app (o volver a ella) con la conexión caducada o a punto de caducar, se pide un permiso nuevo a Google sin preguntarte */
+function silent(){const cid=LS('prog_gcid');if(!cid||!LS('prog_gdone'))return;if(tok&&Date.now()<exp-600000)return;
+  const last=+LS('prog_gsilent')||0;if(Date.now()-last<120000)return;SS('prog_gsilent',String(Date.now()));SS('prog_gsl','1');
+  location.replace('https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:REDIR(),response_type:'token',scope:SC,include_granted_scopes:'true',login_hint:OWNER,state:'gmcp',prompt:'none'}))}
+window.addEventListener('load',()=>setTimeout(silent,900));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(silent,300)});
 let btn=null;
 function chip(){if(!btn){btn=document.createElement('button');btn.id='gconn';btn.onclick=connect;document.body.append(btn);
     const st=document.createElement('style');st.textContent='#gconn{position:fixed;left:12px;bottom:12px;z-index:70;padding:8px 14px;border-radius:999px;border:1.5px solid #cdaa62;background:#7b1e3a;color:#fff;font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}#gconn:hover{filter:brightness(1.1)}';document.head.append(st)}
   btn.textContent=LS('prog_gdone')?'🔗 Reconectar Google':'🔗 Conectar Gmail, Drive y Calendar';btn.style.display=valid()?'none':'block'}
-window.addEventListener('load',()=>setTimeout(chip,1500));(function(){const e=new URLSearchParams((location.hash||'').slice(1)).get('error');if(e){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}setTimeout(()=>alert('Google: '+e),1200)}})();setInterval(()=>{if(btn)btn.style.display=valid()?'none':'block'},30000);
+window.addEventListener('load',()=>setTimeout(chip,1500));(function(){const e=new URLSearchParams((location.hash||'').slice(1)).get('error');if(e){const sl=LS('prog_gsl')==='1';SS('prog_gsl','');try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}if(!sl||!/login_required|consent_required|interaction_required|access_denied/.test(e))setTimeout(()=>alert('Google: '+e),1200)}})();setInterval(()=>{if(btn)btn.style.display=valid()?'none':'block'},30000);
 })();
