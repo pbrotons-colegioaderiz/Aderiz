@@ -945,7 +945,7 @@ html.dk body::before{opacity:.6}
 @media(max-width:700px){.hoy>.hh{padding:20px 16px 16px!important}.hoy>.hh::before{left:16px}.hoy>.hh h2{font-size:23px!important}.hoy .ht{font-size:16px;min-width:50px}}
 </style><style id="pgcss">
 #pghd{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 14px 4px;padding:12px 20px 11px;border-radius:14px;color:#fff;overflow:hidden;
- background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(120deg,#8a2345 0%,#7b1e3a 45%,#4a1228 100%);border:1px solid rgba(205,170,98,.55);box-shadow:0 8px 24px -14px rgba(94,22,48,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+ background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(120deg,var(--cbl) 0%,var(--cb) 45%,var(--cbx) 100%);border:1px solid rgba(205,170,98,.55);box-shadow:0 8px 24px -14px color-mix(in srgb,var(--cbd) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
 #pghd::after{content:"";position:absolute;right:10px;bottom:9px;width:13px;height:13px;border-right:2px solid #cdaa62;border-bottom:2px solid #cdaa62;border-radius:0 0 4px 0;opacity:.8}
 #pghd small{display:block;font:700 9.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2.4px;color:#ecd9a6;opacity:.9}
 #pghd h1{margin:2px 0 0;font-size:21px;font-weight:700;letter-spacing:-.2px;line-height:1.1;color:#fff}
@@ -3904,7 +3904,7 @@ async function draw(){const p=$('#prim');if(!p)return;const act=activeSubj(),sb=
   const list=d.ses.filter(s=>s.c===ST.cur&&(s.y||'2026-27')===ST.year),ok=list.filter(s=>s.ok).length,pc=list.length?Math.round(ok*100/list.length):0;
   const body=shell(sid,{cs});const newSes=()=>{const id=uid();d.ses.push({id,c:ST.cur,y:ST.year,t:'',f:new Date().toISOString().slice(0,10),o:'',a:'',m:'',e:'',ok:false});ST.openId=id;ST.focusNew=true;save(sid);draw()};
   body.append(
-    E('div',{class:'ppg'},E('b',{style:'font-size:17px;color:inherit'},sb.n+' · '+ST.cur+' Primaria'),E('div',{class:'ppb'},E('i',{style:'width:'+pc+'%;background:#7b1e3a'})),E('span',{},list.length?(ok+' de '+list.length+(list.length===1?' hecha':' hechas')):'Sin sesiones'),E('button',{class:'pnew',onclick:newSes},'+ Nueva sesión')),
+    E('div',{class:'ppg'},E('b',{style:'font-size:17px;color:inherit'},sb.n+' · '+ST.cur+' Primaria'),E('div',{class:'ppb'},E('i',{style:'width:'+pc+'%;background:var(--cb)'})),E('span',{},list.length?(ok+' de '+list.length+(list.length===1?' hecha':' hechas')):'Sin sesiones'),E('button',{class:'pnew',onclick:newSes},'+ Nueva sesión')),
     ...list.map(s=>card(sid,d,Object.assign(s,{single:list.length===1}))),
     ...(list.length?[]:[E('div',{class:'pemp'},E('div',{style:'color:#c9a9b3'},ico(sb.id,48)),E('p',{},'Aún no tienes sesiones de '+ST.cur+' en '+sb.n+' este curso.'))]),
     E('button',{class:'pab',onclick:newSes},'+ Nueva sesión'));
@@ -3934,9 +3934,9 @@ async function drawAll(){const p=$('#prim');if(!p)return;const y0=p.scrollTop;co
   p.replaceChildren(E('div',{class:'navw'},E('div',{class:'bar'},E('div',{class:'tabs'},E('button',{class:'on'},E('span',{class:'ti'},ico('_h',18)),E('span',{class:'tl'},'Agenda conjunta'))),E('div',{class:'filt'},E('span',{class:'flab'},'Periodo'),sw([['hoy','Hoy'],['sem','7 días'],['mes','30 días']],R,v=>{ST.rng=v;drawAll()}),E('span',{class:'flab'},'Ver'),sw([['all','Todo'],['pri','Primaria'],['sec','Secundaria']],F,v=>{ST.flt=v;drawAll()})))),
     E('div',{class:'ppc'},
       E('div',{class:'phg',style:'margin-bottom:18px'},
-        E('div',{class:'phc',style:'background:#f4e6ea;cursor:default'},E('div',{class:'phn'},'Secundaria · Música'),E('div',{class:'phf'},'Clases dadas hasta hoy: '+sn+' de '+S.length)),
+        E('div',{class:'phc',style:'background:color-mix(in srgb,var(--cb) 12%,#fff);cursor:default'},E('div',{class:'phn'},'Secundaria · Música'),E('div',{class:'phf'},'Clases dadas hasta hoy: '+sn+' de '+S.length)),
         E('div',{class:'phc',style:'background:#d3f0f4;cursor:default'},E('div',{class:'phn'},'Primaria'),E('div',{class:'phf'},pok+' de '+pn+(pn===1?' sesión hecha':' sesiones hechas')))),
-      ...(Object.keys(days).length?Object.keys(days).map(d=>E('div',{class:'psc',style:'padding:14px'},E('div',{style:'font-weight:700;color:#7b1e3a;margin-bottom:8px'},fmt(d)),...days[d].map(x=>E('div',{class:'pagr'},E('span',{class:'pagt'},x.t||'—'),E('span',{class:'pagb '+x.k},x.k==='sec'?'ESO':'Primaria'),E('div',{style:'flex:1'},E('div',{style:'font-weight:600'},x.l),x.s?E('div',{style:'font-size:13px;color:#6a5f63'},x.s):null))))):[E('div',{class:'pemp'},E('p',{},'No hay clases ni sesiones con fecha en este periodo.'),E('p',{style:'font-size:13px'},'Las sesiones de Primaria aparecen aquí cuando les pones fecha.'))])));
+      ...(Object.keys(days).length?Object.keys(days).map(d=>E('div',{class:'psc',style:'padding:14px'},E('div',{style:'font-weight:700;color:var(--cb);margin-bottom:8px'},fmt(d)),...days[d].map(x=>E('div',{class:'pagr'},E('span',{class:'pagt'},x.t||'—'),E('span',{class:'pagb '+x.k},x.k==='sec'?'ESO':'Primaria'),E('div',{style:'flex:1'},E('div',{style:'font-weight:600'},x.l),x.s?E('div',{style:'font-size:13px;color:#6a5f63'},x.s):null))))):[E('div',{class:'pemp'},E('p',{},'No hay clases ni sesiones con fecha en este periodo.'),E('p',{style:'font-size:13px'},'Las sesiones de Primaria aparecen aquí cuando les pones fecha.'))])));
   p.scrollTop=y0}
 function fld(s,sid,k,lab,tag,ph){const i=E(tag==='ta'?'textarea':'input',tag==='ta'?{placeholder:ph||''}:{type:tag==='date'?'date':'text',placeholder:ph||''});i.value=s[k]||'';i.addEventListener('input',()=>{s[k]=i.value;if(s.ex){s.ex=false;const b=i.closest('.psc').querySelector('.pex');if(b)b.remove()}save(sid)});return[E('label',{},lab),i]}
 function card(sid,d,s){const det=E('details',{class:'psc'+(s.ok?' ok':''),open:(ST.openId===s.id||s.ex||s.single)?true:false});
@@ -4149,4 +4149,9 @@ w.append(h,bd);w.style.padding='0';w.style.overflow='hidden';w.style.borderRadiu
 })();
 
 ;(function(){const h=document.querySelector('.top h1');if(h)h.innerHTML='<span class="wc">Colegio</span><span class="wn">Adériz</span>';try{document.title='Colegio Adériz'}catch(e){}})();
+
+;(function(){const o=window.applyLook;if(typeof o!=='function')return;
+const mx=(h,t)=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(t<0?v+(255-v)*(-t):v*(1-t)))).toString(16).padStart(2,'0')).join('')};
+window.applyLook=function(){o.apply(this,arguments);try{const c=/^#[0-9a-f]{6}$/i.test(LOOK.c)?LOOK.c:'#7b1e3a',s=document.documentElement.style;s.setProperty('--cb',c);s.setProperty('--cbl',mx(c,-.1));s.setProperty('--cbd',mx(c,.25));s.setProperty('--cbx',mx(c,.45))}catch(e){}};
+try{window.applyLook()}catch(e){}})();
 </script></body></html>
