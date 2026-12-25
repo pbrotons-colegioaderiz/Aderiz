@@ -1348,6 +1348,10 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 @keyframes agsh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.75);opacity:.5}}
 @media print{#angel{display:none!important}}
 #angl .angch{display:flex;gap:6px;justify-content:center}#angl .angch button{border:1.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:5px 12px;font:700 12px Inter,system-ui;cursor:pointer}#angl .angch button.on{background:var(--ac);color:#fff}
+#angl .angchat{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+#angl .angchat .me{align-self:flex-end;max-width:85%;background:var(--cb,#7b1e3a);color:#fff;border-radius:14px 14px 3px 14px;padding:7px 11px;white-space:pre-wrap}
+#angl .angchat .bot{align-self:flex-start;max-width:90%;background:rgba(123,30,58,.06);border-left:3px solid var(--ac,#7b1e3a);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap}
+body.dark #angl .angchat .bot{background:rgba(255,255,255,.07)}
 #wam .watb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--w);border-bottom:1px solid var(--bd)}
 #wam .wasr{flex:1 1 140px;min-width:0;border:1px solid var(--bd);background:var(--s1,#fff);color:var(--tx);border-radius:999px;padding:7px 12px;font-size:13px}
 #wam .watb .sw button{font-size:12px;padding:5px 10px}
@@ -4959,16 +4963,37 @@ window.angelito=function(){
     if(/whatsapp|wasap|guasap/.test(q)){WM.open=true;try{wamSave()}catch(e){}wamRender();return true}
     const bs=[...document.querySelectorAll('#nav button,.navw .tabs button')];const b=bs.find(x=>norm(x.textContent).includes(q))||bs.find(x=>q.includes(norm(x.textContent))&&norm(x.textContent).length>3);
     if(b){b.click();return true}return false}
+  const CH=window.__angChat=window.__angChat||[];
+  const AIOK=()=>!!(window.claude&&typeof window.claude.use==='function');
+  const botEl=()=>{const b=document.querySelectorAll('#angl .angchat .bot');return b[b.length-1]};
+  const scrollCh=()=>{const c=document.querySelector('#angl .angchat');if(c)c.scrollTop=c.scrollHeight};
+  async function ask(t){t=String(t||'').trim();if(!t)return;
+    const AK=window.angelKey(),AA=window.ANGELES,nom=AK==='todos'?'los tres arcángeles (San Miguel, San Gabriel y San Rafael)':AA[AK].n;
+    CH.push({role:'user',content:t});const last={role:'assistant',content:''};CH.push(last);draw();
+    let S=null;try{S=AIOK()?await window.claude.use('sample'):null}catch(e){S=null}
+    if(!S){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();return}
+    const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Los patronos del colegio son los tres arcángeles. Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
+    const hist=CH.slice(0,-1).map((m,i)=>({role:m.role,content:i===0?sys+'\n\nPaula: '+m.content:m.content}));
+    const tools=[
+      {name:'preparar_whatsapp',description:'Prepara (sin enviar) un mensaje de WhatsApp para una persona de la lista de Paula.',inputSchema:{type:'object',properties:{nombre:{type:'string'},mensaje:{type:'string'}},required:['nombre','mensaje']},execute:async inp=>{const P2=people(),toks=norm(inp.nombre).split(/\s+/).filter(x=>x.length>1);const hit=P2.filter(x=>toks.length&&toks.every(k=>norm(x.n).includes(k)));
+        if(hit.length===1){sel=hit[0];msg=String(inp.mensaje||'');return 'Preparado para '+hit[0].n+'. Paula lo revisa y pulsa Abrir el chat.'}
+        return hit.length?'Hay varias: '+hit.slice(0,6).map(x=>x.n).join(', '):'No encuentro a esa persona en la lista.'}},
+      {name:'abrir_pestana',description:'Abre una pestaña o herramienta de la aplicación (por ejemplo Correo, Tutoría, Temario, WhatsApp).',inputSchema:{type:'object',properties:{nombre:{type:'string'}},required:['nombre']},execute:async inp=>navCmd('abre '+inp.nombre)?'Abierto.':'No encuentro esa pestaña.'}];
+    try{const r=await S(hist,{cache:false,modelTier:'default',tools,onText:({text})=>{last.content=text;const b=botEl();if(b){b.textContent=text;scrollCh()}}});
+      last.content=(r&&r.text)||last.content||'…'}
+    catch(e){last.content=e&&e.code==='not_granted'?'Necesito tu permiso para poder contestarte. Vuelve a preguntarme y acepta.':e&&e.code==='rate_limited'?'Voy muy rápido y me he cansado un momento. Prueba otra vez en un minuto.':(e&&e.text)||'No he podido contestarte ahora. Prueba de nuevo.'}
+    draw();setTimeout(scrollCh,50)}
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
     card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AN.n),el2('button',{onclick:close,title:'Cerrar'},'✕')));
     card.append(el2('div',{class:'angch'},...Object.keys(AA).concat('todos').map(k=>el2('button',{class:k===AK?'on':'',style:'--ac:'+(k==='todos'?'#7b1e3a':AA[k].c),onclick:()=>{window.setAngel(k);draw()}},k==='todos'?'Los tres':AA[k].n.replace('San ','')))),el2('div',{class:'angm',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
-    const asist=el2('input',{type:'text',class:'angi',placeholder:'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
-    const go=()=>{if(navCmd(asist.value)){close();return}const r=parse(asist.value,P);if(!r){hint.textContent='No te he entendido. Prueba: «Escribe a Marta que mañana hay ensayo» o «Abre Tutoría».';return}
+    if(CH.length){const box=el2('div',{class:'angchat','data-c':AK==='todos'?'#7b1e3a':AA[AK].c,style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)});CH.forEach(m=>box.append(el2('div',{class:m.role==='user'?'me':'bot'},m.content||'…')));card.append(box,el2('div',{class:'angm',style:'text-align:right'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a)',onclick:e=>{e.preventDefault();CH.length=0;draw()}},'Borrar la conversación')));setTimeout(scrollCh,0)}
+    const asist=el2('input',{type:'text',class:'angi',placeholder:AIOK()?'Pregúntame lo que quieras…':'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
+    const go=()=>{if(navCmd(asist.value)){close();return}const r=parse(asist.value,P);if(!r){const t0=asist.value;asist.value='';ask(t0);return}
       msg=r.body;if(r.hit.length===1){sel=r.hit[0];hint.textContent=''}else if(r.hit.length>1){filt=norm(r.q);sel=null;hint.textContent='Hay varias personas con ese nombre. Elige una.'}else{hint.textContent='No encuentro a «'+r.q+'» en tu lista.'}draw()};
     const hint=el2('div',{class:'angm'},'');
-    card.append(el2('div',{class:'angs'},asist,el2('button',{class:'angb',onclick:go},'Ir')),hint);
+    card.append(el2('div',{class:'angs'},asist,el2('button',{class:'angb',onclick:go},'Enviar')),hint);
     if(sel){
       card.append(el2('div',{class:'angsel'},el2('b',{},sel.n),el2('button',{onclick:()=>{sel=null;draw()}},'cambiar')));
       const ph=el2('input',{type:'tel',class:'angi',placeholder:'Teléfono (ej. 600 123 456)',value:sel.tel,onchange:e=>{sel.tel=e.target.value.trim();sel.o.tel=sel.tel;try{sel.src==='wa'?waSave():saveDir()}catch(x){}}});
