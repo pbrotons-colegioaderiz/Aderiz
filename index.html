@@ -1360,6 +1360,10 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 @keyframes angdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
 @media print{#angbub{display:none!important}}
 #angl .angc:not(.angopen) .angx{display:none}
+#angl .angcr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0}#angl .angcl{width:54px;font-weight:700;font-size:13px}
+#angl .angsw{flex:0 0 26px;box-sizing:border-box;width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid #cbbfc4;padding:0;cursor:pointer}
+#angl .angsw.on{border-color:var(--cb,#7b1e3a);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--cb,#7b1e3a)}
+#angl .angpk{width:34px;height:28px;padding:0;border:none;background:none;cursor:pointer}
 #angl .angchat{min-height:90px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 #angl .angchat .me{align-self:flex-end;max-width:85%;background:var(--cb,#7b1e3a);color:#fff;border-radius:14px 14px 3px 14px;padding:7px 11px;white-space:pre-wrap}
 #angl .angchat .bot{align-self:flex-start;max-width:90%;background:rgba(123,30,58,.06);border-left:3px solid var(--ac,#7b1e3a);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap}
@@ -5003,7 +5007,7 @@ window.__angBub=(mode,text)=>{
   const r=a.getBoundingClientRect(),bw=b.offsetWidth,cx=r.left+r.width/2,left=Math.max(8,Math.min(innerWidth-bw-8,cx-40));
   b.style.left=left+'px';b.style.setProperty('--tx',Math.max(18,Math.min(bw-18,cx-left))+'px');
   if(r.top>230){b.className='up';b.style.top='auto';b.style.bottom=(innerHeight-r.top+12)+'px'}else{b.className='dn';b.style.bottom='auto';b.style.top=(r.bottom+12)+'px'}};
-const NAMERE=/(angelito|arc[aá]ngel(?:es)?|san miguel|san gabriel|san rafael|miguel|gabriel|rafael)[\s,.:;!?¿¡]*(.*)$/i;
+const NAMERE=/(angelito|arc[aá]ngel(?:es)?)[\s,.:;!?¿¡]*(.*)$/i;
 const panelShown=()=>{const p=document.getElementById('angl');return !!p&&p.style.display!=='none'};
 function bgo(t){if(panelShown()){window.__angGo&&window.__angGo(t);return}
   window.angelito(true);const o=document.getElementById('angl');if(o)o.style.display='none';window.__angBub('think');window.__angGo&&window.__angGo(t)}
@@ -5047,7 +5051,7 @@ window.angelito=function(keep){
     const bub=()=>{const pp=document.getElementById('angl');if(pp&&pp.style.display==='none')window.__angBub('say',last.content||'…')};
     let S=null;try{S=AIOK()?await window.claude.use('sample'):null}catch(e){S=null}
     if(!S&&!window.__sb){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();bub();return}
-    const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Los patronos del colegio son los tres arcángeles. Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
+    const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
     const hist=CH.slice(0,-1).map((m,i)=>({role:m.role,content:i===0?sys+'\n\nPaula: '+m.content:m.content}));
     const tools=[
       {name:'preparar_whatsapp',description:'Prepara (sin enviar) un mensaje de WhatsApp para una persona de la lista de Paula.',inputSchema:{type:'object',properties:{nombre:{type:'string'},mensaje:{type:'string'}},required:['nombre','mensaje']},execute:async inp=>{const P2=people(),toks=norm(inp.nombre).split(/\s+/).filter(x=>x.length>1);const hit=P2.filter(x=>toks.length&&toks.every(k=>norm(x.n).includes(k)));
@@ -5065,11 +5069,14 @@ window.angelito=function(keep){
       last.content=(r&&r.text)||last.content||'…'}
     catch(e){last.content=e&&e.code==='not_granted'?'Necesito tu permiso para poder contestarte. Vuelve a preguntarme y acepta.':e&&e.code==='rate_limited'?'Voy muy rápido y me he cansado un momento. Prueba otra vez en un minuto.':(e&&e.text)||'No he podido contestarte ahora. Prueba de nuevo.'}
     draw();bub();setTimeout(scrollCh,50)}
+  const TUN=['#ffffff','#f7c6d9','#bfe0ff','#d9c7ff','#c9ecc9','#fff0a8','#7b1e3a'],HAIRC=['#e8b84a','#7a4a2b','#2b1b14','#c4562a','#cfcfcf'];
+  const crow=(lab,list,k)=>{const cur=window.angelStyle.get(k);return el2('div',{class:'angcr'},el2('span',{class:'angcl'},lab),...list.map(c=>el2('button',{class:'angsw'+(c.toLowerCase()===cur.toLowerCase()?' on':''),style:'background:'+c,title:c,onclick:()=>{window.angelStyle.set(k,c);draw()}})),el2('input',{type:'color',class:'angpk',value:cur,title:'Otro color',oninput:e=>window.angelStyle.set(k,e.target.value),onchange:()=>draw()}))};
+  const colors=()=>el2('div',{class:'angx'},crow('Túnica',TUN,'prog_angtun'),crow('Pelo',HAIRC,'prog_anghair'));
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
     card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AN.n),el2('span',{style:'display:flex;gap:4px'},el2('button',{onclick:()=>{showOpt=!showOpt;draw()},title:'Opciones'},'⚙'),el2('button',{onclick:close,title:'Cerrar'},'✕'))));
-    card.append(el2('div',{class:'angch angx'},...Object.keys(AA).concat('todos').map(k=>el2('button',{class:k===AK?'on':'',style:'--ac:'+(k==='todos'?'#7b1e3a':AA[k].c),onclick:()=>{window.setAngel(k);draw()}},k==='todos'?'Los tres':AA[k].n.replace('San ','')))),el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
+    card.append(colors(),el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
     if(!CH.length){card.append(el2('div',{class:'angchat',style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)},el2('div',{class:'bot'},'Hola Paula 😊 ¿En qué te ayudo? Escríbeme aquí abajo o toca el micrófono.')))}
     if(CH.length){const box=el2('div',{class:'angchat','data-c':AK==='todos'?'#7b1e3a':AA[AK].c,style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)});CH.forEach(m=>box.append(el2('div',{class:m.role==='user'?'me':'bot'},m.content||'…')));card.append(box,el2('div',{class:'angm',style:'text-align:right'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a)',onclick:e=>{e.preventDefault();CH.length=0;draw()}},'Borrar la conversación')));setTimeout(scrollCh,0)}
     const asist=el2('input',{type:'text',class:'angi',placeholder:(AIOK()||window.__sb)?'Escribe un mensaje…':'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
@@ -5120,28 +5127,34 @@ window.angelito=function(keep){
 /* ---- Angelito flotante (toda la aplicación): San Miguel, San Gabriel, San Rafael ---- */
 ;(function(){
 if(document.getElementById('angel'))return;
-const AR={miguel:{n:'San Miguel',c:'#c0392b',c2:'#8f2418',h:'#5b3a29',h2:'#3f281c',lema:'¿Quién como Dios?'},gabriel:{n:'San Gabriel',c:'#2f6fbf',c2:'#1f4f8f',h:'#e0b04a',h2:'#c9923b',lema:'Fortaleza de Dios'},rafael:{n:'San Rafael',c:'#2e8b57',c2:'#1f6a40',h:'#a8683a',h2:'#865228',lema:'Dios sana'}};
-const gk=()=>{try{const v=localStorage.getItem('prog_angel');return (AR[v]||v==='todos')?v:'gabriel'}catch(e){return 'gabriel'}};
+const AR={angelito:{n:'Angelito',c:'#7b1e3a',c2:'#5e1730',h:'#6b4226',h2:'#4a2d18',lema:'Aquí estoy para ayudarte'}};
+const gk=()=>'angelito';
 window.ANGELES=AR;window.angelKey=gk;
+const DEF={prog_angtun:'#ffffff',prog_anghair:'#6b4226'};
+const lum=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h);if(!m)return 1;const n=parseInt(m[1],16);return (.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))/255};
+window.angelStyle={get:k=>{try{return localStorage.getItem(k)||DEF[k]}catch(e){return DEF[k]}},
+  set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}window.angelStyle.apply()},
+  apply:()=>{const e=document.getElementById('angel');if(!e)return;const t=window.angelStyle.get('prog_angtun'),h=window.angelStyle.get('prog_anghair');
+    e.style.setProperty('--tun',t);e.style.setProperty('--hair',h);e.style.setProperty('--sash',lum(t)>.6?'#7b1e3a':'#e8b93a')}};
 const feather=`<g transform="rotate(-18 16 11)"><ellipse cx="16" cy="11" rx="12.500" ry="10" fill="url(#agw)" stroke="#dcc486" stroke-width="1.300"/></g><g transform="rotate(14 20 23)"><ellipse cx="20" cy="23.500" rx="8.500" ry="7" fill="url(#agw)" stroke="#dcc486" stroke-width="1.300"/></g><g transform="rotate(-18 16 11)"><ellipse cx="16" cy="11" rx="11.600" ry="9.100" fill="url(#agw)"/></g><g transform="rotate(14 20 23)"><ellipse cx="20" cy="23.500" rx="7.600" ry="6.100" fill="url(#agw)"/></g><circle cx="13" cy="9.500" r="3" fill="#f6ebcf"/><circle cx="19" cy="23" r="2" fill="#f6ebcf"/>`;
 const wing=`<svg viewBox="0 0 32 32" width="21" height="21" style="overflow:visible">${feather}</svg>`;
 function one(k,i){const a=AR[k];
-return `<div class="ag-scene" style="--d:-${(i||0)*1.1}s"><div class="ag-fl"><div class="ag-w l">${wing}</div><div class="ag-w r">${wing}</div><svg class="ag-b" viewBox="0 0 44 54" width="44" height="54" style="overflow:visible"><defs><linearGradient id="agw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e5c8"/></linearGradient><radialGradient id="agh" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#f3c4a0"/></radialGradient><linearGradient id="agr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dde2"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#e2d8de"/></linearGradient><radialGradient id="agg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e8b93a"/></radialGradient></defs>
-<path d="M9 51c-1.500-9 2-17 13-17s14.500 8 13 17c-8 2.200-18 2.200-26 0z" fill="url(#agr)" stroke="#d9ced4" stroke-width=".8"/>
-<path d="M14 49c1-5 1.500-9 3-12M30 49c-1-5-1.500-9-3-12M22 50v-8" fill="none" stroke="#e3d9de" stroke-width=".9" stroke-linecap="round"/>
-<path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c}" stroke-width="3.200" stroke-linecap="round"/>
-<path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c2}" stroke-width=".7" stroke-dasharray="1.500 2" stroke-linecap="round" opacity=".6"/>
+return `<div class="ag-scene" style="--d:-${(i||0)*1.1}s"><div class="ag-fl"><div class="ag-w l">${wing}</div><div class="ag-w r">${wing}</div><svg class="ag-b" viewBox="0 0 44 54" width="44" height="54" style="overflow:visible"><defs><linearGradient id="agw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e5c8"/></linearGradient><linearGradient id="agsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".4" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient><radialGradient id="agh" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#f3c4a0"/></radialGradient><linearGradient id="agr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dde2"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#e2d8de"/></linearGradient><radialGradient id="agg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e8b93a"/></radialGradient></defs>
+<path d="M9 51c-1.500-9 2-17 13-17s14.500 8 13 17c-8 2.200-18 2.200-26 0z" style="fill:var(--tun,#fff)" stroke="rgba(0,0,0,.2)" stroke-width=".8"/><path d="M9 51c-1.500-9 2-17 13-17s14.500 8 13 17c-8 2.200-18 2.200-26 0z" fill="url(#agsh)"/>
+<path d="M14 49c1-5 1.500-9 3-12M30 49c-1-5-1.500-9-3-12M22 50v-8" fill="none" stroke="rgba(0,0,0,.13)" stroke-width=".9" stroke-linecap="round"/>
+<path d="M11.500 43c6 3 15 3 21 0" fill="none" style="stroke:var(--sash,#7b1e3a)" stroke-width="3.200" stroke-linecap="round"/>
+<path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="1.500 2" stroke-linecap="round" opacity=".6"/>
 <circle cx="10" cy="40" r="3.200" fill="url(#agh)"/><circle class="ag-rest-r" cx="34" cy="40" r="3.200" fill="url(#agh)"/>
 <ellipse cx="17" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/><ellipse cx="27" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/>
-<g class="ag-hd"><ellipse class="ag-halo" cx="22" cy="4" rx="8" ry="2.400" fill="none" stroke="url(#agg)" stroke-width="2.200"/><circle cx="22" cy="22" r="14" fill="url(#agh)"/>
-<path d="M8.500 20c.5-8 6-13 13.500-13s13 5 13.500 13c-3.500-4.200-8-5.800-13.500-5.800S12 15.800 8.500 20z" fill="${a.h}"/>
-<path d="M22 7.500c-2.200-3 2-4.600 3.600-2.500" fill="none" stroke="${a.h}" stroke-width="2" stroke-linecap="round"/>
+<g class="ag-hd"><ellipse class="ag-halo" cx="22" cy="1" rx="8" ry="2.400" fill="none" stroke="url(#agg)" stroke-width="2.200"/><circle cx="22" cy="22" r="14" fill="url(#agh)"/>
+<g class="ag-hair" style="fill:var(--hair,#6b4226);stroke:rgba(0,0,0,.25);stroke-width:.5"><circle cx="9.500" cy="18" r="3.800"/><circle cx="34.500" cy="18" r="3.800"/><circle cx="8.500" cy="24" r="3"/><circle cx="35.500" cy="24" r="3"/><circle cx="12" cy="12.500" r="4"/><circle cx="32" cy="12.500" r="4"/><circle cx="16.500" cy="9" r="4"/><circle cx="27.500" cy="9" r="4"/><circle cx="22" cy="7.500" r="4.200"/><circle cx="15" cy="15" r="3.400"/><circle cx="20" cy="13.500" r="3.400"/><circle cx="25.500" cy="13.500" r="3.400"/><circle cx="30" cy="15" r="3.400"/></g>
+
 <circle cx="16.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="27.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="17.200" cy="23.800" r=".7" fill="#fff"/><circle cx="28.200" cy="23.800" r=".7" fill="#fff"/>
 <circle cx="12.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/><circle cx="31.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/>
 <path class="ag-mouth" d="M19 30c1.800 2 4.200 2 6 0" fill="none" stroke="#a3524a" stroke-width="1.400" stroke-linecap="round"/><path class="ag-smile" d="M17.600 29.200c.8 4.600 8 4.600 8.800 0z" fill="#b5524a" stroke="#a3524a" stroke-width="1" stroke-linejoin="round"/><ellipse class="ag-smile" cx="22" cy="32.600" rx="2" ry="1.100" fill="#f08a8a"/></g><g class="ag-earg"><path d="M32 41C37.500 39 39.500 32 38 26" fill="none" stroke="#d9ced4" stroke-width="5.400" stroke-linecap="round"/><path d="M32 41C37.500 39 39.500 32 38 26" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="37.800" cy="24" rx="3.600" ry="4.200" fill="url(#agh)" stroke="#e2a982" stroke-width=".7"/><path d="M36.400 21.800c.9-1.400 2.700-1.400 3.500.1M36.200 24.200c1.300.9 2.500.9 3.600 0" fill="none" stroke="#e2a982" stroke-width=".7" stroke-linecap="round"/><path class="ag-wv" d="M42.200 20c1.500 2.200 1.500 5.600 0 7.800" fill="none" stroke="#e8b93a" stroke-width="1.200" stroke-linecap="round"/><path class="ag-wv w2" d="M45 17.500c2.600 3.200 2.600 8.800 0 12" fill="none" stroke="#e8b93a" stroke-width="1.200" stroke-linecap="round"/></g></svg><div class="ag-sh"></div></div></div>`}
-const build=k=>k==='todos'?['miguel','gabriel','rafael'].map(one).join(''):one(k,0);
+const build=k=>one('angelito',0);
 const d=document.createElement('div');d.id='angel';d.setAttribute('role','button');
-window.setAngel=k=>{if(!AR[k]&&k!=='todos')k='gabriel';try{localStorage.setItem('prog_angel',k)}catch(e){}d.classList.toggle('trio',k==='todos');d.innerHTML=build(k);d.title=(k==='todos'?'Los tres arcángeles':AR[k].n)+' · tu ayudante';d.setAttribute('aria-label',d.title)};
+window.setAngel=k=>{k='angelito';d.classList.remove('trio');d.innerHTML=build(k);window.angelStyle.apply();d.title=(k==='todos'?'Los tres arcángeles':AR[k].n)+' · tu ayudante';d.setAttribute('aria-label',d.title)};
 let moved=false;
 d.onclick=()=>{if(moved){moved=false;return}window.angelito&&window.angelito()};
 d.oncontextmenu=e=>e.preventDefault();
