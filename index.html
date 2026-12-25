@@ -4958,6 +4958,14 @@ function parse(txt,P){
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 let DICT=null;const TG={on:null,sr:null};
 try{if(window.claude&&typeof claude.use==='function')claude.use('dictation').then(d=>{if(!d)return;DICT=d;d.onPartial(({text})=>TG.on&&TG.on.part(text));d.onFinal(({text})=>TG.on&&TG.on.fin(text));d.onState(({state})=>TG.on&&TG.on.st(state))}).catch(()=>{})}catch(e){}
+const NAT=()=>!!(window.AndroidApp&&typeof AndroidApp.micStart==='function');
+let NMODE='ptt',natWake=false;
+window.__angVoice=(t,x)=>{
+  if(NMODE==='wake'){if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
+  const g=TG.on;if(!g)return;
+  if(t==='start')g.st('listening');else if(t==='partial')g.part(x);else if(t==='final'){g.fin(x);if(wakeOn())setTimeout(wakeStart,900)}
+  else if(t==='end')g.st('idle');
+  else if(t==='error'){g.st('idle');g.err&&g.err(x);if(wakeOn())setTimeout(wakeStart,900)}};
 let wr=null,waitNext=false;const wakeOn=()=>{try{return localStorage.getItem('prog_angwake')==='1'}catch(e){return false}};
 function wakeHandle(t){
   if(waitNext){waitNext=false;if(window.__angAsk){window.__angAsk(t)}return}
@@ -4965,15 +4973,15 @@ function wakeHandle(t){
   const nm=norm(m[1]);if(/miguel/.test(nm))setAngel('miguel');else if(/gabriel/.test(nm))setAngel('gabriel');else if(/rafael/.test(nm))setAngel('rafael');
   window.angelito(true);const rest=(m[2]||'').trim();
   if(rest.length>2){window.__angAsk&&window.__angAsk(rest)}else{waitNext=true;const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}}
-function wakeStart(){if(!SRC||wr||!wakeOn())return;document.body.classList.add('angwake');
+function wakeStart(){if(!wakeOn())return;if(NAT()){NMODE='wake';natWake=true;document.body.classList.add('angwake');try{AndroidApp.micStart(true)}catch(e){}return}if(!SRC||wr)return;document.body.classList.add('angwake');
   try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;
     wr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)wakeHandle(e.results[i][0].transcript)}};
     wr.onend=()=>{wr=null;if(wakeOn())setTimeout(wakeStart,500)};
     wr.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){try{localStorage.setItem('prog_angwake','0')}catch(x){}document.body.classList.remove('angwake')}};
     wr.start()}catch(e){wr=null}}
 function wakeSet(on){try{localStorage.setItem('prog_angwake',on?'1':'0')}catch(e){}
-  if(on)wakeStart();else{document.body.classList.remove('angwake');try{wr&&wr.stop()}catch(e){}}}
-document.addEventListener('pointerdown',()=>{if(wakeOn()&&!wr)wakeStart()},{once:true,capture:true});
+  if(on)wakeStart();else{document.body.classList.remove('angwake');natWake=false;try{wr&&wr.stop()}catch(e){}if(NAT()){try{AndroidApp.micStop()}catch(e){}NMODE='ptt'}}}
+document.addEventListener('pointerdown',()=>{if(wakeOn()&&!wr&&!natWake)wakeStart()},{once:true,capture:true});
 window.angelito=function(keep){
   let o=document.getElementById('angl');if(o){if(keep)return;o.remove();return}
   o=document.createElement('div');o.id='angl';document.body.append(o);
@@ -5014,15 +5022,17 @@ window.angelito=function(keep){
     const go=()=>{if(navCmd(asist.value)){close();return}const r=parse(asist.value,P);if(!r){const t0=asist.value;asist.value='';ask(t0);return}
       msg=r.body;if(r.hit.length===1){sel=r.hit[0];hint.textContent=''}else if(r.hit.length>1){filt=norm(r.q);sel=null;hint.textContent='Hay varias personas con ese nombre. Elige una.'}else{hint.textContent='No encuentro a «'+r.q+'» en tu lista.'}draw()};
     const hint=el2('div',{class:'angm'},'');
-    const canMic=!!(DICT||SRC);let done=false;
+    const canMic=!!(DICT||SRC||NAT());let done=false;
     const mic=canMic?el2('button',{class:'angb angmic',title:'Hablarle',onclick:()=>{
-      if(mic.classList.contains('on')){try{DICT?DICT.stop():TG.sr&&TG.sr.stop()}catch(e){}return}
+      if(mic.classList.contains('on')){try{NAT()?AndroidApp.micStop():DICT?DICT.stop():TG.sr&&TG.sr.stop()}catch(e){}return}
       done=false;const fin=t=>{if(done)return;done=true;asist.value=t;mic.classList.remove('on');setTimeout(()=>{if(asist.isConnected)go()},250)};
       TG.on={part:t=>{asist.value=t},fin,st:s=>mic.classList.toggle('on',s==='listening')};
-      if(DICT){DICT.start().catch(e=>{hint.textContent=(e&&e.code==='not_granted')?'No me has dado permiso para el micrófono.':'No puedo usar el micrófono aquí.'})}
+      if(NAT()){TG.on.err=c=>{hint.textContent=c==='perm'?'No me has dado permiso para el micrófono (Ajustes del móvil > Aplicaciones > Aderiz > Permisos).':c==='nosr'?'Este móvil no tiene reconocimiento de voz instalado.':c==='nomatch'?'No te he oído. Prueba otra vez, un poco más cerca.':'No he podido escucharte ahora.'};
+        NMODE='ptt';try{AndroidApp.micStop()}catch(e){}setTimeout(()=>{try{AndroidApp.micStart(false)}catch(e){}},250)}
+      else if(DICT){DICT.start().catch(e=>{hint.textContent=(e&&e.code==='not_granted')?'No me has dado permiso para el micrófono.':'No puedo usar el micrófono aquí.'})}
       else{try{const r=new SRC();r.lang='es-ES';r.interimResults=true;r.onresult=e=>{let tx='',f=false;for(const x of e.results){tx+=x[0].transcript;if(x.isFinal)f=true}TG.on.part(tx);if(f)TG.on.fin(tx)};r.onend=()=>mic.classList.remove('on');r.onerror=e=>{mic.classList.remove('on');hint.textContent=e.error==='not-allowed'?'No me has dado permiso para el micrófono.':'No te he oído bien.'};TG.sr=r;r.start();mic.classList.add('on')}catch(e){hint.textContent='No puedo usar el micrófono aquí.'}}}},'🎤'):null;
     card.append(el2('div',{class:'angs'},asist,mic,el2('button',{class:'angb',onclick:go},'Enviar')),hint);
-    if(SRC)card.append(el2('div',{class:'angm',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();wakeSet(!wakeOn());draw()}},wakeOn()?'👂 Escuchándote: di «Angelito…» · tocar para apagar':'👂 Que me escuche siempre (di «Angelito…»)')));
+    if(SRC||NAT())card.append(el2('div',{class:'angm',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();wakeSet(!wakeOn());draw()}},wakeOn()?'👂 Escuchándote: di «Angelito…» · tocar para apagar':'👂 Que me escuche siempre (di «Angelito…»)')));
     if(sel){
       card.append(el2('div',{class:'angsel'},el2('b',{},sel.n),el2('button',{onclick:()=>{sel=null;draw()}},'cambiar')));
       const ph=el2('input',{type:'tel',class:'angi',placeholder:'Teléfono (ej. 600 123 456)',value:sel.tel,onchange:e=>{sel.tel=e.target.value.trim();sel.o.tel=sel.tel;try{sel.src==='wa'?waSave():saveDir()}catch(x){}}});
