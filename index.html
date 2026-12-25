@@ -4770,6 +4770,9 @@ window.actCard=function(){
   return c};
 })();
 
+/* ---- aviso APK antiguo ---- */
+;(function(){if(!(window.AndroidApp&&typeof AndroidApp.waShow!=='function'))return;
+setInterval(()=>{const w=document.getElementById('wam');if(!w||w.style.display==='none'||w.querySelector('.wold'))return;const c=w.querySelector('.card')||w;c.insertBefore(el('div',{class:'wold',style:'background:#fff3cd;color:#664d03;padding:8px 10px;font-size:12px;border-radius:8px;margin:6px'},'⚠ Tienes una versión antigua de la app Aderiz (sin WhatsApp integrado). Instala el último Aderiz.apk (versión 1.2) para ver WhatsApp aquí dentro.'),c.children[1]||null)},1000)})();
 /* ---- WhatsApp Web dentro de la herramienta (solo en el APK nuevo) ---- */
 ;(function(){
 if(!(window.AndroidApp&&typeof AndroidApp.waShow==='function'))return;
@@ -4784,7 +4787,7 @@ window.wamRender=function(){
   w.classList.add('wamn');
   const card=el('div',{class:'card wamc'});
   const head=el('div',{class:'wamh',style:WNS,onpointerdown:e=>wdrag(e,w,WM,wamSave),ondblclick:e=>{if(e.target.closest('button'))return;WM.x=null;WM.y=null;wamSave();wamRender()}},
-    el('b',{style:'flex:1'},'💬 WhatsApp'),
+    el('b',{style:'flex:1'},'💬 WhatsApp',el('small',{id:'wavr',style:'font-weight:400;opacity:.75;margin-left:6px;font-size:10px'},'app '+(()=>{try{return AndroidApp.ver()}catch(e){return '?'}})())),
     el('button',{title:WM.only!==false?'Ahora: solo tu lista de Aderiz. Toca para ver todos':'Ahora: todos los chats. Toca para ver solo tu lista',class:'wafl'+(WM.only!==false?' on':''),onclick:()=>{WM.only=!(WM.only!==false);wamSave();last='';pushF();wamRender()}},WM.only!==false?'Solo lista ✓':'Todos'),
     el('button',{title:'Recargar',onclick:()=>{try{AndroidApp.waReload()}catch(e){}}},'↻'),
     el('button',{title:'Mis chats de Aderiz',onclick:()=>{tab='wa';render()}},'📋'),
@@ -4792,7 +4795,8 @@ window.wamRender=function(){
   const ph=el('div',{id:'wawv',class:'wawv'},el('div',{class:'wamld'},'Cargando WhatsApp…'));
   card.append(head,ph);w.append(card);w.style.display='';
 };
-setInterval(()=>{const ph=document.getElementById('wawv');
+setInterval(()=>{const v=document.getElementById('wavr'),ph0=document.getElementById('wawv');if(v&&ph0){try{const i=AndroidApp.waInfo();if(i&&v.dataset.i!==i){v.dataset.i=i;v.title=i;const m=/(unsupported|update|actualiz|compatible|navegador|browser)/i.test(i);v.textContent=(m?'⚠ ':'')+'app '+AndroidApp.ver()+(m?' · WhatsApp rechaza este navegador':'')}}catch(e){}}
+  const ph=document.getElementById('wawv');
   if(!WM.open||!ph){hide();return}
   const r=ph.getBoundingClientRect();if(r.width<50){hide();return}
   const k=[r.left,r.top,r.width,r.height].map(Math.round).join(',');
