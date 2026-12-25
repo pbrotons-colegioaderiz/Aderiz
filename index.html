@@ -1114,7 +1114,7 @@ html.dk #wem{background:#2b2427;color:#f3e6ea;border-color:#4a3e43}html.dk #wem 
 @media(min-width:1000px){#wcl,#wem{bottom:56px}}
 
 @keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-#wdock button.wig{animation:wig .35s infinite;cursor:grab}
+#wdock .wlift{box-shadow:0 8px 18px rgba(0,0,0,.35)!important;cursor:grabbing}#wdock *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#wdock a,#wdock button{touch-action:none}
 
 #wcl .wx,#wem .wx,#wem .wr2{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;width:22px;height:22px;font-size:17px;padding:0}
 
@@ -4347,36 +4347,31 @@ window.__wcl={isOpen:()=>ST.open,close(){if(ST.open){ST.open=false;save();draw()
 try{dk();draw()}catch(e){}
 })();
 
-/* ---- Orden de las herramientas (arrastrar) ---- */
+/* ---- Orden de las herramientas: mantener pulsado y arrastrar ---- */
 ;(function(){
-const K='prog_dkord';let EDIT=false;let ORD=[];try{ORD=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
-const items=d=>[...d.children].filter(c=>c.tagName==='BUTTON'&&c.id!=='wedt'&&c!==d.lastElementChild);
+const K='prog_dkord';let ORD=[];try{ORD=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+const key=b=>b.title||b.getAttribute('aria-label')||'';
+const items=d=>[...d.children].filter(c=>(c.tagName==='BUTTON'||c.tagName==='A')&&c!==d.lastElementChild);
 function apply(){const d=document.getElementById('wdock');if(!d||d.children.length<3)return;
-  const last=d.lastElementChild;let it=items(d);
-  const key=b=>b.title||b.getAttribute('aria-label')||'';
-  const idx=b=>{const i=ORD.indexOf(key(b));return i<0?999:i};
-  it.sort((a,b)=>idx(a)-idx(b));
-  let e=document.getElementById('wedt');
-  if(!e){e=document.createElement('button');e.id='wedt'}
-  e.title=EDIT?'Terminar de ordenar':'Cambiar el orden de las herramientas';
-  e.style.cssText='min-width:30px;height:30px;border-radius:999px;border:1px dashed #7b1e3a;background:'+(EDIT?'#7b1e3a':'#fff')+';color:'+(EDIT?'#fff':'#7b1e3a')+';cursor:pointer;font-weight:700;font-size:13px;padding:0 6px';
-  e.textContent=EDIT?'✓':'⇄';e.onclick=ev=>{ev.stopPropagation();EDIT=!EDIT;if(!EDIT)save();apply()};
-  it.forEach(b=>d.insertBefore(b,last));d.insertBefore(e,last);
-  it.forEach(b=>{b.classList.toggle('wig',EDIT);b.style.touchAction=EDIT?'none':b.style.touchAction});
-}
-function save(){const d=document.getElementById('wdock');if(!d)return;ORD=items(d).map(b=>b.title||b.getAttribute('aria-label')||'');try{localStorage.setItem(K,JSON.stringify(ORD))}catch(e){}}
-document.addEventListener('click',e=>{if(!EDIT)return;const d=document.getElementById('wdock');if(d&&d.contains(e.target)&&e.target.closest('#wedt')==null){e.stopPropagation();e.preventDefault()}},true);
-let drag=null;
-document.addEventListener('pointerdown',e=>{if(!EDIT)return;const d=document.getElementById('wdock');const b=e.target.closest&&e.target.closest('#wdock button.wig');if(!b||!d)return;
-  e.preventDefault();drag={b,x:e.clientX,dx:0};b.setPointerCapture&&b.setPointerCapture(e.pointerId);b.style.zIndex=5;b.style.transition='none'},true);
-document.addEventListener('pointermove',e=>{if(!drag)return;const d=document.getElementById('wdock');const b=drag.b;drag.dx=e.clientX-drag.x;b.style.transform='translateX('+drag.dx+'px) scale(1.12)';
-  const it=items(d);const i=it.indexOf(b);const r=b.getBoundingClientRect(),c=r.left+r.width/2;
-  const nx=it[i+1],pv=it[i-1];
-  if(nx){const q=nx.getBoundingClientRect();if(c>q.left+q.width/2){const w=q.width+8;d.insertBefore(nx,b);drag.x+=w;drag.dx=e.clientX-drag.x;b.style.transform='translateX('+drag.dx+'px) scale(1.12)'}}
-  if(pv){const q=pv.getBoundingClientRect();if(c<q.left+q.width/2){const w=q.width+8;d.insertBefore(b,pv);drag.x-=w;drag.dx=e.clientX-drag.x;b.style.transform='translateX('+drag.dx+'px) scale(1.12)'}}
-},true);
-const end=()=>{if(!drag)return;const b=drag.b;b.style.transform='';b.style.zIndex='';b.style.transition='';drag=null;save()};
+  const old=document.getElementById('wedt');if(old)old.remove();
+  const last=d.lastElementChild;const idx=b=>{const i=ORD.indexOf(key(b));return i<0?999:i};
+  const it=items(d).sort((a,b)=>idx(a)-idx(b));it.forEach(b=>{d.insertBefore(b,last);b.draggable=false});}
+function save(){const d=document.getElementById('wdock');if(!d)return;ORD=items(d).map(key);try{localStorage.setItem(K,JSON.stringify(ORD))}catch(e){}}
+let st=null,swallow=false;
+const place=e=>{const d=document.getElementById('wdock');const b=st.b;st.dx=e.clientX-st.x;b.style.transform='translateX('+st.dx+'px) scale(1.15)';
+  const it=items(d);const i=it.indexOf(b);const r=b.getBoundingClientRect(),c=r.left+r.width/2;const nx=it[i+1],pv=it[i-1];
+  if(nx){const q=nx.getBoundingClientRect();if(c>q.left+q.width/2){const w=q.width+8;d.insertBefore(nx,b);st.x+=w;st.dx=e.clientX-st.x;b.style.transform='translateX('+st.dx+'px) scale(1.15)'}}
+  if(pv){const q=pv.getBoundingClientRect();if(c<q.left+q.width/2){const w=q.width+8;d.insertBefore(b,pv);st.x-=w;st.dx=e.clientX-st.x;b.style.transform='translateX('+st.dx+'px) scale(1.15)'}}};
+document.addEventListener('pointerdown',e=>{const d=document.getElementById('wdock');const b=e.target.closest&&e.target.closest('#wdock button,#wdock a');if(!b||!d||b===d.lastElementChild)return;
+  st={b,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,on:false,id:e.pointerId,dx:0};
+  st.t=setTimeout(()=>{if(!st)return;st.on=true;try{b.setPointerCapture(st.id)}catch(x){}b.classList.add('wlift');b.style.zIndex=5;b.style.transition='none';if(navigator.vibrate)try{navigator.vibrate(15)}catch(x){}},450)},true);
+document.addEventListener('pointermove',e=>{if(!st)return;
+  if(!st.on){if(Math.hypot(e.clientX-st.x0,e.clientY-st.y0)>10){clearTimeout(st.t);st=null}return}
+  e.preventDefault();place(e)},true);
+const end=()=>{if(!st)return;clearTimeout(st.t);if(st.on){const b=st.b;b.style.transform='';b.style.zIndex='';b.style.transition='';b.classList.remove('wlift');swallow=true;setTimeout(()=>swallow=false,350);save()}st=null};
 document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+document.addEventListener('click',e=>{if(swallow&&e.target.closest&&e.target.closest('#wdock')){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#wdock'))e.preventDefault()},true);
 const bd=window.dockRender;if(typeof bd==='function'){window.dockRender=function(){bd.apply(this,arguments);try{apply()}catch(e){}}}
 try{apply()}catch(e){}
 })();
