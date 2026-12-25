@@ -4,6 +4,10 @@ const SC='https://www.googleapis.com/auth/gmail.modify https://www.googleapis.co
 const LS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},SS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 const OWNER='pbrotons@colegioaderiz.com';
 let tok=LS('prog_gtok'),exp=+LS('prog_gexp')||0;
+
+(function(){const h=location.hash||'';if(h.indexOf('access_token=')<0||h.indexOf('state=gmcp')<0)return;
+  const q=new URLSearchParams(h.slice(1));const t=q.get('access_token');if(t){tok=t;exp=Date.now()+(+q.get('expires_in')||3600)*1000;SS('prog_gtok',tok);SS('prog_gexp',String(exp))}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 const valid=()=>tok&&Date.now()<exp-60000;
 const NOAV=()=>{const e=new Error('NOAVAIL');return e};
 async function api(url,opt){
@@ -82,13 +86,13 @@ let gis=null;const loadGis=()=>gis||(gis=new Promise((res,rej)=>{const s=documen
 function ask(){return new Promise(res=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif';
   d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);color:#2a2527"><b style="font-size:16px">Conectar Gmail, Drive y Calendar</b><p style="font-size:13px;line-height:1.5;margin:8px 0">Pega aquí el <b>ID de cliente</b> de Google (acaba en <code>.apps.googleusercontent.com</code>). Solo hay que hacerlo una vez en este dispositivo. No es una contraseña.</p><input id="gcid" placeholder="123456789-abc….apps.googleusercontent.com" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:13px"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button id="gno" style="padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#fff">Cancelar</button><button id="gok" style="padding:8px 14px;border-radius:8px;border:0;background:#7b1e3a;color:#fff;font-weight:700">Conectar</button></div></div>';
   document.body.append(d);d.querySelector('#gno').onclick=()=>{d.remove();res('')};d.querySelector('#gok').onclick=()=>{const v=d.querySelector('#gcid').value.trim();d.remove();res(v)}})}
+const REDIR=()=>location.origin+location.pathname;
 async function connect(){let cid=LS('prog_gcid');if(!cid){cid=await ask();if(!/\.apps\.googleusercontent\.com$/.test(cid)){if(cid)alert('Ese ID no parece válido.');return}SS('prog_gcid',cid)}
-  try{await loadGis()}catch(e){alert('No se pudo cargar el inicio de sesión de Google. Comprueba la conexión.');return}
-  const tc=google.accounts.oauth2.initTokenClient({client_id:cid,scope:SC,hint:OWNER,callback:r=>{if(r&&r.access_token){tok=r.access_token;exp=Date.now()+(+r.expires_in||3600)*1000;SS('prog_gtok',tok);SS('prog_gexp',String(exp));chip();try{if(typeof render==='function')render();document.dispatchEvent(new Event('gmcp-ok'))}catch(e){}}else if(r&&r.error){alert('Google: '+r.error+(r.error_description?' · '+r.error_description:''))}},error_callback:e=>{if(e&&e.type!=='popup_closed')alert('No se pudo abrir la ventana de Google ('+(e.type||'error')+'). Permite las ventanas emergentes.')}});
-  tc.requestAccessToken({prompt:LS('prog_gdone')?'':'consent'});SS('prog_gdone','1')}
+  const u='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:cid,redirect_uri:REDIR(),response_type:'token',scope:SC,include_granted_scopes:'true',login_hint:OWNER,state:'gmcp',prompt:LS('prog_gdone')?'':'consent'});
+  SS('prog_gdone','1');location.href=u}
 let btn=null;
 function chip(){if(!btn){btn=document.createElement('button');btn.id='gconn';btn.onclick=connect;document.body.append(btn);
     const st=document.createElement('style');st.textContent='#gconn{position:fixed;left:12px;bottom:12px;z-index:70;padding:8px 14px;border-radius:999px;border:1.5px solid #cdaa62;background:#7b1e3a;color:#fff;font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}#gconn:hover{filter:brightness(1.1)}';document.head.append(st)}
   btn.textContent=LS('prog_gdone')?'🔗 Reconectar Google':'🔗 Conectar Gmail, Drive y Calendar';btn.style.display=valid()?'none':'block'}
-window.addEventListener('load',()=>setTimeout(chip,1500));setInterval(()=>{if(btn)btn.style.display=valid()?'none':'block'},30000);
+window.addEventListener('load',()=>setTimeout(chip,1500));(function(){const e=new URLSearchParams((location.hash||'').slice(1)).get('error');if(e){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}setTimeout(()=>alert('Google: '+e),1200)}})();setInterval(()=>{if(btn)btn.style.display=valid()?'none':'block'},30000);
 })();
