@@ -4339,9 +4339,11 @@ function emDraw(){let w=document.getElementById('wem');
   w.querySelector('.whl').onclick=()=>{setHL(HL()==='asunto'?'remitente':'asunto');emDraw()};
   w.querySelector('.wgo').onclick=()=>{tab='mail';try{saveUI()}catch(e){}render()};
   w.querySelectorAll('.we').forEach(r=>r.onclick=()=>{tab='mail';try{saveUI()}catch(e){}render();mlOpen(r.dataset.id)})}
+window.__wem={close(){if(EM.open){EM.open=false;EM.save();emDraw();dk()}}};
 setTimeout(()=>{if(EM.open)emLoad()},800);
 const bd=window.dockRender;if(typeof bd==='function'){window.dockRender=function(){bd.apply(this,arguments);try{dk()}catch(e){}}}
 const br=render;render=function(){br.apply(this,arguments);try{draw();emDraw();hlChip()}catch(e){}};
+window.__wcl={isOpen:()=>ST.open,close(){if(ST.open){ST.open=false;save();draw();dk()}}};
 try{dk();draw()}catch(e){}
 })();
 
@@ -4377,5 +4379,22 @@ const end=()=>{if(!drag)return;const b=drag.b;b.style.transform='';b.style.zInde
 document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
 const bd=window.dockRender;if(typeof bd==='function'){window.dockRender=function(){bd.apply(this,arguments);try{apply()}catch(e){}}}
 try{apply()}catch(e){}
+})();
+
+/* ---- Una sola herramienta abierta a la vez ---- */
+;(function(){
+const closeAll=except=>{
+  try{if(except!=='pomodoro'&&PO.open){PO.open=false;poSave();poRender()}}catch(e){}
+  try{if(except!=='temporizador'&&RT.open){RT.open=false;rtSave();rtRender()}}catch(e){}
+  try{if(except!=='whatsapp'&&WM.open){WM.open=false;wamSave();wamRender()}}catch(e){}
+  try{if(except!=='calculadora'&&CA.open){CA.open=false;caRender()}}catch(e){}
+  try{if(except!=='clases'&&window.__wcl)window.__wcl.close()}catch(e){}
+  try{if(except!=='correo'&&window.__wem)window.__wem.close()}catch(e){}
+};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#wdock button');if(!b)return;
+  const t=(b.title||'').toLowerCase();let k='';
+  if(t==='pomodoro')k='pomodoro';else if(t==='temporizador')k='temporizador';else if(t==='calculadora')k='calculadora';
+  else if(t.includes('whatsapp'))k='whatsapp';else if(t.startsWith('clases de hoy'))k='clases';else if(t.startsWith('correo'))k='correo';
+  if(k)closeAll(k)},true);
 })();
 </script></body></html>
