@@ -1325,14 +1325,14 @@ body.dark #wam .wamenu{background:#2a1f24;border-color:rgba(255,255,255,.15)}bod
 #angl .angav{width:32px;height:32px;border-radius:50%;background:var(--cb,#7b1e3a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 #angl .angn{flex:1;min-width:0;font-weight:600}#angl .angt{font-size:11px;color:var(--mut,#7a6a70)}#angl .angt.new{color:#1f7a3a;font-weight:700}
 body.dark #angl .angc{background:#2a1f24;color:#f3e9ec}body.dark #angl .angi{background:#1f171b}
-#angel{position:fixed;left:12px;bottom:12px;z-index:8800;width:56px;height:64px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 4px rgba(60,20,30,.25))}
+#angel{position:fixed;left:12px;bottom:12px;z-index:8800;width:64px;height:68px;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 4px rgba(60,20,30,.25))}
 body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 #angel .ag-scene{position:relative;width:100%;height:100%;perspective:260px}
-#angel .ag-fl{position:absolute;left:6px;top:6px;width:44px;height:50px;transform-style:preserve-3d;will-change:transform}
+#angel .ag-fl{position:absolute;left:10px;top:4px;width:44px;height:54px;transform-style:preserve-3d;will-change:transform}
 #angel .ag-b{position:absolute;left:0;top:0;transform:translateZ(4px)}
-#angel .ag-w{position:absolute;top:24px;width:19px;height:19px;transform-style:preserve-3d;will-change:transform}
-#angel .ag-w.l{left:-11px;transform-origin:100% 60%;--s:1}
-#angel .ag-w.r{right:-11px;transform-origin:0 60%;--s:-1}
+#angel .ag-w{position:absolute;top:21px;width:25px;height:23px;transform-style:preserve-3d;will-change:transform}
+#angel .ag-w.l{left:-17px;transform-origin:100% 60%;--s:1}
+#angel .ag-w.r{right:-17px;transform-origin:0 60%;--s:-1}
 #angel .ag-w.r svg{transform:scaleX(-1)}
 #angel .ag-halo{transform-origin:22px 4px}
 #angel .ag-sh{position:absolute;left:8px;bottom:-9px;width:28px;height:5px;border-radius:50%;background:rgba(60,20,30,.25);filter:blur(2px);will-change:transform}
@@ -1343,6 +1343,7 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 @keyframes aghalo{0%,100%{opacity:.85}50%{opacity:1}}
 @keyframes agsh{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.75);opacity:.5}}
 @media print{#angel{display:none!important}}
+#angl .angch{display:flex;gap:6px;justify-content:center}#angl .angch button{border:1.5px solid var(--ac);background:transparent;color:var(--ac);border-radius:999px;padding:5px 12px;font:700 12px Inter,system-ui;cursor:pointer}#angl .angch button.on{background:var(--ac);color:#fff}
 #wam .watb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--w);border-bottom:1px solid var(--bd)}
 #wam .wasr{flex:1 1 140px;min-width:0;border:1px solid var(--bd);background:var(--s1,#fff);color:var(--tx);border-radius:999px;padding:7px 12px;font-size:13px}
 #wam .watb .sw button{font-size:12px;padding:5px 10px}
@@ -4956,7 +4957,9 @@ window.angelito=function(){
     if(b){b.click();return true}return false}
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
-    card.append(el2('div',{class:'angh'},el2('b',{},'👼 Angelito'),el2('button',{onclick:close,title:'Cerrar'},'✕')));
+    const AK=window.angelKey(),AA=window.ANGELES;
+    card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AA[AK].n),el2('button',{onclick:close,title:'Cerrar'},'✕')));
+    card.append(el2('div',{class:'angch'},...Object.keys(AA).map(k=>el2('button',{class:k===AK?'on':'',style:'--ac:'+AA[k].c,onclick:()=>{window.setAngel(k);draw()}},AA[k].n.replace('San ','')))),el2('div',{class:'angm',style:'text-align:center'},'«'+AA[AK].lema+'»'));
     const asist=el2('input',{type:'text',class:'angi',placeholder:'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
     const go=()=>{if(navCmd(asist.value)){close();return}const r=parse(asist.value,P);if(!r){hint.textContent='No te he entendido. Prueba: «Escribe a Marta que mañana hay ensayo» o «Abre Tutoría».';return}
       msg=r.body;if(r.hit.length===1){sel=r.hit[0];hint.textContent=''}else if(r.hit.length>1){filt=norm(r.q);sel=null;hint.textContent='Hay varias personas con ese nombre. Elige una.'}else{hint.textContent='No encuentro a «'+r.q+'» en tu lista.'}draw()};
@@ -4981,14 +4984,33 @@ window.angelito=function(){
 })();
 
 
-/* ---- Angelito flotante (toda la aplicación) ---- */
+/* ---- Angelito flotante (toda la aplicación): San Miguel, San Gabriel, San Rafael ---- */
 ;(function(){
 if(document.getElementById('angel'))return;
-const d=document.createElement('div');d.id='angel';d.setAttribute('role','button');d.setAttribute('aria-label','Angelito, tu ayudante');d.title='Angelito · tu ayudante';
-const wing=`<svg viewBox="0 0 20 20" width="19" height="19"><path d="M18 11C19 4 13 0 7 2 2 4 0 9 3 14c2 3 6 4 10 3 3-1 5-3 5-6z" fill="#fff" stroke="#e2c47a" stroke-width="1.1"/><path d="M14 9c-3-2-6-2-8 0" fill="none" stroke="#ecd9a8" stroke-width="1" stroke-linecap="round"/></svg>`;
-d.innerHTML=`<div class="ag-scene"><div class="ag-fl"><div class="ag-w l">${wing}</div><div class="ag-w r">${wing}</div><svg class="ag-b" viewBox="0 0 44 50" width="44" height="50" style="overflow:visible"><defs><radialGradient id="agh" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#f3c4a0"/></radialGradient><radialGradient id="agr" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e9e0e4"/></radialGradient><radialGradient id="agg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e8b93a"/></radialGradient></defs><ellipse class="ag-halo" cx="22" cy="4" rx="8" ry="2.4" fill="none" stroke="url(#agg)" stroke-width="2.2"/><ellipse cx="22" cy="38" rx="12.500" ry="10" fill="url(#agr)" stroke="#ddd2d7" stroke-width=".8"/><ellipse cx="22" cy="40.500" rx="9" ry="2.600" fill="#7b1e3a" opacity=".9"/><circle cx="10.500" cy="35" r="3.300" fill="url(#agh)"/><circle cx="33.500" cy="35" r="3.300" fill="url(#agh)"/><ellipse cx="16.500" cy="47.500" rx="4" ry="2.300" fill="#f3c4a0"/><ellipse cx="27.500" cy="47.500" rx="4" ry="2.300" fill="#f3c4a0"/><circle cx="22" cy="22" r="14.500" fill="url(#agh)"/><path d="M8 19c1-8 7-12 14-12s13 4 14 12c-3-4-8-5.500-14-5.500S11 15 8 19z" fill="#d9a04a"/><path d="M22 7.500c-2-3 2-4.500 3.500-2.500" fill="none" stroke="#d9a04a" stroke-width="2" stroke-linecap="round"/><circle cx="16.500" cy="24" r="2" fill="#4a2a1f"/><circle cx="27.500" cy="24" r="2" fill="#4a2a1f"/><circle cx="17.200" cy="23.300" r=".7" fill="#fff"/><circle cx="28.200" cy="23.300" r=".7" fill="#fff"/><circle cx="12.500" cy="28.500" r="2.800" fill="#f49a9a" opacity=".55"/><circle cx="31.500" cy="28.500" r="2.800" fill="#f49a9a" opacity=".55"/><path d="M19 29.500c1.800 2 4.200 2 6 0" fill="none" stroke="#a3524a" stroke-width="1.400" stroke-linecap="round"/></svg><div class="ag-sh"></div></div></div>`;
+const AR={miguel:{n:'San Miguel',c:'#c0392b',c2:'#8f2418',h:'#5b3a29',h2:'#3f281c',lema:'¿Quién como Dios?'},gabriel:{n:'San Gabriel',c:'#2f6fbf',c2:'#1f4f8f',h:'#e0b04a',h2:'#c9923b',lema:'Fortaleza de Dios'},rafael:{n:'San Rafael',c:'#2e8b57',c2:'#1f6a40',h:'#a8683a',h2:'#865228',lema:'Dios sana'}};
+const gk=()=>{try{const v=localStorage.getItem('prog_angel');return AR[v]?v:'gabriel'}catch(e){return 'gabriel'}};
+window.ANGELES=AR;window.angelKey=gk;
+const feather=`<path d="M23 21C13 21 5 16 1.500 6.500 1 5 2.600 4 3.700 5c2 1.800 4.300 3 6.500 3.200C9.500 5.500 10.500 2.800 13 1.200c.5 2.500 1.800 4.500 3.800 5.600.2-1.800 1.300-3.200 3-4 .8 5 .8 11 .2 18.200z" fill="url(#agw)" stroke="#d9bd78" stroke-width="1" stroke-linejoin="round"/><path d="M20 19C14 17 9 13 6 8M20 14c-3-1-6-3-8-6M21 9c-1.500-.5-3-1.500-4-3" fill="none" stroke="#ecdcae" stroke-width=".9" stroke-linecap="round"/>`;
+const wing=`<svg viewBox="0 0 24 22" width="25" height="23">${feather}</svg>`;
+function build(k){const a=AR[k];
+return `<div class="ag-scene"><div class="ag-fl"><div class="ag-w l">${wing}</div><div class="ag-w r">${wing}</div><svg class="ag-b" viewBox="0 0 44 54" width="44" height="54" style="overflow:visible"><defs><linearGradient id="agw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e5c8"/></linearGradient><radialGradient id="agh" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#f3c4a0"/></radialGradient><linearGradient id="agr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dde2"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#e2d8de"/></linearGradient><radialGradient id="agg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e8b93a"/></radialGradient></defs>
+<ellipse class="ag-halo" cx="22" cy="4" rx="8" ry="2.400" fill="none" stroke="url(#agg)" stroke-width="2.200"/>
+<path d="M9 51c-1.500-9 2-17 13-17s14.500 8 13 17c-8 2.200-18 2.200-26 0z" fill="url(#agr)" stroke="#d9ced4" stroke-width=".8"/>
+<path d="M14 49c1-5 1.500-9 3-12M30 49c-1-5-1.500-9-3-12M22 50v-8" fill="none" stroke="#e3d9de" stroke-width=".9" stroke-linecap="round"/>
+<path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c}" stroke-width="3.200" stroke-linecap="round"/>
+<path d="M11.500 43c6 3 15 3 21 0" fill="none" stroke="${a.c2}" stroke-width=".7" stroke-dasharray="1.500 2" stroke-linecap="round" opacity=".6"/>
+<circle cx="10" cy="40" r="3.200" fill="url(#agh)"/><circle cx="34" cy="40" r="3.200" fill="url(#agh)"/>
+<ellipse cx="17" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/><ellipse cx="27" cy="52" rx="3.800" ry="2" fill="#f3c4a0"/>
+<circle cx="22" cy="22" r="14" fill="url(#agh)"/>
+<path d="M8.500 20c.5-8 6-13 13.500-13s13 5 13.500 13c-3.500-4.200-8-5.800-13.500-5.800S12 15.800 8.500 20z" fill="${a.h}"/>
+<path d="M22 7.500c-2.200-3 2-4.600 3.600-2.500" fill="none" stroke="${a.h}" stroke-width="2" stroke-linecap="round"/>
+<circle cx="16.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="27.500" cy="24.500" r="2" fill="#3d2418"/><circle cx="17.200" cy="23.800" r=".7" fill="#fff"/><circle cx="28.200" cy="23.800" r=".7" fill="#fff"/>
+<circle cx="12.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/><circle cx="31.500" cy="29" r="2.700" fill="#f49a9a" opacity=".5"/>
+<path d="M19 30c1.800 2 4.200 2 6 0" fill="none" stroke="#a3524a" stroke-width="1.400" stroke-linecap="round"/></svg><div class="ag-sh"></div></div></div>`}
+const d=document.createElement('div');d.id='angel';d.setAttribute('role','button');
+window.setAngel=k=>{if(!AR[k])k='gabriel';try{localStorage.setItem('prog_angel',k)}catch(e){}d.innerHTML=build(k);d.title=AR[k].n+' · tu ayudante';d.setAttribute('aria-label',d.title)};
 d.onclick=()=>window.angelito&&window.angelito();
-document.body.append(d);
+document.body.append(d);setAngel(gk());
 })();
 
 /* ---- Botón de pantalla completa en cada herramienta ---- */
