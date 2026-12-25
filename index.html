@@ -4225,14 +4225,14 @@ async function drawAll(){const p=$('#prim');if(!p)return;const y0=p.scrollTop;co
   const R=ST.rng||'sem',F=ST.flt||'all',t0=TODAY,n=R==='hoy'?0:R==='sem'?7:30;const end=(()=>{const d=new Date(t0+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)})();
   const it=[];
   if(F!=='pri')S.forEach(r=>{if(r.d>=t0&&r.d<=end)it.push({d:r.d,t:r.a,k:'sec',l:r.g+' · Música',s:(r.c||'')+(r.av?' · '+r.av:'')})});
-  if(F!=='sec')act.forEach((s,k)=>ds[k].ses.forEach(x=>{if(x.f&&!x.ok&&x.f>=t0&&x.f<=end&&(x.y||'2026-27')===ST.year)it.push({d:x.f,t:'',k:'pri',l:s.n+' · '+x.c+' Primaria',s:x.t||'Sesión sin título'})}));
+  if(F!=='sec')act.forEach((s,k)=>pfSubOn(s.id)&&ds[k].ses.forEach(x=>{if(pfCsOn(x.c)&&x.f&&!x.ok&&x.f>=t0&&x.f<=end&&(x.y||'2026-27')===ST.year)it.push({d:x.f,t:'',k:'pri',l:s.n+' · '+x.c+' Primaria',s:x.t||'Sesión sin título'})}));
   it.sort((a,b)=>a.d===b.d?(a.t||'99').localeCompare(b.t||'99'):a.d.localeCompare(b.d));
   let pn=0,pok=0;ds.forEach(d=>d.ses.forEach(x=>{if((x.y||'2026-27')===ST.year){pn++;if(x.ok)pok++}}));
   const sn=S.filter(r=>r.d<t0).length;
   const days={};it.forEach(x=>(days[x.d]=days[x.d]||[]).push(x));
   const fmt=d=>{const s=new Date(d+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return (d===t0?'Hoy · ':'')+s.charAt(0).toUpperCase()+s.slice(1)};
   const sw=(opts,cur,fn)=>E('div',{class:'sw'},opts.map(([v,l])=>E('button',{class:cur===v?'on':'',onclick:()=>fn(v)},l)));
-  p.replaceChildren(E('div',{class:'navw'},E('div',{class:'bar'},E('div',{class:'tabs'},E('button',{class:'on'},E('span',{class:'ti'},ico('_h',18)),E('span',{class:'tl'},'Agenda conjunta'))),E('div',{class:'filt'},E('span',{class:'flab'},'Periodo'),sw([['hoy','Hoy'],['sem','7 días'],['mes','30 días']],R,v=>{ST.rng=v;drawAll()}),E('span',{class:'flab'},'Ver'),sw([['all','Todo'],['pri','Primaria'],['sec','Secundaria']],F,v=>{ST.flt=v;drawAll()})))),
+  p.replaceChildren(E('div',{class:'navw'},E('div',{class:'bar'},E('div',{class:'tabs'},E('button',{class:'on'},E('span',{class:'ti'},ico('_h',18)),E('span',{class:'tl'},'Agenda conjunta'))),E('div',{class:'filt'},E('span',{class:'flab'},'Periodo'),sw([['hoy','Hoy'],['sem','7 días'],['mes','30 días']],R,v=>{ST.rng=v;drawAll()}),E('span',{class:'flab'},'Ver'),E('div',{class:'sw ms'},[['pri','Primaria'],['sec','Secundaria']].map(([v,l])=>E('button',{class:(F==='all'||F===v)?'on':'',onclick:()=>{const o=v==='pri'?'sec':'pri';ST.flt=F==='all'?o:(F===v?'all':'all');drawAll()}},l))),pfPanel(act)))),
     E('div',{class:'ppc'},
       E('div',{class:'phg',style:'margin-bottom:18px'},
         E('div',{class:'phc',style:'background:color-mix(in srgb,var(--cb) 12%,#fff);cursor:default'},E('div',{class:'phn'},'Secundaria · Música'),E('div',{class:'phf'},'Clases dadas hasta hoy: '+sn+' de '+S.length)),
