@@ -1359,7 +1359,8 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 @media(prefers-reduced-motion:no-preference){#angbub .angdots i{animation:angdot 1.2s infinite both!important}#angbub .angdots i:nth-child(2){animation-delay:.2s!important}#angbub .angdots i:nth-child(3){animation-delay:.4s!important}}
 @keyframes angdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
 @media print{#angbub{display:none!important}}
-#angl .angchat{max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+#angl .angc:not(.angopen) .angx{display:none}
+#angl .angchat{min-height:90px;max-height:34vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 #angl .angchat .me{align-self:flex-end;max-width:85%;background:var(--cb,#7b1e3a);color:#fff;border-radius:14px 14px 3px 14px;padding:7px 11px;white-space:pre-wrap}
 #angl .angchat .bot{align-self:flex-start;max-width:90%;background:rgba(123,30,58,.06);border-left:3px solid var(--ac,#7b1e3a);border-radius:3px 14px 14px 14px;padding:7px 11px;white-space:pre-wrap}
 body.dark #angl .angchat .bot{background:rgba(255,255,255,.07)}
@@ -5022,11 +5023,14 @@ function wakeStart(){if(!wakeOn())return;if(NAT()){NMODE='wake';natWake=true;doc
 function wakeSet(on){try{localStorage.setItem('prog_angwake',on?'1':'0')}catch(e){}
   if(on)wakeStart();else{document.body.classList.remove('angwake');natWake=false;try{wr&&wr.stop()}catch(e){}if(NAT()){try{AndroidApp.micStop()}catch(e){}NMODE='ptt'}}}
 document.addEventListener('pointerdown',()=>{if(wakeOn()&&!wr&&!natWake)wakeStart()},{once:true,capture:true});
+if(NAT()){try{if(localStorage.getItem('prog_angwake')===null)localStorage.setItem('prog_angwake','1')}catch(e){}
+  setTimeout(()=>{if(wakeOn()&&!natWake)wakeStart()},1200);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){natWake=false;setTimeout(()=>{if(wakeOn())wakeStart()},400)}else{natWake=false}})}
 window.angelito=function(keep){
-  let o=document.getElementById('angl');if(o){if(keep)return;if(o.style.display==='none'){o.style.display='';window.__angBub('hide');window.__angPlace&&window.__angPlace();return}o.remove();return}
+  let o=document.getElementById('angl');if(o){if(keep)return;if(o.style.display==='none'){o.style.display='';window.__angBub('hide');window.__angPlace&&window.__angPlace();const fi=o.querySelector('.angs input');if(fi)fi.focus();return}o.remove();return}
   window.__angBub('hide');
   o=document.createElement('div');o.id='angl';document.body.append(o);
-  let sel=null,filt='',msg='',showP=false;
+  let sel=null,filt='',msg='',showP=false,showOpt=false,autoF=!keep;
   const el2=(t,a,...k)=>{const e=document.createElement(t);Object.entries(a||{}).forEach(([x,v])=>{if(x==='class')e.className=v;else if(x.startsWith('on'))e[x]=v;else if(v!=null)e.setAttribute(x,v)});k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e};
   const close=()=>{o.remove();window.__angBub('hide')};
   function navCmd(t){const m=String(t).match(/^\s*(?:abre|abrir|ve a|ir a|llévame a|llevame a|muestra|ens[eé]ñame)\s+(?:la\s+|el\s+|los\s+|las\s+)?(?:pesta[nñ]a\s+|herramienta\s+)?(.+?)\s*$/i);if(!m)return false;const q=norm(m[1]);
@@ -5064,10 +5068,11 @@ window.angelito=function(keep){
   function draw(){const P=people();o.replaceChildren();
     const card=el2('div',{class:'angc'});
     const AK=window.angelKey(),AA=window.ANGELES,AN=AK==='todos'?{n:'Los tres arcángeles',lema:'Miguel · Gabriel · Rafael'}:AA[AK];
-    card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AN.n),el2('button',{onclick:close,title:'Cerrar'},'✕')));
-    card.append(el2('div',{class:'angch'},...Object.keys(AA).concat('todos').map(k=>el2('button',{class:k===AK?'on':'',style:'--ac:'+(k==='todos'?'#7b1e3a':AA[k].c),onclick:()=>{window.setAngel(k);draw()}},k==='todos'?'Los tres':AA[k].n.replace('San ','')))),el2('div',{class:'angm',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
+    card.append(el2('div',{class:'angh'},el2('b',{},'👼 '+AN.n),el2('span',{style:'display:flex;gap:4px'},el2('button',{onclick:()=>{showOpt=!showOpt;draw()},title:'Opciones'},'⚙'),el2('button',{onclick:close,title:'Cerrar'},'✕'))));
+    card.append(el2('div',{class:'angch angx'},...Object.keys(AA).concat('todos').map(k=>el2('button',{class:k===AK?'on':'',style:'--ac:'+(k==='todos'?'#7b1e3a':AA[k].c),onclick:()=>{window.setAngel(k);draw()}},k==='todos'?'Los tres':AA[k].n.replace('San ','')))),el2('div',{class:'angm angx',style:'text-align:center'},'«'+AN.lema+'» · ',el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();window.angelHome&&window.angelHome()}},'Devolverlo a su esquina')));
+    if(!CH.length){card.append(el2('div',{class:'angchat',style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)},el2('div',{class:'bot'},'Hola Paula 😊 ¿En qué te ayudo? Escríbeme aquí abajo o toca el micrófono.')))}
     if(CH.length){const box=el2('div',{class:'angchat','data-c':AK==='todos'?'#7b1e3a':AA[AK].c,style:'--ac:'+(AK==='todos'?'#7b1e3a':AA[AK].c)});CH.forEach(m=>box.append(el2('div',{class:m.role==='user'?'me':'bot'},m.content||'…')));card.append(box,el2('div',{class:'angm',style:'text-align:right'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a)',onclick:e=>{e.preventDefault();CH.length=0;draw()}},'Borrar la conversación')));setTimeout(scrollCh,0)}
-    const asist=el2('input',{type:'text',class:'angi',placeholder:AIOK()?'Pregúntame lo que quieras…':'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
+    const asist=el2('input',{type:'text',class:'angi',placeholder:(AIOK()||window.__sb)?'Escribe un mensaje…':'Dime: «Escribe a Marta que…» o «Abre Correo»',onkeydown:e=>{if(e.key==='Enter')go()}});
     const go=()=>{if(navCmd(asist.value)){close();return}const r=parse(asist.value,P);if(!r){const t0=asist.value;asist.value='';ask(t0);return}
       msg=r.body;if(r.hit.length===1){sel=r.hit[0];hint.textContent=''}else if(r.hit.length>1){filt=norm(r.q);sel=null;hint.textContent='Hay varias personas con ese nombre. Elige una.'}else{hint.textContent='No encuentro a «'+r.q+'» en tu lista.'}draw()};
     const hint=el2('div',{class:'angm'},'');
@@ -5081,7 +5086,7 @@ window.angelito=function(keep){
       else if(DICT){DICT.start().catch(e=>{hint.textContent=(e&&e.code==='not_granted')?'No me has dado permiso para el micrófono.':'No puedo usar el micrófono aquí.'})}
       else{try{const r=new SRC();r.lang='es-ES';r.interimResults=true;r.onresult=e=>{let tx='',f=false;for(const x of e.results){tx+=x[0].transcript;if(x.isFinal)f=true}TG.on.part(tx);if(f)TG.on.fin(tx)};r.onend=()=>mic.classList.remove('on');r.onerror=e=>{mic.classList.remove('on');hint.textContent=e.error==='not-allowed'?'No me has dado permiso para el micrófono.':'No te he oído bien.'};TG.sr=r;r.start();mic.classList.add('on')}catch(e){hint.textContent='No puedo usar el micrófono aquí.'}}}},'🎤'):null;
     card.append(el2('div',{class:'angs'},asist,mic,el2('button',{class:'angb',onclick:go},'Enviar')),hint);
-    if(SRC||NAT())card.append(el2('div',{class:'angm',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();wakeSet(!wakeOn());draw()}},wakeOn()?'👂 Escuchándote: di «Angelito…» · tocar para apagar':'👂 Que me escuche siempre (di «Angelito…»)')));
+    if(SRC||NAT())card.append(el2('div',{class:'angm angx',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();wakeSet(!wakeOn());draw()}},wakeOn()?'👂 Escuchándote: di «Angelito…» · tocar para apagar':'👂 Que me escuche siempre (di «Angelito…»)')));
     if(sel){
       card.append(el2('div',{class:'angsel'},el2('b',{},sel.n),el2('button',{onclick:()=>{sel=null;draw()}},'cambiar')));
       const ph=el2('input',{type:'tel',class:'angi',placeholder:'Teléfono (ej. 600 123 456)',value:sel.tel,onchange:e=>{sel.tel=e.target.value.trim();sel.o.tel=sel.tel;try{sel.src==='wa'?waSave():saveDir()}catch(x){}}});
@@ -5095,8 +5100,9 @@ window.angelito=function(keep){
       const ls=el2('div',{class:'angl2'});const list=()=>{ls.replaceChildren();const L=P.filter(p=>!filt||norm(p.n).includes(filt));
         if(!L.length)ls.append(el2('div',{class:'angm'},'No hay nadie con ese nombre. Añade a la persona en «Mis chats» o en «Gestionar profesorado».'));
         L.forEach(p=>ls.append(el2('button',{class:'angp',onclick:()=>{sel=p;draw()}},el2('span',{class:'angav'},p.n.trim().slice(0,1).toUpperCase()),el2('span',{class:'angn'},p.n),el2('span',{class:'angt'+(p.chat?'':' new')},p.chat?'ya hay chat':'sin chat'))))};
-      if(showP){card.append(f,ls);list()}else card.append(el2('div',{class:'angm',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();showP=true;draw()}},'✉️ Escribir un WhatsApp a una persona de mi lista')))}
-    o.append(card);place()}
+      if(showP){card.append(f,ls);list()}else card.append(el2('div',{class:'angm angx',style:'text-align:center'},el2('a',{href:'#',style:'color:var(--cb,#7b1e3a);font-weight:700',onclick:e=>{e.preventDefault();showP=true;draw()}},'✉️ Escribir un WhatsApp a una persona de mi lista')))}
+    card.classList.toggle('angopen',showOpt||!!sel||showP);
+    o.append(card);place();if(autoF&&!sel&&!showP){const fi=card.querySelector('.angs input');if(fi)fi.focus()}}
   const place=()=>{const a=document.getElementById('angel');if(!a)return;const r=a.getBoundingClientRect(),W=Math.min(380,innerWidth-16);o.style.width=W+'px';
     o.style.left=Math.max(8,Math.min(innerWidth-W-8,r.left))+'px';
     if(r.top>innerHeight/2){o.style.top='auto';o.style.bottom=(innerHeight-r.top+6)+'px';o.style.setProperty('--mh',Math.max(220,r.top-20)+'px')}else{o.style.bottom='auto';o.style.top=(r.bottom+6)+'px';o.style.setProperty('--mh',Math.max(220,innerHeight-r.bottom-20)+'px')}};
