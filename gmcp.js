@@ -1,6 +1,6 @@
 /* Adériz · puente con Gmail y Drive para la app instalada (inicio de sesión de Google) */
 (function(){
-const SC='https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/drive.readonly';
+const SC='https://www.googleapis.com/auth/gmail.modify https://www.googleapis.com/auth/gmail.send https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/calendar';
 const LS=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},SS=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
 const OWNER='pbrotons@colegioaderiz.com';
 let tok=LS('prog_gtok'),exp=+LS('prog_gexp')||0;
@@ -42,6 +42,12 @@ async function replyOpts(id,all,body){const m=await api(GM+'messages/'+id+'?form
   if(all){cc=addrs(H(m,'To')+','+H(m,'Cc')).filter(a=>emailOf(a).toLowerCase()!==me&&!to.some(t=>emailOf(t)===emailOf(a)))}
   let s=H(m,'Subject');if(!/^re:/i.test(s))s='Re: '+s;const mid=H(m,'Message-ID');
   return {raw:mime({to:to.map(emailOf),cc:cc.map(emailOf),subject:s,body,inReplyTo:mid,refs:(H(m,'References')+' '+mid).trim()}),threadId:m.threadId}}
+const CA='https://www.googleapis.com/calendar/v3/';
+function evBody(i){const b={};['summary','description','location'].forEach(k=>{if(i[k]!=null)b[k]=i[k]});
+  if(i.startTime){if(i.allDay){b.start={date:i.startTime.slice(0,10)};b.end={date:(i.endTime||i.startTime).slice(0,10)}}else{b.start={dateTime:i.startTime,timeZone:'Europe/Madrid'};b.end={dateTime:i.endTime||i.startTime,timeZone:'Europe/Madrid'}}}
+  if(i.recurrenceData)b.recurrence=i.recurrenceData;if(i.availability==='AVAILABILITY_FREE')b.transparency='transparent';
+  if(i.overrideReminders)b.reminders={useDefault:false,overrides:i.overrideReminders.map(r=>({method:r.method||'popup',minutes:r.minutes}))};else if(i.useDefaultReminders)b.reminders={useDefault:true};
+  return b}
 const tools={
  Gmail:{
   async search_threads(i){const q=new URLSearchParams({maxResults:String(i.pageSize||20)});if(i.query)q.set('q',i.query);if(i.pageToken)q.set('pageToken',i.pageToken);if(i.includeTrash)q.set('includeSpamTrash','true');
@@ -58,6 +64,12 @@ const tools={
   async unlabel_thread(i){return api(GM+'threads/'+i.threadId+'/modify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({removeLabelIds:i.labelIds||[]})})},
   async trash_thread(i){return api(GM+'threads/'+i.threadId+'/trash',{method:'POST'})},
   async untrash_thread(i){return api(GM+'threads/'+i.threadId+'/untrash',{method:'POST'})}},
+ 'Google Calendar':{
+  async list_calendars(){const r=await api(CA+'users/me/calendarList?maxResults=250');return {calendars:(r.items||[]).map(c=>({id:c.id,summary:c.summaryOverride||c.summary,primary:!!c.primary,accessRole:c.accessRole}))}},
+  async list_events(i){const q=new URLSearchParams({singleEvents:'true',maxResults:String(Math.min(i.pageSize||50,250))});if(i.startTime)q.set('timeMin',new Date(i.startTime).toISOString());if(i.endTime)q.set('timeMax',new Date(i.endTime).toISOString());if(i.orderBy==='startTime')q.set('orderBy','startTime');if(i.fullText)q.set('q',i.fullText);if(i.pageToken)q.set('pageToken',i.pageToken);
+    const r=await api(CA+'calendars/'+encodeURIComponent(i.calendarId||'primary')+'/events?'+q);return {items:r.items||[],nextPageToken:r.nextPageToken||''}},
+  async create_event(i){return api(CA+'calendars/'+encodeURIComponent(i.calendarId||'primary')+'/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(evBody(i))})},
+  async update_event(i){return api(CA+'calendars/'+encodeURIComponent(i.calendarId||'primary')+'/events/'+encodeURIComponent(i.eventId),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(evBody(i))})}},
  'Google Drive':{
   async list_recent_files(i){return drv({orderBy:'viewedByMeTime desc',q:'trashed = false'},i)},
   async search_files(i){let q=String(i.query||'').replace(/\btitle\b/g,'name').replace(/\bparentId\b/g,'parents');return drv({q:q||'trashed = false',orderBy:(i.orderBy||'modifiedTime desc').replace(/^modifiedTime$/,'modifiedTime desc')},i)}}};
@@ -68,7 +80,7 @@ window.__gmcp={async callTool(server,tool,input){const s=tools[server];if(!s||!s
 /* conexión */
 let gis=null;const loadGis=()=>gis||(gis=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=res;s.onerror=()=>rej(new Error('gsi'));document.head.append(s)}));
 function ask(){return new Promise(res=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif';
-  d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);color:#2a2527"><b style="font-size:16px">Conectar Gmail y Drive</b><p style="font-size:13px;line-height:1.5;margin:8px 0">Pega aquí el <b>ID de cliente</b> de Google (acaba en <code>.apps.googleusercontent.com</code>). Solo hay que hacerlo una vez en este dispositivo. No es una contraseña.</p><input id="gcid" placeholder="123456789-abc….apps.googleusercontent.com" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:13px"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button id="gno" style="padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#fff">Cancelar</button><button id="gok" style="padding:8px 14px;border-radius:8px;border:0;background:#7b1e3a;color:#fff;font-weight:700">Conectar</button></div></div>';
+  d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);color:#2a2527"><b style="font-size:16px">Conectar Gmail, Drive y Calendar</b><p style="font-size:13px;line-height:1.5;margin:8px 0">Pega aquí el <b>ID de cliente</b> de Google (acaba en <code>.apps.googleusercontent.com</code>). Solo hay que hacerlo una vez en este dispositivo. No es una contraseña.</p><input id="gcid" placeholder="123456789-abc….apps.googleusercontent.com" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:13px"><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button id="gno" style="padding:8px 14px;border-radius:8px;border:1px solid #ccc;background:#fff">Cancelar</button><button id="gok" style="padding:8px 14px;border-radius:8px;border:0;background:#7b1e3a;color:#fff;font-weight:700">Conectar</button></div></div>';
   document.body.append(d);d.querySelector('#gno').onclick=()=>{d.remove();res('')};d.querySelector('#gok').onclick=()=>{const v=d.querySelector('#gcid').value.trim();d.remove();res(v)}})}
 async function connect(){let cid=LS('prog_gcid');if(!cid){cid=await ask();if(!/\.apps\.googleusercontent\.com$/.test(cid)){if(cid)alert('Ese ID no parece válido.');return}SS('prog_gcid',cid)}
   try{await loadGis()}catch(e){alert('No se pudo cargar el inicio de sesión de Google. Comprueba la conexión.');return}
@@ -77,6 +89,6 @@ async function connect(){let cid=LS('prog_gcid');if(!cid){cid=await ask();if(!/\
 let btn=null;
 function chip(){if(!btn){btn=document.createElement('button');btn.id='gconn';btn.onclick=connect;document.body.append(btn);
     const st=document.createElement('style');st.textContent='#gconn{position:fixed;left:12px;bottom:12px;z-index:70;padding:8px 14px;border-radius:999px;border:1.5px solid #cdaa62;background:#7b1e3a;color:#fff;font:700 12.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}#gconn:hover{filter:brightness(1.1)}';document.head.append(st)}
-  btn.textContent=LS('prog_gdone')?'🔗 Reconectar Gmail y Drive':'🔗 Conectar Gmail y Drive';btn.style.display=valid()?'none':'block'}
+  btn.textContent=LS('prog_gdone')?'🔗 Reconectar Google':'🔗 Conectar Gmail, Drive y Calendar';btn.style.display=valid()?'none':'block'}
 window.addEventListener('load',()=>setTimeout(chip,1500));setInterval(()=>{if(btn)btn.style.display=valid()?'none':'block'},30000);
 })();
