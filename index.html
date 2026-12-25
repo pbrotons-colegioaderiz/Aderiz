@@ -5032,7 +5032,7 @@ window.angelito=function(keep){
     CH.push({role:'user',content:t});const last={role:'assistant',content:''};CH.push(last);draw();
     const bub=()=>{const pp=document.getElementById('angl');if(pp&&pp.style.display==='none')window.__angBub('say',last.content||'…')};
     let S=null;try{S=AIOK()?await window.claude.use('sample'):null}catch(e){S=null}
-    if(!S){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();bub();return}
+    if(!S&&!window.__sb){last.content='Para contestarte por escrito necesito la versión de la aplicación que se abre desde Claude. En esta versión solo entiendo órdenes como «Escribe a Marta que mañana hay ensayo» o «Abre Correo».';draw();bub();return}
     const sys='Eres '+nom+', un angelito ayudante dentro de la aplicación de Paula Brotóns, profesora de música (1º y 2º ESO en Aderiz y Erain, Primaria, coro de alumnas). Los patronos del colegio son los tres arcángeles. Hablas siempre en español de España, con cariño y sencillez, frases cortas y claras, sin adornos ni listas largas. Ayudas con cualquier cosa: programar sesiones y unidades, ideas de actividades y canciones, redactar correos y mensajes, organizar tareas y tiempo, o dudas de música y didáctica. Responde por escrito. Si te piden escribir un WhatsApp a alguien de su lista, usa la herramienta preparar_whatsapp (solo lo prepara, ella lo revisa y lo envía). Si te piden abrir una parte de la aplicación, usa abrir_pestana. No inventes datos del colegio ni de alumnos: si no los sabes, dilo. Hoy es '+new Date().toLocaleDateString('es-ES',{dateStyle:'full'})+'.';
     const hist=CH.slice(0,-1).map((m,i)=>({role:m.role,content:i===0?sys+'\n\nPaula: '+m.content:m.content}));
     const tools=[
@@ -5040,7 +5040,14 @@ window.angelito=function(keep){
         if(hit.length===1){sel=hit[0];msg=String(inp.mensaje||'');return 'Preparado para '+hit[0].n+'. Paula lo revisa y pulsa Abrir el chat.'}
         return hit.length?'Hay varias: '+hit.slice(0,6).map(x=>x.n).join(', '):'No encuentro a esa persona en la lista.'}},
       {name:'abrir_pestana',description:'Abre una pestaña o herramienta de la aplicación (por ejemplo Correo, Tutoría, Temario, WhatsApp).',inputSchema:{type:'object',properties:{nombre:{type:'string'}},required:['nombre']},execute:async inp=>navCmd('abre '+inp.nombre)?'Abierto.':'No encuentro esa pestaña.'}];
-    try{const r=await S(hist,{cache:false,modelTier:'default',tools,onText:({text})=>{last.content=text;const b=botEl();if(b){b.textContent=text;scrollCh()}bub()}});
+    const remote=async()=>{const {data}=await window.__sb.auth.getSession();const tk=data&&data.session&&data.session.access_token;if(!tk)throw{text:'Necesito que inicies sesión en Aderiz con tu cuenta del colegio.'};
+      const ms=CH.slice(0,-1).map(m=>({role:m.role,content:m.content})).slice(-12);while(ms.length&&ms[0].role!=='user')ms.shift();
+      const res=await fetch(window.__sb.supabaseUrl+'/functions/v1/angelito',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tk,apikey:window.__sb.supabaseKey},body:JSON.stringify({system:sys+' Aquí no puedes preparar WhatsApp ni abrir pestañas: si te lo piden, dile que lo escriba como orden, por ejemplo «Escribe a Marta que mañana hay ensayo» o «Abre Correo».',messages:ms})});
+      if(res.status===404)throw{text:'Todavía falta activar al angelito en Supabase (la función «angelito»).'};
+      const j=await res.json().catch(()=>({}));
+      if(!res.ok)throw{text:j.error==='sin_clave'?'Falta poner la clave de Claude en Supabase.':j.error==='no_autorizado'?'Esta cuenta no tiene permiso para usar al angelito.':'No he podido contestar ahora. Prueba otra vez en un momento.'};
+      last.content=j.text||'…';const b=botEl();if(b)b.textContent=last.content;bub();return{text:last.content}};
+    try{const r=S?await S(hist,{cache:false,modelTier:'default',tools,onText:({text})=>{last.content=text;const b=botEl();if(b){b.textContent=text;scrollCh()}bub()}}):await remote();
       last.content=(r&&r.text)||last.content||'…'}
     catch(e){last.content=e&&e.code==='not_granted'?'Necesito tu permiso para poder contestarte. Vuelve a preguntarme y acepta.':e&&e.code==='rate_limited'?'Voy muy rápido y me he cansado un momento. Prueba otra vez en un minuto.':(e&&e.text)||'No he podido contestarte ahora. Prueba de nuevo.'}
     draw();bub();setTimeout(scrollCh,50)}
