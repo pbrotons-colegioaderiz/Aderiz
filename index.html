@@ -1371,11 +1371,11 @@ body.dark #angl .angchat .bot{background:rgba(255,255,255,.07)}
 #angl .angmic.on{background:#c0392b;animation:angpulse 1s ease-in-out infinite}@keyframes angpulse{50%{box-shadow:0 0 0 6px rgba(192,57,43,.25)}}
 #angel .ag-earg,#angel .ag-smile{display:none}
 #angel .ag-hd{transform-box:view-box;transform-origin:22px 38px;transition:transform .35s ease}
-body.angwake #angel .ag-hd,body.anglisten #angel .ag-hd{transform:rotate(9deg)}
-body.angwake #angel .ag-smile,body.anglisten #angel .ag-smile{display:inline}
-body.angwake #angel .ag-mouth,body.anglisten #angel .ag-mouth{display:none}
-body.angwake #angel .ag-earg,body.anglisten #angel .ag-earg{display:inline}
-body.angwake #angel .ag-rest-r,body.anglisten #angel .ag-rest-r{display:none}
+body.anglisten #angel .ag-hd{transform:rotate(9deg)}
+body.anglisten #angel .ag-smile{display:inline}
+body.anglisten #angel .ag-mouth{display:none}
+body.anglisten #angel .ag-earg{display:inline}
+body.anglisten #angel .ag-rest-r{display:none}
 #angel .ag-wv{opacity:.85}
 @media(prefers-reduced-motion:no-preference){#angel .ag-wv{animation:angwv 1.4s ease-in-out infinite both!important}#angel .ag-wv.w2{animation-delay:.25s!important}}
 @keyframes angwv{0%,100%{opacity:.2}50%{opacity:1}}
@@ -4985,8 +4985,9 @@ let DICT=null;const TG={on:null,sr:null};
 try{if(window.claude&&typeof claude.use==='function')claude.use('dictation').then(d=>{if(!d)return;DICT=d;d.onPartial(({text})=>TG.on&&TG.on.part(text));d.onFinal(({text})=>TG.on&&TG.on.fin(text));d.onState(({state})=>TG.on&&TG.on.st(state))}).catch(()=>{})}catch(e){}
 const NAT=()=>!!(window.AndroidApp&&typeof AndroidApp.micStart==='function');
 let NMODE='ptt',natWake=false;
+let lsT=0;const hear=on=>{clearTimeout(lsT);document.body.classList.toggle('anglisten',!!on);if(on)lsT=setTimeout(()=>document.body.classList.remove('anglisten'),2200)};
 window.__angVoice=(t,x)=>{
-  if(NMODE==='wake'){if(t==='partial'&&!waitNext&&!panelShown()){const mm=String(x).match(NAMERE);if(mm)window.__angBub('listen',(mm[2]||'').trim())}if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
+  if(NMODE==='wake'){if(t==='partial')hear(true);else if(t==='final'||t==='end'||t==='error')hear(false);if(t==='partial'&&!waitNext&&!panelShown()){const mm=String(x).match(NAMERE);if(mm)window.__angBub('listen',(mm[2]||'').trim())}if(t==='final')wakeHandle(x);if(t==='error'&&(x==='perm'||x==='nosr')){natWake=false;try{localStorage.setItem('prog_angwake','0')}catch(e){}document.body.classList.remove('angwake')}return}
   const g=TG.on;if(!g)return;
   if(t==='start')g.st('listening');else if(t==='partial')g.part(x);else if(t==='final'){g.fin(x);if(wakeOn())setTimeout(wakeStart,900)}
   else if(t==='end')g.st('idle');
@@ -4995,7 +4996,7 @@ window.__angBub=(mode,text)=>{
   let b=document.getElementById('angbub');clearTimeout(window.__angBubT);
   if(mode==='hide'){b&&b.remove();document.body.classList.remove('anglisten');return}
   if(mode==='hidelisten'){if(b&&b.dataset.m==='listen'){b.remove();document.body.classList.remove('anglisten')}return}
-  document.body.classList.toggle('anglisten',mode==='listen');
+  if(mode!=='listen')document.body.classList.remove('anglisten');
   const a=document.getElementById('angel');if(!a)return;
   if(!b){b=document.createElement('div');b.id='angbub';b.onclick=()=>b.remove();document.body.append(b)}
   b.dataset.m=mode;b.replaceChildren();
@@ -5019,7 +5020,7 @@ function wakeHandle(t){
   const rest=(m[2]||'').trim();
   if(rest.length>2){bgo(rest)}else{waitNext=true;if(panelShown()){const h=document.querySelector('#angl .angm');if(h)h.textContent='Te escucho…'}else{window.__angBub('listen','');setTimeout(()=>{if(waitNext){waitNext=false;window.__angBub('hidelisten')}},12000)}}}
 function wakeStart(){if(!wakeOn())return;if(NAT()){NMODE='wake';natWake=true;document.body.classList.add('angwake');try{AndroidApp.micStart(true)}catch(e){}return}if(!SRC||wr)return;document.body.classList.add('angwake');
-  try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;
+  try{wr=new SRC();wr.lang='es-ES';wr.continuous=true;wr.interimResults=false;wr.onspeechstart=()=>hear(true);wr.onspeechend=()=>hear(false);
     wr.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)wakeHandle(e.results[i][0].transcript)}};
     wr.onend=()=>{wr=null;if(wakeOn())setTimeout(wakeStart,500)};
     wr.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){try{localStorage.setItem('prog_angwake','0')}catch(x){}document.body.classList.remove('angwake')}};
