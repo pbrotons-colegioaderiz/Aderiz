@@ -1290,6 +1290,15 @@ body.sidenav #navtg{display:flex;align-items:center;justify-content:center;posit
 
 #wam.wamn .wamc{width:min(440px,calc(100vw - 20px))!important}
 #wam .wamh b{white-space:nowrap;min-width:0}#wam .wamh .wafl{white-space:nowrap;flex:none}
+#wam .wamh .wspb,#wam .wamh .wexp{display:none!important}
+#wam .wamc{position:relative}
+#wam .wagear{font-size:19px!important}
+#wam .wamenu{display:none;position:absolute;top:46px;right:8px;z-index:20;min-width:250px;max-width:calc(100% - 16px);background:#fff;border:1px solid rgba(123,30,58,.25);border-radius:14px;box-shadow:0 10px 28px rgba(60,10,25,.28);padding:6px}
+#wam .wamenu.on{display:block}
+#wam .wami{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:#2a1a20;font:600 13px/1.25 Inter,system-ui,sans-serif;padding:10px 10px;border-radius:9px;cursor:pointer}
+#wam .wami:hover,#wam .wami:active{background:rgba(123,30,58,.09)}
+#wam .wamic{width:22px;text-align:center;color:var(--cb,#7b1e3a);font-size:16px;flex:none}
+body.dark #wam .wamenu{background:#2a1f24;border-color:rgba(255,255,255,.15)}body.dark #wam .wami{color:#f3e9ec}
 #wam .watb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--w);border-bottom:1px solid var(--bd)}
 #wam .wasr{flex:1 1 140px;min-width:0;border:1px solid var(--bd);background:var(--s1,#fff);color:var(--tx);border-radius:999px;padding:7px 12px;font-size:13px}
 #wam .watb .sw button{font-size:12px;padding:5px 10px}
@@ -4839,7 +4848,7 @@ function paint(){const box=document.getElementById('walist');if(!box)return;box.
   const L=list();
   if(!L.length){box.append(el('div',{class:'wast'},q?'Ningún chat coincide.':(names().length&&WM.only!==false?'Ninguno de los chats de tu lista aparece todavía entre los recientes de WhatsApp. Escribe en el buscador o pulsa 🌐.':'No hay chats.')));return}
   L.forEach(c=>box.append(el('button',{class:'war'+(c.u?' un':''),onclick:()=>openChat(c)},
-    el('span',{class:'waav',style:'background:'+hue(c.n)},ini(c.n)),
+    el('span',{class:'waav',style:c.a?'background:#ddd url('+c.a+') center/cover':'background:'+hue(c.n)},c.a?'':ini(c.n)),
     el('span',{class:'wam1'},el('span',{class:'wan'},c.n),el('span',{class:'wap'},c.p||'')),
     el('span',{class:'wam2'},el('span',{class:'wat'},c.t||''),c.u?el('span',{class:'wab'},c.u>99?'99+':String(c.u)):null))))}
 window.wamRender=function(){
@@ -4852,15 +4861,23 @@ window.wamRender=function(){
   const card=el('div',{class:'card wamc'});
   const head=el('div',{class:'wamh',style:WNS,onpointerdown:e=>wdrag(e,w,WM,wamSave),ondblclick:e=>{if(e.target.closest('button'))return;WM.x=null;WM.y=null;wamSave();wamRender()}},
     el('b',{style:'flex:1'},'💬 WhatsApp',el('small',{id:'wauc',style:'font-weight:600;margin-left:8px;font-size:11px;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 8px'},'')),
-    el('button',{title:WM.only!==false?'Ahora: solo tu lista de Aderiz. Toca para ver todos':'Ahora: todos los chats. Toca para ver solo tu lista',class:'wafl'+(WM.only!==false?' on':''),onclick:()=>{WM.only=!(WM.only!==false);wamSave();wamRender()}},WM.only!==false?'Lista ✓':'Todos'),
-    el('button',{title:'Recargar',onclick:()=>{try{AndroidApp.waReload()}catch(e){}}},'↻'),
-    el('button',{title:'Abrir WhatsApp Web completo',onclick:()=>{try{AndroidApp.waFilter(JSON.stringify(names()),WM.only!==false&&names().length>0);AndroidApp.waFull(true)}catch(e){}}},'🌐'),
-    el('button',{title:'Mis chats de Aderiz',onclick:()=>{tab='wa';render()}},'📋'),
-    el('button',{title:'Minimizar',onclick:()=>{WM.open=false;wamSave();wamRender()}},'–'));
+    el('button',{title:'Opciones',class:'wagear',onpointerdown:e=>e.stopPropagation(),onclick:e=>{e.stopPropagation();const m=document.getElementById('wamenu');if(m)m.classList.toggle('on')}},'⚙'));
+  const mi=(ic,tx,fn)=>el('button',{class:'wami',title:tx,onclick:e=>{e.stopPropagation();const m=document.getElementById('wamenu');if(m)m.classList.remove('on');fn()}},el('span',{class:'wamic'},ic),el('span',{},tx));
+  const hb=s=>{const x=document.querySelector('#wam .wamh '+s);if(x)x.click()};
+  const wf=w.classList.contains('wfull'),ws=w.classList.contains('wsplR')||w.classList.contains('wsplL');
+  const menu=el('div',{id:'wamenu',class:'wamenu',onpointerdown:e=>e.stopPropagation()},
+    mi(WM.only!==false?'✓':'○',WM.only!==false?'Solo mi lista de Aderiz (tocar: ver todos)':'Todos los chats (tocar: solo mi lista)',()=>{WM.only=!(WM.only!==false);wamSave();wamRender()}),
+    mi('↻','Recargar WhatsApp',()=>{try{AndroidApp.waReload()}catch(e){}}),
+    mi('🌐','Abrir WhatsApp Web completo',()=>{try{AndroidApp.waFilter(JSON.stringify(names()),WM.only!==false&&names().length>0);AndroidApp.waFull(true)}catch(e){}}),
+    mi('📋','Mis chats de Aderiz',()=>{tab='wa';render()}),
+    mi('◫',ws?'Quitar pantalla dividida / cambiar lado':'Dividir pantalla con la aplicación',()=>hb('.wspb')),
+    mi('⤢',wf?'Volver al tamaño normal':'Pantalla completa',()=>hb('.wexp:not(.wspb)')),
+    mi('–','Minimizar',()=>{WM.open=false;wamSave();wamRender()}));
   const inp=el('input',{type:'search',placeholder:'Buscar chat…',class:'wasr',value:q,oninput:e=>{q=e.target.value.toLowerCase();paint()}});
   const so=WM.sort||'unread';
   const tb=el('div',{class:'watb'},inp,el('div',{class:'sw'},[['unread','No leídos'],['recent','Recientes'],['az','A–Z']].map(([k,l])=>el('button',{class:so===k?'on':'',onclick:()=>{WM.sort=k;wamSave();wamRender()}},l))));
-  card.append(head,tb,el('div',{id:'walist',class:'walist'}));w.append(card);w.style.display='';paint()};
+  card.append(head,menu,tb,el('div',{id:'walist',class:'walist'}));w.append(card);w.style.display='';paint()};
+if(!window.__wamOut){window.__wamOut=1;document.addEventListener('click',e=>{const m=document.getElementById('wamenu');if(m&&m.classList.contains('on')&&!e.target.closest('#wamenu,.wagear'))m.classList.remove('on')})}
 setInterval(()=>{const d=parse();if(!d)return;const k=d.state+'|'+JSON.stringify(d.chats);if(k===lastK)return;lastK=k;D=d;
   if(!WM.open){const tot=(d.chats||[]).filter(c=>WM.only===false||!names().length||inList(c.n)).reduce((a,c)=>a+(c.u||0),0);if(tot!==WM.unread){WM.unread=tot;try{dockRender()}catch(e){}}}
   paint()},1500);
@@ -4881,9 +4898,9 @@ function ensure(){
   let sb=h.querySelector('.wspb');
   if(!sb){sb=document.createElement('button');sb.type='button';sb.className='wexp wspb';sb.addEventListener('pointerdown',e=>e.stopPropagation());
     sb.onclick=e=>{e.stopPropagation();const R=w.classList.contains('wsplR'),L=w.classList.contains('wsplL');w.classList.remove('wfull','wsplR','wsplL');if(!R&&!L)w.classList.add('wsplR');else if(R)w.classList.add('wsplL');ensure()};
-    const first=h.querySelector('.wexp');first?h.insertBefore(sb,first):0;if(!sb.parentNode){const last=[...h.children].filter(c=>c.tagName==='BUTTON').pop();last?h.insertBefore(sb,last):h.append(sb)}}
+    const first=h.querySelector('.wexp:not(.wspb)');first?h.insertBefore(sb,first):0;if(!sb.parentNode){const last=[...h.children].filter(c=>c.tagName==='BUTTON').pop();last?h.insertBefore(sb,last):h.append(sb)}}
   sb.innerHTML=IS;sb.title=w.classList.contains('wsplR')?'Dividir pantalla: ahora a la derecha. Toca para pasar a la izquierda':w.classList.contains('wsplL')?'Dividir pantalla: ahora a la izquierda. Toca para quitar':'Dividir pantalla con la aplicación';sb.classList.toggle('on',w.classList.contains('wsplR')||w.classList.contains('wsplL'));
-  const on=w.classList.contains('wfull');let b=h.querySelector('.wexp');
+  const on=w.classList.contains('wfull');let b=h.querySelector('.wexp:not(.wspb)');
   if(!b){b=document.createElement('button');b.type='button';b.className='wexp';b.addEventListener('pointerdown',e=>e.stopPropagation());
     b.onclick=e=>{e.stopPropagation();const f=!w.classList.contains('wfull');w.classList.remove('wsplR','wsplL');w.classList.toggle('wfull',f);ensure()};
     const last=[...h.children].filter(c=>c.tagName==='BUTTON').pop();last?h.insertBefore(b,last):h.append(b)}
