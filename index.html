@@ -594,36 +594,36 @@ html.dk .tutbadge.al{background:#3a2c55;color:#e1d3ff}html.dk .tutbadge.pa{backg
 <style id="primcss">
 #etb{margin-left:0;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:9px;padding:7px 12px;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
 #etm{position:fixed;z-index:100000;background:#fff;color:#2a2527;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:10px;min-width:250px;max-height:80vh;overflow:auto;font-family:inherit}
-#etm h4{margin:8px 8px 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#7b1e3a}
+#etm h4{margin:8px 8px 4px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--cb)}
 #etm button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:9px;font-size:15px;cursor:pointer;color:inherit}
-#etm button:hover,#etm button.on{background:#f4e6ea;font-weight:600}
+#etm button:hover,#etm button.on{background:color-mix(in srgb,var(--cb) 12%,#fff);font-weight:600}
 #prim{position:fixed;inset:0;z-index:9000;background:#f6f3f2;overflow:auto;font-family:inherit;color:#2a2527}
-#prim .pph{background:linear-gradient(115deg,#7b1e3a,#5a1229);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:2}
+#prim .pph{background:linear-gradient(115deg,var(--cb),var(--cbd));color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:2}
 #prim .pph b{font-size:18px}#prim .pph button{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;border-radius:9px;padding:8px 13px;font-weight:600;font-size:14px;cursor:pointer}
 #prim .ppt{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #e6dcdf}
 #prim .ppt button{border:1px solid #d9ccd0;background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;white-space:nowrap;cursor:pointer;color:inherit}
-#prim .ppt button.on{background:#7b1e3a;color:#fff;border-color:#7b1e3a}
+#prim .ppt button.on{background:var(--cb);color:#fff;border-color:var(--cb)}
 #prim .ppc{padding:14px;max-width:900px;margin:0 auto}
 #prim .pcs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px;align-items:center}
 #prim .pcs button{border:1px solid #d9ccd0;background:#fff;border-radius:9px;padding:7px 13px;font-size:14px;cursor:pointer;color:inherit}
-#prim .pcs button.on{background:#f4e6ea;border-color:#7b1e3a;color:#7b1e3a;font-weight:700}
+#prim .pcs button.on{background:color-mix(in srgb,var(--cb) 12%,#fff);border-color:var(--cb);color:var(--cb);font-weight:700}
 #prim .psc{background:#fff;border:1px solid #e6dcdf;border-radius:14px;padding:14px;margin-bottom:12px}
 #prim .psc.ok{opacity:.75}
-#prim .psc label{display:block;font-size:12px;font-weight:700;color:#7b1e3a;margin:10px 0 3px;text-transform:uppercase;letter-spacing:.04em}
+#prim .psc label{display:block;font-size:12px;font-weight:700;color:var(--cb);margin:10px 0 3px;text-transform:uppercase;letter-spacing:.04em}
 #prim .psc input[type=text],#prim .psc input[type=date],#prim .psc textarea{width:100%;box-sizing:border-box;border:1px solid #d9ccd0;border-radius:9px;padding:9px 10px;font:inherit;font-size:15px;background:#fff;color:inherit}
 #prim .psc textarea{min-height:64px;resize:vertical}
 #prim .psr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #prim .pex{display:inline-block;background:#fff3cd;color:#6b4e00;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700;margin-left:8px}
-#prim .pab{border:1px dashed #7b1e3a;background:#fff;color:#7b1e3a;border-radius:12px;padding:12px;width:100%;font-weight:700;font-size:15px;cursor:pointer}
+#prim .pab{border:1px dashed var(--cb);background:#fff;color:var(--cb);border-radius:12px;padding:12px;width:100%;font-weight:700;font-size:15px;cursor:pointer}
 #prim .pdel{border:0;background:none;color:#b3261e;font-size:13px;cursor:pointer;margin-left:auto}
-html.dk #prim{background:#1d181b;color:#f3e6ea}html.dk #prim .ppt,html.dk #prim .psc,html.dk #prim .ppt button,html.dk #prim .pcs button{background:#2b2427;color:#f3e6ea;border-color:#4a3e43}html.dk #prim .ppt button.on{background:#7b1e3a}html.dk #prim .pcs button.on{background:#4a2433;color:#fff}html.dk #prim .psc input,html.dk #prim .psc textarea{background:#1d181b;color:#f3e6ea;border-color:#4a3e43}html.dk #etm{background:#2b2427;color:#f3e6ea}html.dk #etm button:hover,html.dk #etm button.on{background:#4a2433}html.dk #prim .pab{background:#2b2427;color:#e58aa8;border-color:#e58aa8}
+html.dk #prim{background:#1d181b;color:#f3e6ea}html.dk #prim .ppt,html.dk #prim .psc,html.dk #prim .ppt button,html.dk #prim .pcs button{background:#2b2427;color:#f3e6ea;border-color:#4a3e43}html.dk #prim .ppt button.on{background:var(--cb)}html.dk #prim .pcs button.on{background:#4a2433;color:#fff}html.dk #prim .psc input,html.dk #prim .psc textarea{background:#1d181b;color:#f3e6ea;border-color:#4a3e43}html.dk #etm{background:#2b2427;color:#f3e6ea}html.dk #etm button:hover,html.dk #etm button.on{background:#4a2433}html.dk #prim .pab{background:#2b2427;color:#e58aa8;border-color:#e58aa8}
 
 #etm button{padding:14px 16px;font-size:16px}
 #prim .phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 #prim .phc{border-radius:20px;padding:18px 16px;cursor:pointer;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(60,20,30,.10);transition:transform .12s;color:#2a2527}
 #prim .phc:active{transform:scale(.97)}
 #prim .phe{font-size:40px;line-height:1}#prim .phn{font-size:19px;font-weight:700}
-#prim .phs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}#prim .phs button{border:0;background:rgba(255,255,255,.75);border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;color:#7b1e3a}
+#prim .phs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}#prim .phs button{border:0;background:rgba(255,255,255,.75);border-radius:14px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;color:var(--cb)}
 #prim .phf{font-size:13px;color:#5d5256;margin-top:4px}
 #prim .phadd{background:#fff!important;border:2px dashed #c9a9b3;box-shadow:none;justify-content:center;text-align:left}
 #prim .ppg{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;color:#6a5f63}#prim .ppb{flex:1;height:8px;border-radius:6px;background:#e9dfe2;overflow:hidden}#prim .ppb i{display:block;height:100%;border-radius:6px}
@@ -631,8 +631,8 @@ html.dk #prim{background:#1d181b;color:#f3e6ea}html.dk #prim .ppt,html.dk #prim 
 #prim details.psc{padding:0}#prim details.psc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer;min-height:28px}
 #prim details.psc>summary::-webkit-details-marker{display:none}
 #prim .pst{font-weight:700;font-size:16px;flex:1}#prim .psd{font-size:13px;color:#6a5f63;background:#f4ecee;border-radius:8px;padding:3px 8px}
-#prim .pch{transition:transform .15s;color:#7b1e3a}#prim details[open]>summary .pch{transform:rotate(180deg)}
-#prim details.psc>summary input[type=checkbox]{width:24px;height:24px;accent-color:#7b1e3a}
+#prim .pch{transition:transform .15s;color:var(--cb)}#prim details[open]>summary .pch{transform:rotate(180deg)}
+#prim details.psc>summary input[type=checkbox]{width:24px;height:24px;accent-color:var(--cb)}
 #prim details.ok .pst{text-decoration:line-through;color:#8a7f83}
 #prim .pbd{padding:0 14px 14px;border-top:1px solid #f0e6e9}
 #prim .pph{padding:14px 18px}#prim .pph b{font-size:19px}
@@ -646,17 +646,17 @@ html.dk #prim .phc{color:#2a2527}html.dk #prim .phadd{background:#2b2427!importa
 #pal .pls{max-height:50vh;overflow:auto;padding:6px}
 #pal .pli{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600;color:#2b2326}
 #pal .pli.on,#pal .pli:hover{background:linear-gradient(90deg,rgba(255,77,141,.12),rgba(124,92,255,.12))}
-#pal .plg{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:#7b1e3a;background:#f6e8ec;border-radius:999px;padding:3px 9px;min-width:76px;text-align:center;font-weight:700}
+#pal .plg{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--cb);background:color-mix(in srgb,var(--cb) 11%,#fff);border-radius:999px;padding:3px 9px;min-width:76px;text-align:center;font-weight:700}
 #pal .pln{padding:18px;text-align:center;color:#888}
 #psv{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(10px);background:#2b1530;color:#ecd9a6;font:600 13px Inter,system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);border:1px solid rgba(205,170,98,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99991}#psv.on{opacity:1;transform:translateX(-50%)}#psv.bad{color:#ffb4b4}
-.etl{font:700 11px Inter,system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.75);padding:0 10px 0 12px;align-self:center}.etseg button .ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;margin-right:8px;font-size:11px;line-height:1;font-style:normal;opacity:.85}.etseg button.on .ck{background:#7b1e3a;border-color:#7b1e3a;color:#fff;opacity:1}@media(max-width:700px){.etl{display:none}.etseg button .ck{width:14px;height:14px;margin-right:4px;font-size:9px}.etseg button{padding:8px 9px!important;font-size:12.5px!important}}
+.etl{font:700 11px Inter,system-ui,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.75);padding:0 10px 0 12px;align-self:center}.etseg button .ck{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;margin-right:8px;font-size:11px;line-height:1;font-style:normal;opacity:.85}.etseg button.on .ck{background:var(--cb);border-color:var(--cb);color:#fff;opacity:1}@media(max-width:700px){.etl{display:none}.etseg button .ck{width:14px;height:14px;margin-right:4px;font-size:9px}.etseg button{padding:8px 9px!important;font-size:12.5px!important}}
 .etseg{display:inline-flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px;gap:2px}
 #etb.etseg{margin-left:auto;padding:3px;border-radius:999px;cursor:default}
 .etseg button{border:0!important;background:transparent!important;color:#fff!important;border-radius:999px!important;padding:8px 14px!important;font-weight:700;font-size:14px!important;cursor:pointer;white-space:nowrap}
-.etseg button.on{background:#fff!important;color:#7b1e3a!important;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.etseg button.on{background:#fff!important;color:var(--cb)!important;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 
 .pic{display:inline-flex;vertical-align:-4px}
-#prim .phe{color:#7b1e3a}#prim .ppt button .pic{margin-right:2px}
+#prim .phe{color:var(--cb)}#prim .ppt button .pic{margin-right:2px}
 
 #prim{inset:auto 0 0 0;background:var(--bg,#f6f3f2)}
 #prim .ppc{max-width:1100px;padding:22px 24px 60px}
@@ -667,67 +667,28 @@ html.dk #prim .phc{color:#2a2527}html.dk #prim .phadd{background:#2b2427!importa
 
 .pagr{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f0e6e9}.pagr:first-of-type{border-top:0}
 .pagt{width:50px;font-weight:700;color:#6a5f63;font-size:14px}
-.pagb{border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}.pagb.sec{background:#f4e6ea;color:#7b1e3a}.pagb.pri{background:#d3f0f4;color:#0b5560}
-#prim .pnew{margin-left:6px;border:0;background:#7b1e3a;color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.pagb{border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}.pagb.sec{background:color-mix(in srgb,var(--cb) 12%,#fff);color:var(--cb)}.pagb.pri{background:#d3f0f4;color:#0b5560}
+#prim .pnew{margin-left:6px;border:0;background:var(--cb);color:#fff;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 html.dk .pagr{border-color:#4a3e43}html.dk .pagt{color:#cdbfc4}
-</style>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style id="calmcss">
+</style><style id="calmcss">
 :root{--ok:#2d7a3e;--warn:#b7791f;--bd:#e9e2e5;--bg:#f6f4f5;--s1:#faf8f9;--s2:#f1ecee}
 html{-webkit-font-smoothing:antialiased}
 body{background:#f6f4f5}
-.top{background:#7b1e3a!important;box-shadow:0 1px 0 rgba(0,0,0,.12)!important;padding-top:10px!important;padding-bottom:10px!important}
+.top{background:var(--cb)!important;box-shadow:0 1px 0 rgba(0,0,0,.12)!important;padding-top:10px!important;padding-bottom:10px!important}
 .top h1{letter-spacing:.2px!important;font-size:17px!important;font-weight:700!important}
 .top small{opacity:.85}
 .bar,.subbar{background:#fff!important}
 .card,.psc{background:#fff!important;border:1px solid #ece5e8!important;box-shadow:0 1px 2px rgba(40,20,30,.04)!important;border-radius:14px!important}
-.tabs button.on{color:#7b1e3a!important}
-.tabs button.on::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:3px;border-radius:3px;background:#7b1e3a}
+.tabs button.on{color:var(--cb)!important}
+.tabs button.on::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:3px;border-radius:3px;background:var(--cb)}
 .tabs button{position:relative}
-.pnew{background:#7b1e3a!important;box-shadow:none!important}
-.btn.pri{background:#7b1e3a!important}
+.pnew{background:var(--cb)!important;box-shadow:none!important}
+.btn.pri{background:var(--cb)!important}
 #etb{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.35)!important}
-#etb button.on{background:#fff!important;color:#7b1e3a!important;box-shadow:none!important}
+#etb button.on{background:#fff!important;color:var(--cb)!important;box-shadow:none!important}
 .phc{box-shadow:none!important;border:1px solid rgba(0,0,0,.05)}
 .phc::after{display:none}
-input:focus,textarea:focus,select:focus{outline:0;border-color:#7b1e3a!important;box-shadow:0 0 0 3px rgba(123,30,58,.12)!important}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--cb)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--cb) 12%,transparent)!important}
 *{animation:none!important}
 .gbt thead th[style*="background"]{filter:saturate(.7) brightness(1.04)}
 #prim{background:#f6f4f5!important}
@@ -739,16 +700,16 @@ html.dk .card,html.dk .psc{background:#211b1f!important;border-color:#352c31!imp
 <style id="luxecss">
 :root{--serif:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;--gold:#b89a5e;--ivory:#f8f5f1;--hair:#e8ddd0}
 body,#prim{background:var(--ivory)!important}
-.top{background:linear-gradient(180deg,#7f2140,#6e1a35)!important;box-shadow:none!important;border-bottom:1px solid var(--gold)!important}
+.top{background:linear-gradient(180deg,var(--cbl),var(--cbd))!important;box-shadow:none!important;border-bottom:1px solid var(--gold)!important}
 .top h1{font-family:var(--serif)!important;font-size:27px!important;font-weight:700!important;letter-spacing:1.5px!important;line-height:1}
 .top small{letter-spacing:.3px}
 .card,.psc{border:1px solid var(--hair)!important;box-shadow:0 1px 2px rgba(80,50,30,.04),0 8px 24px -16px rgba(80,50,30,.18)!important;border-radius:16px!important}
-.card h2,.card h3,.card .ch,.card>div:first-child>b{font-family:var(--serif)!important;font-size:18px!important;font-weight:700!important;letter-spacing:.2px;color:#4a1428}
-main>h2,main>h1,.hoy h2,#hoyfecha,.datehead{font-family:var(--serif)!important;font-size:26px!important;font-weight:700!important;color:#3d1223}
+.card h2,.card h3,.card .ch,.card>div:first-child>b{font-family:var(--serif)!important;font-size:18px!important;font-weight:700!important;letter-spacing:.2px;color:var(--cbx)}
+main>h2,main>h1,.hoy h2,#hoyfecha,.datehead{font-family:var(--serif)!important;font-size:26px!important;font-weight:700!important;color:var(--cbx)}
 .bar{border-bottom:1px solid var(--hair)!important}
 .tabs button.on::after{background:var(--gold)!important;height:2px!important;left:14%!important;right:14%!important}
-.tabs button.on{color:#6e1a35!important}
-.phc{border:1px solid rgba(110,26,53,.10)!important;border-radius:18px!important}
+.tabs button.on{color:var(--cbd)!important}
+.phc{border:1px solid color-mix(in srgb,var(--cb) 10%,transparent)!important;border-radius:18px!important}
 .phn{font-family:var(--serif);font-size:21px!important;font-weight:700}
 .ppg b{font-family:var(--serif);font-size:21px!important}
 label,.flab,.fl{letter-spacing:.8px}
@@ -763,19 +724,19 @@ html.dk .card h2,html.dk .card h3,html.dk .card .ch{color:#f0dfe5}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style id="modcss">
-:root{--serif:"Sora","Inter",system-ui,sans-serif;--acc:linear-gradient(120deg,#9a2a52,#6d2f9e);--gold:#c4a468}
+:root{--serif:"Sora","Inter",system-ui,sans-serif;--acc:linear-gradient(120deg,var(--cbl),#6d2f9e);--gold:#c4a468}
 html{background:#f7f5f8}body,#prim{background:radial-gradient(800px 420px at 8% -8%,rgba(154,42,82,.07),transparent 65%),radial-gradient(700px 420px at 100% 0,rgba(109,47,158,.07),transparent 65%),#f7f5f8!important;background-attachment:fixed}
-.top{background:linear-gradient(115deg,#5b1530 0,#6d1a3a 50%,#4d1a52 100%)!important;border-bottom:1px solid rgba(196,164,104,.7)!important}
+.top{background:linear-gradient(115deg,var(--cbd) 0,var(--cbd) 50%,#4d1a52 100%)!important;border-bottom:1px solid rgba(196,164,104,.7)!important}
 .top h1{font-family:var(--serif)!important;font-size:22px!important;font-weight:700!important;letter-spacing:2.5px!important;text-transform:uppercase}
 .card h2,.card h3,.card .ch,.card>div:first-child>b,.phn,.ppg b,main>h2,.datehead{font-family:var(--serif)!important;font-size:16px!important;font-weight:600!important;letter-spacing:.1px;color:#2c1530}
 main>h2,.datehead,.hoy h2{font-size:22px!important}
 .card,.psc{border:1px solid #ebe5ee!important;border-radius:18px!important;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(40,20,60,.04),0 10px 30px -18px rgba(60,30,90,.25)!important}
 .bar{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(14px);border-bottom:1px solid #ebe5ee!important}
 .tabs button.on::after{background:var(--acc)!important;height:3px!important;left:12%!important;right:12%!important;border-radius:3px}
-.tabs button.on{color:#6d1a3a!important}
+.tabs button.on{color:var(--cbd)!important}
 .pnew,.btn.pri{background:var(--acc)!important;border:0!important;box-shadow:0 8px 20px -10px rgba(109,47,158,.7)!important}
 .ppb i,#pfill,.pbar i{background:var(--acc)!important}
-#etb button.on{background:#fff!important;color:#5b1530!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 4px 14px -4px rgba(0,0,0,.35)!important}
+#etb button.on{background:#fff!important;color:var(--cbd)!important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 4px 14px -4px rgba(0,0,0,.35)!important}
 #etb{background:rgba(255,255,255,.12)!important;backdrop-filter:blur(10px)}
 .phc{border-radius:20px!important;border:1px solid rgba(60,30,90,.08)!important}
 input:focus,textarea:focus,select:focus{border-color:#6d2f9e!important;box-shadow:0 0 0 3px rgba(109,47,158,.14)!important}
@@ -784,25 +745,25 @@ html.dk body,html.dk #prim{background:#141018!important}
 html.dk .card h2,html.dk .card h3,html.dk .card .ch{color:#f0e6f4}
 </style>
 <style id="elegcss">
-:root{--serif:"Cormorant Garamond","Playfair Display",Georgia,serif;--acc:#6e1a35;--gold:#b89a5e;--hair:#e8ddd0}
+:root{--serif:"Cormorant Garamond","Playfair Display",Georgia,serif;--acc:var(--cbd);--gold:#b89a5e;--hair:#e8ddd0}
 html{background:#f8f5f1}
 body,#prim{background:#f8f5f1!important;background-image:none!important}
-.top{background:#5f1630!important;border-bottom:1px solid var(--gold)!important;box-shadow:none!important}
+.top{background:var(--cbd)!important;border-bottom:1px solid var(--gold)!important;box-shadow:none!important}
 .top h1{font-family:var(--serif)!important;font-size:28px!important;font-weight:700!important;letter-spacing:1px!important;text-transform:none!important}
 .top small{font-weight:400;letter-spacing:.4px;opacity:.8}
-.card h2,.card h3,.card .ch,.card>div:first-child>b,.phn,.ppg b,main>h2,.datehead{font-family:var(--serif)!important;font-weight:700!important;font-size:19px!important;color:#43152a!important;letter-spacing:.2px}
+.card h2,.card h3,.card .ch,.card>div:first-child>b,.phn,.ppg b,main>h2,.datehead{font-family:var(--serif)!important;font-weight:700!important;font-size:19px!important;color:var(--cbx)!important;letter-spacing:.2px}
 main>h2,.datehead,.hoy h2{font-size:28px!important}
 .card,.psc{background:#fff!important;backdrop-filter:none!important;border:1px solid var(--hair)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(70,40,20,.04),0 10px 28px -20px rgba(70,40,20,.25)!important}
 .bar{background:#fff!important;backdrop-filter:none!important;border-bottom:1px solid var(--hair)!important}
 .tabs button.on::after{background:var(--gold)!important;height:2px!important}
 .tabs button.on{color:var(--acc)!important}
 .pnew,.btn.pri{background:var(--acc)!important;box-shadow:none!important;border-radius:999px!important}
-.pnew:hover,.btn.pri:hover{background:#561329!important}
-.ppb i,#pfill,.pbar i{background:linear-gradient(90deg,#6e1a35,#b89a5e)!important}
+.pnew:hover,.btn.pri:hover{background:var(--cbx)!important}
+.ppb i,#pfill,.pbar i{background:linear-gradient(90deg,var(--cbd),#b89a5e)!important}
 #etb{background:rgba(255,255,255,.1)!important;border:1px solid rgba(184,154,94,.7)!important}
-#etb button.on{background:#fff!important;color:#5f1630!important;box-shadow:none!important}
+#etb button.on{background:#fff!important;color:var(--cbd)!important;box-shadow:none!important}
 input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(184,154,94,.22)!important}
-.phc{border:1px solid rgba(110,26,53,.1)!important;border-radius:16px!important;box-shadow:none!important}
+.phc{border:1px solid color-mix(in srgb,var(--cb) 10%,transparent)!important;border-radius:16px!important;box-shadow:none!important}
 .phn{font-size:22px!important}
 html.dk,html.dk body,html.dk #prim{background:#15110f!important}
 html.dk .card h2,html.dk .card h3,html.dk .card .ch{color:#f2e4d8!important}
@@ -841,27 +802,27 @@ html.dk .card h2,html.dk .card h3,html.dk .card .ch{color:#f4ead4!important}
 html.dk .bar{background:#140f19!important;border-color:#2c2235!important}
 </style>
 <style id="corpcss">
-:root{--corp:#7b1e3a;--corp-d:#5e1630;--gold:#cdaa62;--gold2:#ecd9a6;--acc:#7b1e3a}
-.top{background:linear-gradient(115deg,#8a2345 0,#7b1e3a 45%,#5e1630 100%)!important;box-shadow:0 10px 28px -18px rgba(94,22,48,.8)!important}
+:root{--cb:#7b1e3a;--cbl:#8a2347;--cbd:#5e1630;--cbx:#4a1226;--corp:var(--cb);--corp-d:var(--cbd);--gold:#cdaa62;--gold2:#ecd9a6;--acc:var(--cb)}
+.top{background:linear-gradient(115deg,var(--cbl) 0,var(--cb) 45%,var(--cbd) 100%)!important;box-shadow:0 10px 28px -18px color-mix(in srgb,var(--cbd) 80%,transparent)!important}
 .top small{color:#f3dfe6!important}
-.pnew,.btn.pri{background:linear-gradient(135deg,#8a2345,#6a1932)!important;color:#fff!important;border:1px solid var(--gold)!important;box-shadow:0 8px 20px -12px rgba(94,22,48,.85)!important}
+.pnew,.btn.pri{background:linear-gradient(135deg,var(--cbl),var(--cbd))!important;color:#fff!important;border:1px solid var(--gold)!important;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cbd) 85%,transparent)!important}
 #etb{background:rgba(255,255,255,.1)!important}
 #etb button{color:#fff!important}
-#etb button.on{background:#fff!important;color:#7b1e3a!important;box-shadow:0 0 0 2px var(--gold)!important}
+#etb button.on{background:#fff!important;color:var(--cb)!important;box-shadow:0 0 0 2px var(--gold)!important}
 #palb,.top .lookb,.top>button{background:rgba(255,255,255,.12)!important;border-color:rgba(236,217,166,.6)!important}
-.tabs button.on{color:#7b1e3a!important}
-.tabs button.on::after{background:#7b1e3a!important;height:3px!important;box-shadow:0 2px 0 -1px var(--gold)}
+.tabs button.on{color:var(--cb)!important}
+.tabs button.on::after{background:var(--cb)!important;height:3px!important;box-shadow:0 2px 0 -1px var(--gold)}
 .card::before{display:none!important}
-.card h2,.card h3,.card .ch,.card>div:first-child>b,.phn,.ppg b,main>h2,.datehead{color:#4a1428!important}
-.ppb i,#pfill,.pbar i{background:linear-gradient(90deg,#7b1e3a,var(--gold))!important}
-.filt button.on,.seg button.on{color:#7b1e3a!important}
-html.dk .top{background:linear-gradient(115deg,#6a1932,#4a1226)!important}
+.card h2,.card h3,.card .ch,.card>div:first-child>b,.phn,.ppg b,main>h2,.datehead{color:var(--cbx)!important}
+.ppb i,#pfill,.pbar i{background:linear-gradient(90deg,var(--cb),var(--gold))!important}
+.filt button.on,.seg button.on{color:var(--cb)!important}
+html.dk .top{background:linear-gradient(115deg,var(--cbd),var(--cbx))!important}
 </style>
 <style id="intucss">
 .tabs button{padding:12px 8px!important;font-size:14px!important;font-weight:600!important;gap:5px!important;min-height:46px;border-radius:12px 12px 0 0!important}
 .tabs button svg{width:18px!important;height:18px!important}
-.tabs button.on{background:rgba(123,30,58,.09)!important}
-.tabs button:not(.on):hover{background:rgba(123,30,58,.05)!important;color:#4a1428}
+.tabs button.on{background:color-mix(in srgb,var(--cb) 9%,transparent)!important}
+.tabs button:not(.on):hover{background:color-mix(in srgb,var(--cb) 5%,transparent)!important;color:var(--cbx)}
 .tabs button.on::after{height:3px!important;left:0!important;right:0!important;border-radius:0!important}
 .card{font-size:15px;padding-top:6px}
 .card h2,.card h3,.card .ch,.card>div:first-child>b{font-size:17px!important}
@@ -887,28 +848,28 @@ input,select,textarea{font-size:15px!important}
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style id="hudcss">
 :root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(123,30,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(123,30,58,.045) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
-.top{background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px),linear-gradient(115deg,#8a2345 0,#7b1e3a 45%,#5e1630 100%)!important;background-size:14px 14px,auto!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--cb) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--cb) 4%,transparent) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(#000,transparent 70%);-webkit-mask-image:linear-gradient(#000,transparent 70%)}
+.top{background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.2px),linear-gradient(115deg,var(--cbl) 0,var(--cb) 45%,var(--cbd) 100%)!important;background-size:14px 14px,auto!important}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#cdaa62 15%,#ecd9a6 50%,#cdaa62 85%,transparent);box-shadow:0 0 10px rgba(236,217,166,.7)}
 #ptx,#ppc,.top small{font-family:var(--mono)!important;font-size:11.5px!important;letter-spacing:.3px}
 #ppc{font-weight:700;color:#ecd9a6}
 .pbar,.pbar *{border-radius:3px!important}
 .pbar{background:rgba(255,255,255,.16)!important;height:6px!important;overflow:hidden;position:relative}
 #pfill{background:linear-gradient(90deg,#cdaa62,#ecd9a6)!important;box-shadow:0 0 10px rgba(236,217,166,.8)}
-.pbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(94,22,48,.55) 9px 10px);pointer-events:none}
+.pbar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,color-mix(in srgb,var(--cbd) 55%,transparent) 9px 10px);pointer-events:none}
 .card,.psc{position:relative}
 .card::after,.psc::after{content:"";position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-bottom:2px solid rgba(205,170,98,.7);border-right:2px solid rgba(205,170,98,.7);border-radius:0 0 4px 0;pointer-events:none}
-.card:hover,.psc:hover{border-color:rgba(205,170,98,.85)!important;box-shadow:0 0 0 1px rgba(205,170,98,.35),0 16px 36px -20px rgba(94,22,48,.45)!important}
+.card:hover,.psc:hover{border-color:rgba(205,170,98,.85)!important;box-shadow:0 0 0 1px rgba(205,170,98,.35),0 16px 36px -20px color-mix(in srgb,var(--cbd) 45%,transparent)!important}
 .tabs button.on::after{box-shadow:0 0 12px rgba(205,170,98,.95),0 2px 0 -1px #cdaa62!important}
-.tabs button.on svg{filter:drop-shadow(0 0 4px rgba(123,30,58,.35))}
+.tabs button.on svg{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--cb) 35%,transparent))}
 #etb button.on{box-shadow:0 0 0 2px #cdaa62,0 0 16px rgba(236,217,166,.7)!important}
 #etb{box-shadow:inset 0 0 14px rgba(0,0,0,.18)}
-.pnew,.btn.pri{box-shadow:0 0 0 1px rgba(205,170,98,.6),0 0 18px -4px rgba(205,170,98,.7),0 8px 20px -12px rgba(94,22,48,.85)!important;letter-spacing:.4px}
+.pnew,.btn.pri{box-shadow:0 0 0 1px rgba(205,170,98,.6),0 0 18px -4px rgba(205,170,98,.7),0 8px 20px -12px color-mix(in srgb,var(--cbd) 85%,transparent)!important;letter-spacing:.4px}
 label,.flab,.fl,.psr label{font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;font-size:11px!important;font-weight:700}
 .tag,.pagb{font-family:var(--mono);font-weight:700;letter-spacing:.3px}
-.phc{border:1px solid rgba(123,30,58,.18)!important;position:relative}
+.phc{border:1px solid color-mix(in srgb,var(--cb) 18%,transparent)!important;position:relative}
 
-.phc[style*="cursor:default"]{min-height:0}.phc:hover{box-shadow:0 0 0 1px rgba(205,170,98,.8),0 14px 30px -14px rgba(94,22,48,.5)!important}
+.phc[style*="cursor:default"]{min-height:0}.phc:hover{box-shadow:0 0 0 1px rgba(205,170,98,.8),0 14px 30px -14px color-mix(in srgb,var(--cbd) 50%,transparent)!important}
 .card h2,.card h3,.card .ch{letter-spacing:.1px}
 main>h2,.datehead,.hoy h2{font-family:var(--serif)!important;letter-spacing:-.2px}
 #palb{box-shadow:inset 0 0 0 1px rgba(236,217,166,.35)}
@@ -916,10 +877,11 @@ html.dk body::before{opacity:.6}
 @media(max-width:700px){.pcw{display:none}}
 .phg{margin-top:18px}#prim .tabs~*{scroll-margin-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><style id="hoycss">
+</style>
+<style id="hoycss">
 .hoy>.hh{position:relative;overflow:hidden;margin:0 0 16px!important;padding:22px 26px 20px!important;border-radius:18px;color:#fff;
- background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(120deg,#8a2345 0%,#7b1e3a 45%,#4a1228 100%)!important;
- border:1px solid rgba(205,170,98,.55);box-shadow:0 10px 30px -12px rgba(94,22,48,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+ background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 1.5px) 0 0/14px 14px,linear-gradient(120deg,var(--cbl) 0%,var(--cb) 45%,var(--cbx) 100%)!important;
+ border:1px solid rgba(205,170,98,.55);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--cbd) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
 .hoy>.hh::before{content:"PANEL DE HOY";position:absolute;top:9px;left:26px;font:700 10px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2.4px;color:#ecd9a6;opacity:.85}
 .hoy>.hh::after{content:"";position:absolute;right:12px;bottom:12px;width:16px;height:16px;border-right:2px solid #cdaa62;border-bottom:2px solid #cdaa62;border-radius:0 0 4px 0;opacity:.8}
 .hoy>.hh h2{font-size:30px!important;font-weight:700;letter-spacing:-.3px;color:#fff!important;margin-top:8px!important;line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.25)}
@@ -1336,8 +1298,7 @@ body.sidenav #navtg{display:flex;align-items:center;justify-content:center;posit
 <div class="navw"><div class="bar"><div class="tabs" id="nav"></div><div class="filt" id="filt"></div></div><div class="subbar" id="sub"></div></div>
 <main id="app"></main>
 <div id="msg"></div>
-<script type="application/json" id="data">[["a001", "2026-09-08", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Inicio de curso ESO"], ["a002", "2026-09-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a003", "2026-09-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a004", "2026-09-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a011", "2026-09-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a012", "2026-09-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a013", "2026-09-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a014", "2026-09-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a015", "2026-09-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a016", "2026-09-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a023", "2026-09-21", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a024", "2026-09-21", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a025", "2026-09-22", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a026", "2026-09-23", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a027", "2026-09-23", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a028", "2026-09-23", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a035", "2026-09-28", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a036", "2026-09-28", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a037", "2026-09-29", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Patronos del colegio"], ["a038", "2026-09-30", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a039", "2026-09-30", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a040", "2026-09-30", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a047", "2026-10-05", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a048", "2026-10-05", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a049", "2026-10-06", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a050", "2026-10-07", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a051", "2026-10-07", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a052", "2026-10-07", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a059", "2026-10-13", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a060", "2026-10-14", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a061", "2026-10-14", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a062", "2026-10-14", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a069", "2026-10-19", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a070", "2026-10-19", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a071", "2026-10-20", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a072", "2026-10-21", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a073", "2026-10-21", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a074", "2026-10-21", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a081", "2026-10-26", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a082", "2026-10-26", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a083", "2026-10-27", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a084", "2026-10-28", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a085", "2026-10-28", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a086", "2026-10-28", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a093", "2026-11-03", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Puertas Abiertas"], ["a094", "2026-11-04", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["a095", "2026-11-04", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a096", "2026-11-04", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["a103", "2026-11-09", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Puertas Abiertas"], ["a104", "2026-11-09", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a105", "2026-11-10", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras · Puertas Abiertas"], ["a106", "2026-11-11", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["a107", "2026-11-11", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a108", "2026-11-11", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["a115", "2026-11-16", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a116", "2026-11-16", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a117", "2026-11-17", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a118", "2026-11-18", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a119", "2026-11-18", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a120", "2026-11-18", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a127", "2026-11-23", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a128", "2026-11-23", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a129", "2026-11-24", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a130", "2026-11-25", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a131", "2026-11-25", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a132", "2026-11-25", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a139", "2026-12-01", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a140", "2026-12-02", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a141", "2026-12-02", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a142", "2026-12-02", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a143", "2026-12-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a144", "2026-12-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a145", "2026-12-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a152", "2026-12-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a153", "2026-12-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a154", "2026-12-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a155", "2026-12-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a156", "2026-12-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a157", "2026-12-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a164", "2026-12-21", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Fiesta Navidad Adériz (Museo Universidad de Navarra)"], ["a165", "2026-12-21", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Fiesta Navidad Adériz (Museo Universidad de Navarra)"], ["a166", "2026-12-22", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s001", "2027-01-11", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Vuelta al cole"], ["s002", "2027-01-11", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Vuelta al cole"], ["s003", "2027-01-12", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s004", "2027-01-13", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s005", "2027-01-13", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s006", "2027-01-13", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s013", "2027-01-18", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s014", "2027-01-18", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s015", "2027-01-19", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s016", "2027-01-20", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s017", "2027-01-20", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s018", "2027-01-20", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s025", "2027-01-25", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Puertas Abiertas"], ["s026", "2027-01-25", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["s027", "2027-01-26", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Puertas Abiertas"], ["s028", "2027-01-27", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["s029", "2027-01-27", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["s030", "2027-01-27", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["s037", "2027-02-01", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s038", "2027-02-01", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s039", "2027-02-02", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s040", "2027-02-03", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s041", "2027-02-03", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s042", "2027-02-03", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s049", "2027-02-08", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s050", "2027-02-08", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s051", "2027-02-09", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s052", "2027-02-10", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Miércoles de Ceniza"], ["s053", "2027-02-10", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Miércoles de Ceniza"], ["s054", "2027-02-10", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Miércoles de Ceniza"], ["s061", "2027-02-15", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s062", "2027-02-15", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s063", "2027-02-16", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s064", "2027-02-17", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s065", "2027-02-17", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s066", "2027-02-17", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s073", "2027-02-22", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s074", "2027-02-22", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s075", "2027-02-23", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s076", "2027-02-24", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s077", "2027-02-24", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s078", "2027-02-24", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s085", "2027-03-01", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s086", "2027-03-01", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s087", "2027-03-02", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s088", "2027-03-03", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s089", "2027-03-03", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s090", "2027-03-03", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s097", "2027-03-08", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s098", "2027-03-08", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s099", "2027-03-09", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s100", "2027-03-10", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s101", "2027-03-10", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s102", "2027-03-10", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s109", "2027-03-15", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s110", "2027-03-15", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s111", "2027-03-16", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s112", "2027-03-17", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s113", "2027-03-17", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s114", "2027-03-17", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s118", "2027-04-05", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s119", "2027-04-05", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s120", "2027-04-06", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s121", "2027-04-07", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s122", "2027-04-07", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s123", "2027-04-07", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s130", "2027-04-12", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s131", "2027-04-12", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s132", "2027-04-13", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s133", "2027-04-14", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s134", "2027-04-14", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s135", "2027-04-14", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s142", "2027-04-19", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s143", "2027-04-19", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s144", "2027-04-20", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s145", "2027-04-21", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s146", "2027-04-21", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s147", "2027-04-21", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s154", "2027-04-26", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s155", "2027-04-26", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s156", "2027-04-27", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s157", "2027-04-28", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s158", "2027-04-28", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s159", "2027-04-28", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s166", "2027-05-03", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s167", "2027-05-03", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s168", "2027-05-04", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s169", "2027-05-05", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s170", "2027-05-05", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s171", "2027-05-05", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s178", "2027-05-10", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s179", "2027-05-10", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s180", "2027-05-11", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s181", "2027-05-12", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s182", "2027-05-12", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s183", "2027-05-12", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s190", "2027-05-17", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s191", "2027-05-17", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s192", "2027-05-18", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s193", "2027-05-19", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s194", "2027-05-19", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s195", "2027-05-19", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s202", "2027-05-24", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s203", "2027-05-24", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s204", "2027-05-25", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s205", "2027-05-26", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s206", "2027-05-26", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s207", "2027-05-26", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s214", "2027-05-31", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s215", "2027-05-31", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s216", "2027-06-01", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s217", "2027-06-02", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s218", "2027-06-02", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s219", "2027-06-02", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s226", "2027-06-07", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s227", "2027-06-07", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s228", "2027-06-08", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s229", "2027-06-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s230", "2027-06-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s231", "2027-06-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s238", "2027-06-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s239", "2027-06-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s240", "2027-06-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Globales"], ["s241", "2027-06-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Globales · Retiro padres y profesores"], ["s242", "2027-06-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Globales · Retiro padres y profesores"], ["s243", "2027-06-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Globales · Retiro padres y profesores"]]</script>
-<meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7b1e3a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="lock.js?v=1"></script><script src="gmcp.js?v=3"></script><script src="shim.js?v=7"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+<script type="application/json" id="data">[["a001", "2026-09-08", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Inicio de curso ESO"], ["a002", "2026-09-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a003", "2026-09-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a004", "2026-09-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a011", "2026-09-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a012", "2026-09-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a013", "2026-09-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a014", "2026-09-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a015", "2026-09-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a016", "2026-09-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a023", "2026-09-21", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a024", "2026-09-21", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a025", "2026-09-22", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a026", "2026-09-23", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a027", "2026-09-23", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a028", "2026-09-23", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a035", "2026-09-28", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a036", "2026-09-28", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a037", "2026-09-29", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Patronos del colegio"], ["a038", "2026-09-30", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a039", "2026-09-30", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a040", "2026-09-30", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a047", "2026-10-05", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a048", "2026-10-05", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a049", "2026-10-06", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a050", "2026-10-07", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a051", "2026-10-07", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a052", "2026-10-07", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a059", "2026-10-13", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a060", "2026-10-14", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a061", "2026-10-14", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a062", "2026-10-14", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a069", "2026-10-19", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a070", "2026-10-19", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a071", "2026-10-20", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a072", "2026-10-21", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a073", "2026-10-21", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a074", "2026-10-21", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a081", "2026-10-26", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a082", "2026-10-26", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a083", "2026-10-27", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a084", "2026-10-28", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a085", "2026-10-28", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a086", "2026-10-28", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a093", "2026-11-03", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Puertas Abiertas"], ["a094", "2026-11-04", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["a095", "2026-11-04", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a096", "2026-11-04", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["a103", "2026-11-09", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Puertas Abiertas"], ["a104", "2026-11-09", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a105", "2026-11-10", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras · Puertas Abiertas"], ["a106", "2026-11-11", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["a107", "2026-11-11", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["a108", "2026-11-11", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["a115", "2026-11-16", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a116", "2026-11-16", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a117", "2026-11-17", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a118", "2026-11-18", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a119", "2026-11-18", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a120", "2026-11-18", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a127", "2026-11-23", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a128", "2026-11-23", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a129", "2026-11-24", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a130", "2026-11-25", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a131", "2026-11-25", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a132", "2026-11-25", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a139", "2026-12-01", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["a140", "2026-12-02", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a141", "2026-12-02", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a142", "2026-12-02", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a143", "2026-12-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["a144", "2026-12-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a145", "2026-12-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["a152", "2026-12-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["a153", "2026-12-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["a154", "2026-12-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["a155", "2026-12-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["a156", "2026-12-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["a157", "2026-12-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["a164", "2026-12-21", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Fiesta Navidad Adériz (Museo Universidad de Navarra)"], ["a165", "2026-12-21", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Fiesta Navidad Adériz (Museo Universidad de Navarra)"], ["a166", "2026-12-22", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s001", "2027-01-11", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Vuelta al cole"], ["s002", "2027-01-11", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Vuelta al cole"], ["s003", "2027-01-12", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s004", "2027-01-13", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s005", "2027-01-13", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s006", "2027-01-13", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s013", "2027-01-18", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s014", "2027-01-18", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s015", "2027-01-19", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s016", "2027-01-20", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s017", "2027-01-20", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s018", "2027-01-20", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s025", "2027-01-25", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", "Puertas Abiertas"], ["s026", "2027-01-25", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["s027", "2027-01-26", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Puertas Abiertas"], ["s028", "2027-01-27", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Puertas Abiertas"], ["s029", "2027-01-27", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Puertas Abiertas"], ["s030", "2027-01-27", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Puertas Abiertas"], ["s037", "2027-02-01", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s038", "2027-02-01", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s039", "2027-02-02", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s040", "2027-02-03", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s041", "2027-02-03", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s042", "2027-02-03", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s049", "2027-02-08", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s050", "2027-02-08", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s051", "2027-02-09", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s052", "2027-02-10", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Miércoles de Ceniza"], ["s053", "2027-02-10", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Miércoles de Ceniza"], ["s054", "2027-02-10", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Miércoles de Ceniza"], ["s061", "2027-02-15", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s062", "2027-02-15", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s063", "2027-02-16", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s064", "2027-02-17", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s065", "2027-02-17", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s066", "2027-02-17", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s073", "2027-02-22", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s074", "2027-02-22", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s075", "2027-02-23", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s076", "2027-02-24", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s077", "2027-02-24", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s078", "2027-02-24", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s085", "2027-03-01", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s086", "2027-03-01", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s087", "2027-03-02", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s088", "2027-03-03", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s089", "2027-03-03", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s090", "2027-03-03", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s097", "2027-03-08", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s098", "2027-03-08", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s099", "2027-03-09", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s100", "2027-03-10", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s101", "2027-03-10", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s102", "2027-03-10", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s109", "2027-03-15", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s110", "2027-03-15", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s111", "2027-03-16", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s112", "2027-03-17", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s113", "2027-03-17", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s114", "2027-03-17", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s118", "2027-04-05", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s119", "2027-04-05", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s120", "2027-04-06", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s121", "2027-04-07", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s122", "2027-04-07", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s123", "2027-04-07", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s130", "2027-04-12", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s131", "2027-04-12", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s132", "2027-04-13", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s133", "2027-04-14", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s134", "2027-04-14", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s135", "2027-04-14", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s142", "2027-04-19", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s143", "2027-04-19", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s144", "2027-04-20", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s145", "2027-04-21", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s146", "2027-04-21", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s147", "2027-04-21", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s154", "2027-04-26", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s155", "2027-04-26", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s156", "2027-04-27", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s157", "2027-04-28", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s158", "2027-04-28", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s159", "2027-04-28", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s166", "2027-05-03", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s167", "2027-05-03", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s168", "2027-05-04", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s169", "2027-05-05", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s170", "2027-05-05", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s171", "2027-05-05", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s178", "2027-05-10", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s179", "2027-05-10", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s180", "2027-05-11", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s181", "2027-05-12", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s182", "2027-05-12", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s183", "2027-05-12", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s190", "2027-05-17", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s191", "2027-05-17", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s192", "2027-05-18", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s193", "2027-05-19", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Retiro padres y profesores"], ["s194", "2027-05-19", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Retiro padres y profesores"], ["s195", "2027-05-19", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Retiro padres y profesores"], ["s202", "2027-05-24", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s203", "2027-05-24", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s204", "2027-05-25", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s205", "2027-05-26", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s206", "2027-05-26", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s207", "2027-05-26", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s214", "2027-05-31", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s215", "2027-05-31", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s216", "2027-06-01", "Martes", "12:45", "13:35", "ADERIZ", "2º B", ""], ["s217", "2027-06-02", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s218", "2027-06-02", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s219", "2027-06-02", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s226", "2027-06-07", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s227", "2027-06-07", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s228", "2027-06-08", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Retiro madres y profesoras"], ["s229", "2027-06-09", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", ""], ["s230", "2027-06-09", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s231", "2027-06-09", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", ""], ["s238", "2027-06-14", "Lunes", "11:55", "12:45", "ADERIZ", "1º B", ""], ["s239", "2027-06-14", "Lunes", "14:50", "15:40", "ADERIZ", "1º A", ""], ["s240", "2027-06-15", "Martes", "12:45", "13:35", "ADERIZ", "2º B", "Globales"], ["s241", "2027-06-16", "Miércoles", "10:35", "11:25", "ADERIZ", "1º B", "Globales · Retiro padres y profesores"], ["s242", "2027-06-16", "Miércoles", "14:50", "15:40", "ADERIZ", "1º A", "Globales · Retiro padres y profesores"], ["s243", "2027-06-16", "Miércoles", "15:40", "16:30", "ADERIZ", "2º A", "Globales · Retiro padres y profesores"]]</script><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#7b1e3a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="lock.js?v=1"></script><script src="gmcp.js?v=3"></script><script src="shim.js?v=7"></script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
 <script>
 (function(){const log=[];window.__ERR=log;const show=m=>{log.push(m);let b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#7a1010;color:#fff;border-radius:12px;padding:10px 12px;font:12px/1.4 system-ui;box-shadow:0 8px 24px rgba(0,0,0,.35);max-height:40vh;overflow:auto';document.body.appendChild(b)}
  b.innerHTML='<b>Error en la app</b> (cópiame este texto y mándamelo) <button style="float:right;border:0;border-radius:8px;padding:3px 9px" onclick="this.parentNode.remove()">Cerrar</button><div style="margin-top:6px;word-break:break-all;white-space:pre-wrap"></div>';b.lastChild.textContent=log.slice(-3).join('\n\n')};
@@ -1470,6 +1431,7 @@ function renderProg(){
   const l=S.filter(inC);const n=l.filter(s=>done(get(s.id))).length;const pc=l.length?Math.round(100*n/l.length):0;
   $('#ptx').textContent=`${n} de ${l.length} ${l.length===1?'sesión programada':'sesiones programadas'}`;$('#ppc').textContent=pc+'%';$('#pfill').style.width=pc+'%';
 }
+function mseg(opts,cur,fn){return el('div',{class:'sw ms'},...opts.map(([v,l])=>el('button',{class:(cur===''||cur===v)?'on':'',title:'Pulsa para marcar o desmarcar',onclick:()=>{const o=opts.find(x=>x[0]!==v)[0];fn(cur===''?o:'')}},l)))}
 function seg(opts,cur,fn){return el('div',{class:'sw'},...opts.map(([v,l])=>el('button',{class:cur===v?'on':'',onclick:()=>fn(v)},l)))}
 function pick(){const c=S.find(x=>x.id===sel);if(!c||!inC(c)){const f=S.find(inC);if(f)sel=f.id}saveUI();render()}
 
@@ -1548,7 +1510,7 @@ function render(){_du=null;
   const sb=$('#sub');sb.className='subbar'+(sc[3].length>1?' on':'');
   sb.replaceChildren(...(sc[3].length>1?[seg(sc[3].map(k=>[k,SUB[k]]),tab,v=>{tab=v;render()})]:[]));
   {const needC=!['mail','drv','gcal','tut','nee','tar','wa','eva'].includes(sc[0]);const needL=needC&&!['tem','pro'].includes(tab);const fl=$('#filt');
-    fl.replaceChildren(...(needC?[el('span',{class:'flab'},'Curso'),seg([['','Todos'],['1º','1º ESO'],['2º','2º ESO']],flt.c,v=>{flt.c=v;pick()})]:[]),...(needL?[el('span',{class:'flab'},'Línea'),seg([['','A y B'],['A','A'],['B','B']],flt.l,v=>{flt.l=v;pick()})]:[]));
+    fl.replaceChildren(...(needC?[el('span',{class:'flab'},'Curso'),mseg([['1º','1º ESO'],['2º','2º ESO']],flt.c,v=>{flt.c=v;pick()})]:[]),...(needL?[el('span',{class:'flab'},'Línea'),mseg([['A','A'],['B','B']],flt.l,v=>{flt.l=v;pick()})]:[]));
     fl.style.display=needC?'':'none'}
   const app=$('#app');app.replaceChildren();
   if(tab==='ses')app.append(viewSes());else if(tab==='una')app.append(viewUna());else if(tab==='mes')app.append(viewMes());else if(tab==='tri')app.append(viewTri());else if(tab==='imp')app.append(viewImp());else if(tab==='tut')app.append(viewTut());else if(tab==='nee')app.append(viewNee());else if(tab==='tar')app.append(viewTar());else if(tab==='wa')app.append(viewWa());else if(tab==='mail')app.append(viewMail());else if(tab==='drv')app.append(viewDrv());else if(tab==='tem')app.append(viewTem());else if(tab==='pgm')app.append(viewPgm());else if(tab==='anu')app.append(viewAnu());else if(tab==='eva')app.append(viewEva());else if(tab==='gcal')app.append(viewGcal());else if(tab==='cum')app.append(viewCum());else if(tab==='hoy')app.append(viewHoy());else if(tab==='seg')app.append(viewSeg());else if(tab==='pro')app.append(viewPro());else app.append(viewRes());
@@ -2065,7 +2027,7 @@ const repLab=(m,fn,f)=>{if(!f&&!/repaso de actualidad/i.test(m.subject||''))retu
 const attBar=(ms,rp)=>{const L=[];ms.forEach(m=>(m.attachments||[]).forEach(a=>L.push([m,a])));if(!L.length)return null;
   return el('div',{style:'padding:6px 12px;border-bottom:1px solid var(--bd);display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--s1)'},el('b',{style:'font-size:12.5px'},'📎 '+L.length+' adjunto'+(L.length>1?'s':'')),
     ...L.map(([m,a])=>{const ix=(m.attachments||[]).indexOf(a);const fn0=a.filename||a.name||'adjunto',fn=repLab(m,fn0,rp);const url=m.viewUrl&&String(m.viewUrl).startsWith('https://')?m.viewUrl:'';
-      const b=el('button',{class:'btn sm',style:'max-width:260px;display:inline-flex;gap:5px;align-items:center',title:(canView(a)?'Abrir ':'Descargar ')+fn0,onclick:e=>(canView(a)?attView:mlDown)(m,a,e.currentTarget,ix)},dIc(a.mimeType||'')+' ',el('span',{class:'ell'},fn),a.size?el('span',{class:'mut',style:'font-size:11px;flex:none'},fsz(a.size)):null);
+      const b=el('button',{class:'btn sm',style:'max-width:260px;display:inline-flex;gap:5px;align-items:center',title:(canView(a)?'Abrir ':'Descargar ')+fn0,onclick:e=>(canView(a)?(()=>attView(m,a,ix,e.currentTarget)):(()=>mlDown(m,a,e.currentTarget,ix)))()},dIc(a.mimeType||'')+' ',el('span',{class:'ell'},fn),a.size?el('span',{class:'mut',style:'font-size:11px;flex:none'},fsz(a.size)):null);
       return el('span',{style:'display:inline-flex;gap:2px;align-items:center'},b,canView(a)?el('button',{class:'btn lnk sm',title:'Descargar',style:'padding:0 4px',onclick:e=>mlDown(m,a,e.currentTarget,ix)},'⬇️'):null,url?el('a',{href:url,target:'_blank',rel:'noopener',class:'btn lnk sm',title:'Abrir el correo en Gmail',style:'padding:0 4px;text-decoration:none'},'↗'):null)}))};
 const PIN=(()=>{try{return JSON.parse(localStorage.getItem('prog_mlpin')||'[]')}catch(e){return []}})();
 const pinSave=()=>{try{localStorage.setItem('prog_mlpin',JSON.stringify(PIN.slice(-200)))}catch(e){}};
@@ -2137,7 +2099,7 @@ const CAT0=[
 const CAT=(()=>{try{const x=JSON.parse(localStorage.getItem('prog_mlcat')||'null');if(Array.isArray(x)&&x.length)return x}catch(e){}return JSON.parse(JSON.stringify(CAT0))})();
 if(!CAT.some(c=>c.id==='act'))CAT.unshift(JSON.parse(JSON.stringify(CAT0[0])));
 const catSave=()=>{try{localStorage.setItem('prog_mlcat',JSON.stringify(CAT))}catch(e){}};
-const catOf=th=>{const ms=th.messages||[],m=mlTop(th),f=ms[0]||m;const t=(String(m.sender||'')+' '+String(m.subject||'')+' '+String(f.subject||'')+' '+String(m.snippet||'')).toLowerCase();
+const catOf=th=>{try{const _o=JSON.parse(localStorage.getItem('prog_mlcatov')||'{}')[th.id];if(_o){const _c=CAT.find(c=>c.id===_o);if(_c)return _c}}catch(e){}const ms=th.messages||[],m=mlTop(th),f=ms[0]||m;const t=(String(m.sender||'')+' '+String(m.subject||'')+' '+String(f.subject||'')+' '+String(m.snippet||'')).toLowerCase();
   for(const c of CAT){const ks=String(c.k||'').toLowerCase().split(',').map(x=>x.trim()).filter(Boolean);if(ks.some(k=>t.includes(k)))return c}
   return CAT.find(c=>c.id==='otr')||CAT[CAT.length-1]};
 const catPanel=()=>el('details',{class:'card pad',style:'margin-top:8px'},el('summary',{style:'cursor:pointer;font-weight:700'},'⚙ Categorías automáticas, plantillas y avisos'),
@@ -2914,6 +2876,12 @@ function actCard(){if(!ACT)return null;if(!ACT.loaded&&!ACT.busy)setTimeout(()=>
     if(has){const ab=attBar(ms,true);ab.style.borderRadius='10px';ab.style.border='1px solid var(--bd)';ab.style.marginTop='8px';c.append(ab)}
     else c.append(el('div',{class:'mut',style:'margin-top:6px'},'El último correo no trae archivo adjunto.',url?el('a',{href:url,target:'_blank',rel:'noopener',style:'margin-left:6px'},'Abrirlo en Gmail ↗'):null))}
   return c}
+const HP=()=>{try{return localStorage.getItem('prog_hper')||'hoy'}catch(e){return 'hoy'}};
+function hpBar(){const v=HP();return el('div',{class:'hpb'},el('span',{class:'flab'},'Periodo'),el('div',{class:'sw'},[['hoy','Hoy'],['sem','Semana'],['mes','Mes']].map(([k,l])=>el('button',{class:v===k?'on':'',onclick:()=>{try{localStorage.setItem('prog_hper',k)}catch(e){}render()}},l))))}
+function hpList(c,nxt){const n=HP()==='sem'?7:30,end=addD(TODAY,n),L=S.filter(s=>s.d>=TODAY&&s.d<=end&&inC(s));
+  c.append(el('h3',{},'📅 Clases · '+(n===7?'próximos 7 días':'próximos 30 días')+' ('+L.length+')'));
+  if(!L.length){c.append(el('div',{class:'mut'},'No hay clases en este periodo.'));return}
+  const ds=[...new Set(L.map(s=>s.d))];ds.forEach(d=>{c.append(el('div',{class:'mut',style:'margin:10px 0 4px;font-weight:700'},(d===TODAY?'Hoy · ':'')+longD(d).replace(/^./,x=>x.toUpperCase())),hoyList(L.filter(s=>s.d===d)))})}
 function viewHoy(){
   const box=el('div',{class:'hoy'});const L=litur(TODAY);
   box.append(el('div',{class:'hh'},el('h2',{},longD(TODAY).replace(/^./,c=>c.toUpperCase())),el('span',{class:'lit',style:'background:'+LITC[L.c][1]+(L.c==='b'?';color:#6b5a14':'')},L.n)));
@@ -2921,11 +2889,11 @@ function viewHoy(){
   const todayS=S.filter(s=>s.d===TODAY&&inC(s));
   const nxt=S.filter(s=>s.d>TODAY&&inC(s));const nd=nxt.length?nxt[0].d:null;
   const g=el('div',{class:'hg'});
-  const c1=el('div',{class:'card pad'});
-  if(todayS.length){c1.append(el('h3',{},'📅 Clases de hoy ('+todayS.length+')'),hoyList(todayS))}
+  const c1=el('div',{class:'card pad'});c1.append(hpBar());
+  if(HP()!=='hoy'){hpList(c1,nxt)}else if(todayS.length){c1.append(el('h3',{},'📅 Clases de hoy ('+todayS.length+')'),hoyList(todayS))}
   else{c1.append(el('h3',{},'📅 Hoy no hay clase'),OFFD[TODAY]?el('div',{class:'mut'},OFFD[TODAY]):null);
     if(nd)c1.append(el('div',{class:'mut',style:'margin:6px 0 4px'},'Próximo día de clase: '+longD(nd)),hoyList(nxt.filter(s=>s.d===nd)))}
-  if(todayS.length&&nd)c1.append(el('div',{class:'mut',style:'margin:10px 0 4px'},'Próximo día: '+longD(nd)),hoyList(nxt.filter(s=>s.d===nd)));
+  if(HP()==='hoy'&&todayS.length&&nd)c1.append(el('div',{class:'mut',style:'margin:10px 0 4px'},'Próximo día: '+longD(nd)),hoyList(nxt.filter(s=>s.d===nd)));
   const wk=S.filter(s=>s.d>=TODAY&&s.d<=addD(TODAY,7)&&inC(s));const pend=wk.filter(s=>!get(s.id).objetivo.trim()&&!tipoOf(get(s.id)));
   if(wk.length)c1.append(el('div',{class:'hw'},`Próximos 7 días: ${wk.length} sesiones · ${pend.length?pend.length+' sin objetivo':'todas con objetivo'}`,pend.length?el('button',{class:'btn sm',onclick:()=>goTo(pend[0].id)},'Programar la siguiente'):null));
   {const sinSeg=S.filter(s=>(s.d<TODAY||(s.d===TODAY&&s.b<=nowHM()))&&inC(s)&&!hasSg(get(s.id))&&s.d>=addD(TODAY,-14)).reverse();
