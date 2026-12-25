@@ -1125,6 +1125,41 @@ body.mlsender .mrow>div:nth-child(2)>div:first-child{font-size:12px!important;fo
 body.mlsender .mrow>div:nth-child(2)>div:last-child{font-size:13.5px!important}
 body.mlsender .mrow>div:nth-child(2)>div:last-child b{font-weight:700!important}
 #wem .wt button{white-space:nowrap}#wem .wh{gap:4px}#wem{width:340px}
+
+.dirp{margin-top:8px;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;background:var(--s1,#faf7f5)}
+.dirp>summary{cursor:pointer;font-weight:700;color:var(--ac)}
+
+/* ---- Curso / Línea: mismo selector que Primaria/Secundaria ---- */
+#filt .sw{background:linear-gradient(115deg,var(--cbl),var(--cbd))!important;border:1.5px solid #cdaa62!important;border-radius:999px!important;padding:3px!important;gap:2px!important;box-shadow:inset 0 0 12px rgba(0,0,0,.18)}
+#filt .sw button{display:inline-flex!important;align-items:center;gap:7px;background:transparent!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:7px 14px!important;font-weight:700!important;font-size:14px!important;box-shadow:none!important;transition:all .2s}
+#filt .sw button::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;flex:none;box-sizing:border-box}
+#filt .sw button.on{background:#fff!important;color:var(--cb)!important;box-shadow:0 0 0 2px #cdaa62,0 0 14px rgba(236,217,166,.55)!important}
+#filt .sw button.on::before{background:var(--cb);border-color:var(--cb);box-shadow:inset 0 0 0 2.5px #fff}
+html.dk #filt .sw button.on{background:#fff!important;color:var(--cb)!important}
+@media(max-width:700px){#filt .sw button{padding:6px 10px!important;font-size:13px!important;gap:5px}#filt .sw button::before{width:12px;height:12px}}
+
+.act2{margin-bottom:12px}
+.act2 .a2h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.act2 .a2h h3{margin:0!important}.act2 .a2b{display:flex;gap:6px}
+.act2 .a2s{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:8px 0 6px;font-size:13px}
+.act2 .a2w{font:700 10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--cb) 12%,transparent);color:var(--ac)}
+.act2 .a2w.old{background:#fff1d6;color:#8a5a00}
+.act2 .a2f{color:var(--mut)}
+.act2 .a2t{color:var(--tx);font-size:13px;margin:0 0 8px;line-height:1.35}
+.act2 .a2m{color:var(--mut);padding:8px 0}
+.act2 .a2g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.act2 .a2c{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:12px;background:var(--card)}
+.act2 .a2i{font-size:22px;flex:none}
+.act2 .a2n{flex:1;min-width:0;display:flex;flex-direction:column}
+.act2 .a2n b{font-size:14px}.act2 .a2n small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act2 .a2l{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--ac);text-decoration:none}
+@media(min-width:901px){.bar{flex-wrap:wrap}#filt{flex:1 1 100%;padding:2px 14px 6px!important;margin:0!important}#filt .sw button{padding:5px 12px!important;font-size:13px!important}}
+
+/* ---- Cuaderno: filas alternas negro / azul vivo ---- */
+.gbt tbody tr:nth-child(even) td,.gbt tbody tr:nth-child(even) td input.gc,.gbt tbody tr:nth-child(even) td select,.gbt tbody tr:nth-child(even) td[data-b]:not([data-b=r]),.gbt tbody tr:nth-child(even) td input.gc[data-b]:not([data-b=r]),.gbt tbody tr:nth-child(even) td *{color:#1d6fe0!important}
+.gbt tbody tr:nth-child(odd) td,.gbt tbody tr:nth-child(odd) td input.gc,.gbt tbody tr:nth-child(odd) td select{color:#111!important}
+html.dk .gbt tbody tr:nth-child(even) td,html.dk .gbt tbody tr:nth-child(even) td input.gc,html.dk .gbt tbody tr:nth-child(even) td select,html.dk .gbt tbody tr:nth-child(even) td *{color:#6fb0ff!important}
+html.dk .gbt tbody tr:nth-child(odd) td,html.dk .gbt tbody tr:nth-child(odd) td input.gc,html.dk .gbt tbody tr:nth-child(odd) td select{color:#f2f2f2!important}
 </style></head><body>
 <header class="top">
   <div class="brand"><div class="logo"><img alt="Escudo del colegio Aderiz" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALwAAAEBCAYAAADCas+0AAAACXBIWXMAAAsSAAALEgHS3X78AAASqUlEQVR4nO2d7XEVuRKGtVv7ey43gjURYCKwHcGaCMARgCPwEgEmApsI8EZgOwIOEXCIYE8pgXtLpmXLc+ZLM91Sa/Q+Va4FFmbOxzM9PVKrZcBzrLXvrLVXkh+LO36ic7yTPAcoHJL9f/QjIiSJmPIckB7s05JdRMiWiCnPAemJ31S8isyQEH3iXTdNc7b0FdLF0ydeinOcNU1zvfQcpVO98COyexYJOSJiynNUL33Vwk+U3TNLyIkipjxH1dJXK3yk7J4oISNFTHmOaqWvUviZsnsmCTlTxJTnqFL66oRfKLtnUMiFIqY8R3XSVyU8k+yeTiGZREx5jqqkr0Z4Ztk9z4RkFjHlOaqRvgrhhWT3PAgpJGLKc1Qh/eqFt9YeG2NuhU+zNcYcrOAcJ03T3AmfIyu/r/nNOegLlIxcGycK/bfkc1yvXXZTg/Dml/RnQtJvKCpuBYVMcQ6W0oYSqG2UhjMH9iLuguO/oPTpsKBzVCO7qXQcnkP6PRGD43MJmeIcVcluKp5pXSJ9r4jB8ZcKmeIc1cluKq+lmSP9qIjB8ecKmeIcVcpuUC0ZJf1kEYPjxwqZ4hzVym5qF95Mlz5axOD4U4VMcY6qZTcQ/hcj0s8WMTj+mJApzlG97AbCP9Ej/WIRPQNCpjgHZAf7tBZAfyOB2HDHo+OmPIdoO5DSQIRvQYIcckXdjuO/CGp7pM+xQWQHo3BH3TYUhcXPIXl8AAAAAAAAAAAAAAAAAACANtlmWmliJKz5OO74a39GrNR3M5bfe/48XAe6pfWhoCKoe8VWTHhrrZP5BYn8n0DuLrFzEV4M7iL4Sb/2q/c3ElP/IB3Uk+iCAufJYuGDSO1EfkUH5lpgrIVt8PMz+DUuCIWQkx+MMW9bGUK88NbaA5L7iMRem9xzuAtSqg2lTZI9ZEAH5KaL5qeUXbSZJjylJ29JdAg+nQ3dCXAhCEL5+dsJK9f6haer5V3HbQEs5y68EGro+CWBtdZF8vcRz4X7wge3Bez8lhb/XHCPu0E/lG0ck+ixgfhJ+IjbAkhLeCHsgouhiqHV1jPj8cJs4+Q3OuCVsuFCMI0NXQT39LeLHk6l6O1H+fygCOdClgfhU7STBnnwdwcTXBTPJuJSPT+0JhoP6OfP4NcpnhNP/khwEpCPUKTOO7i1tv1H/q7RRzij/WokAqvLGiA8aDNl2Pm01E+tiv7wAHggPKgKCA+qAsKDqoDwoCogPKgKLcOS4QSJaS3GmEPXSinMJINkwt+Z/cUTu1zFUVRO4S+IcPr6qOPPwIrgFn5LM3XfveQai5zoNfnX1Tu1HlwY/udVsGwRFAin8HdN05ysSYLWhfEIrZNE3/UCwUPrPP4q8UUDCB8NVf0VW0tSOxA+HsheMBA+nvelvWDwBMqDI6BRG61dG+5WNJzabntywfW5Q/g4NK/3/dw0zY3ZX13UNc/Q/vOUhAtM/Cos/2edSxOttWx3VQgfx1vFr82NHD0IT9L4+YVJS/hak3Ftpsw7dA7h5pxg7ALCTyRYYKyVd9ba87mLt/vmHIjV9M3BQ+t0NEd3D0aQRoDw0ymhXw8mxEaA8BOglm4ljH6cYkPiYSD8NEqKnEhrBoDwIwiWEkh1BivhWSMbEH4cqXTmprUVDxfHNMQIOoDw40ilM1/oRwKkNT1A+AEoUkrIs6WejjcCxzZIa/qB8MNIRUo/I7oVSmsOkdZ0A+GHkYqUYSrzWegcSGs6gPA9CFZGblq1JVJpDcqYO4Dw/UgJ8+xBlWpfJKQ/oPofEADh+xHN31v8I3QuPLy2gPAdCFZG3vW0LZFKa5DHt4Dw3SRJZzxIa9IB4btJmc54pCahkNYEQPgWgpWR10OLM2h5nkR9DbYhDYDw+0hFxCkPphJpzQu6iKvHQPjnSFZG+gXWI0iN1mBhCAHhn5Mjd39EMK1BhCcg/HOk0pmY8gGkNYJAeCLY05+bbWSbCqnamurTGgPhn5E1nfHQxSHRU9+18ah+vSuEf0JDOuPBzKsQEP6plECqMnJOtJaahKo+rYHwv0hR9z4ZwbSm+jYeEP4XUrf66wX/FutdBaheeBquk6iMvJnb55FYcrEMUXVtTfXCC+a1i2ZNBde7Vt3GA8LLNVniGGlBWsNM1cLT9pMiTZYWpjOPx2E4RhfVpjW1R3iV6YwHbTz4qVZ4BZWRU0EbD0ZqjvAahyK7QBsPRmoWPum61blgvSsvVQov2GQptjJyKmjjwUStEV5qnadUvo1iMiZqFV4qsomIibSGj+qEF2yyNLcycipo48FAjRFeU937ZNDGg4cahZf6gqXybOlzVLXetSrhBZsscZUSjIE2HgupLcKrLiUYA208llON8MKlBFK1610grVlATRFecvvJlGC96wJqEl5y+8lk0O5/WO86kyqET7D9ZGpE0poacvlaIryKJkuMIK2ZSS3Cq2rDsRS08ZjP6oVPuP1kalBQNoMaInwRde8zQNPVGdQg/Nry9wcE17uernm966qFz7D9ZGrQxiOStUf4taYzHrTxiGTtwq8ynfGgjUc8qxU+1/aTGUBaE8GaI3zO7SdTgqarEaxS+IKaLC1GcL3r4RrXu641wq86d+8AbTwmslbhi1y3ugDMuk5kdcIr2n4yGWjjMZ01Rvja0hkP0poJrFH42tKZB2iZIda7jrAq4RVuP5kaqbRmNdKvLcKvqu59BmjjMcIfGl8UReq+WdLtQLQtpee7CG6OwFq7E5hhdp/rWdf/oDmPobvqRtPMtErhjTGfhkZarLXhb8M1pRq3n0zNjUB3NdfG4yr4fA8iPuuT1neUFa3CxyAxBBmirZRgjC9C7QRX0YOy9k3NxpAa3xZDsI3HKoDww5SWzniKukhTAuGH2RW6iv+7gtegkjXk8JJ8cD/W2hvK5dVGfBrZeksjKtVuLT8GhJ/GKf1caZIfkscD4eMJ5Xfj819SttujFOsdrdeF5JFA+GU48d5Za7c0HHgpFfWttccUzavaooYbPLTy4CLthTHmXzdBw1VS66K5tdZdUD+MMbeQfTkQnh8n5Tdr7S1F5WhI9L+NMU70K6QufEB4OZzsTvofLkpPOYtbvEJT+P/SHWP1/dpTA+HlOaAH3F7xA9F/IG2RBcKnY098Sl0gekIwSpMeL75PWZC2JATC5wMPohlASgOqAsKDqoDwoCogPKgKrQ+t5z2jF+9r2Eu0QG4G+vao6tamUvi+lnbW2k/pXw2YwC7TBs3RFJPSCG4/CZZTzF23pBxear+mG+o7U8PC5zuhlhkvSulOVtLEk9QHeu4bO9FdxJ3niIq/Sp8F3ZDg//iUgyo4JVqb/FXC4vEihE+1/ST9+pJ+/D5RR4UtoXPS3dMSxL27lhOfFqxwvx+3v+u59i4PpaQ0WbafdK3rmqZxX+JLY8xruhA0pj431Arvv03TvGma5nKk+atEJJbaZoiVUoTP3vPdjRwF8p9Q3p8zmm1o+NZLHrO7oFRzWPVNV9ULr3H7SZcWNE3jIupLiqyphuR2dJd53TTNa4rk0e+Bhn0l7lSn2vv4lBDh1W4/6WSjyHpCKY9U1N/QhfWS7jIckzlV7gulWviStp+klMdH/Y9MEdS9xhOK5twbIkvtaKI6rdEe4Yvbr4mi/t+U65/NFP+aovkbqRlMwW3rTzVvW69d+KL3a6KoHCO+F/0s0RY71W1br1b4NW0/OUH81KJ7pO50anf+0xzhV7f9ZIf4uUT3r0cqrTnUmtZonmld7faTtMWkln2jvggV5Z36GWtNqIzw2H4yKVIXnsq0hlN4zgmH2refTIbgtvWHGret5xSe881Vvf1kBrRvW882ePF75nqQPaiUANtPpqWaWdffUw/RTUBqpq607SeTIZjWHGhKa9wkHutDK9ObEyklwM52o6hMa7gvGO5RmkUPrtRkVKLaDunMCDRUKvEZLQ1grD544bnqNZbm3khn8iKV1iyRnut57iF1547ws19cSZWRK0YqMCwJZFzCP9y9vPBckzGvFvxbDEVmhgKDtrRmiVMhD4574X8yHXTJ1Zhl3SrYQ2S964K0hiuHf3DcC881NDnriVqwyVLyysgVoG29K9ek07MIz3YbmzmMJLXdS/ZCsdKgBScq1rsyD0k+Cc+8qmbOi5SqncHD6jy0tPFgE947Ho7ScF3VRzF/WbDJEioj56MlrWF9YDUt4XPl8autey8VRW08WPN30xL+O9PBDyPflFT+jnRmGVkLysghrpTm3v8iFJ4zj5/6pqSaLKGUYDm523hwrmd+zF4kUhoTkcejlEApCtp4cLrxGMwfhaeIyJW3jUZ44VICzK7ykLONB1v+Ht7t27U0XGnNiwljqGLpjMAxayVLGw/mkbtnTreFvzd8jI2+SKUzKCVgImMbD86Ru2dOt4XnvKJ7b1vBThvcbEvZXKsgcqQ1nG70R3jKdbiu6APaXqWL1TVZWjFJ23gwpzN7k49d9fCcEbLv1oQ2HIWQoY0HZ9XsnstdwnNKszezJlgZuUFlpBhJ1rsKjNztubwnPPO0ctcbQN17eaSadeUcudt1BcC+JX6cb/Ci9Xvk74WRsI1H25UldL7ePuE5o+Xjw2uq7SeBCKJpDTnC6Uanw53CC1TL+SsX6UyhJGjjwRnde4enh7oWcN7CjukKRjpTNlJpzSfmYrHe1zkkPHe13Fdt20+CaKTSmg/Mx+t1t1d4yok5x+Sl9u9EZWQiBNt4cDL4PDfWiEl7bowmS+nR/nkPOjsoPD2oaB79gOzp0RwER0vDp7Ta0/wGsW41MYJtPDgY9WGK8JdK8zY0WcqH1jvr6CZqo8ILzrItBelMPjTe9SeN1v025UhU8PWD5WXx8RKzq/mw1v4QmjWfyyQfJrXLpgNpWieKJkv50XSHvZ7qQ0x/+I/zXw87KCXIj6YBg8luThZeWZRHV4LMCK53jWVydDczdgA5VzBigyZLesh9p92Rk5OJEp5Ey30rQymBHnLn8Z9jg9+cPZ4uM048YPtJRWROa7ZTxt3bRAtPV1TUbYQRpDP6yJXWnM9xYdYuflSwlaP/C9IZfeS4497NLRpcsm3lWeIHWFRGKoTSmtTfy9ncfzhbeHqjKR9gMRSpl5R33o9LJh0nlRYMYa39JtRnps1rFIvphPrJ/JvgxbkZ9tdLDsCxE3eK1AaVkYpJWGA4O5XxLBaeRJQuO0Durh/poepzjqC3OKXxWGtvmVeetznDRgc6sda6fbquBF+cG5U54TgQR0rjeSOc2lxZa/8WPD6YAX0nkrLvyC0W2ISnPI7thfVwYa2V/HBBBPRdcDZQ6uIN52QjW0rjsda6HiOfuI/b4o77gwDToVGZr8IprKG8Pbp8YAh24c3TlS+1/6pnS9Jj9CYh1B/0a4LVTq7sd/GoTBvOHD7kPEFRkfvAb+mBCSSAPuvbBLJvpOq1RCK8ebrtfUu07vF6bjERGIe+y08J7tqGHlJfSn2XUhE+fIhNIaH7Ir4N7CkFZkKf6beEsp9IBi6xCO+hnO9WsLdkm0uqt0C0XwBF9QuBRqd9eNlFU2Fx4U2aiYk2W5qowhaWM6CofpW4DUeSicUkwps80hsqSThHS49pUP+hT4J9/PtINoueTHiTT3pDtT6XSHO6ofTlQ4JJpC6SlowkFd7kld4vQIf4RCD6+4TPWCHJ66OSC2/ySm8gvgrRTa5iwCzCm6cHI6ltcKbga7gXraApCcrRL5j3Q41lRzPkWQYUsglv8gxZ9uE+/C9rLT+mO6rbHjL3PEWSocchsgpvnqLO10TLBMfwUf+f0heM0x30beZoHrKhyJ71bppdePOUU15lGA4b4lF+WoCgOt+nz9BJ/pciyT1qqltVCO+h/TpTzezF4r60e5JfxYQWRXH3c6QgXenDDQ7katy1hyrhza8v8ZSivaYI1cWGfn7SxbCVul1T2ndAUv9J6Z+GFHCIHY3EqEoN1Qlv9OX1sWyDBc33rX+76yibPuiYwj8a+H8lsCHZ1a1VUCm8R3mKA7pRlcK0US28yVfIBOIpomBPrB6eC/oAX89pjQyScUmd4dRXp6qP8CGI9uoorgxbfYQPCaK9pg3WauVjKVE9pKgIH5Kxdrt2il5jUKzwHkpzLhRPvKyFOyq0K3oVWfHCe2jC6hPye3a2FNFX0dB2NcJ7qDLwfaGTVprY0C55q6ogXZ3wHqQ6s1lF6tLHaoX3KFn0oJ1qFsOsXngPlc+eIt15xoaWO1azHWg1wodQ1H9PF0BtD7l+173PNbYvqVL4EFpm6Je/rTXyb4JljFV3W65e+BCK/H7V0HHBOf+OBPertdCIioDwA1D0d+K/Ur7owi9G+U6Co2d+DxA+EhruPAxWHqVcpOEXl/iVVhv0z4wDwjMRLMMzHWP/RxPP0l4h5WUWWz5YFcaY/wOYdikQqnxO4gAAAABJRU5ErkJggg=="></div><div><h1>Adériz</h1><small>Música · 1º y 2º ESO · curso 2026-27 · septiembre–junio</small></div></div>
@@ -4391,5 +4426,102 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(t==='pomodoro')k='pomodoro';else if(t==='temporizador')k='temporizador';else if(t==='calculadora')k='calculadora';
   else if(t.includes('whatsapp'))k='whatsapp';else if(t.startsWith('clases de hoy'))k='clases';else if(t.startsWith('correo'))k='correo';
   if(k)closeAll(k)},true);
+})();
+
+/* ---- Correo: destinatarios rápidos (profesorado y tutoras personales) ---- */
+;(function(){
+let DIR={t:[],m:{}};try{const j=JSON.parse(localStorage.getItem('prog_dir')||'null');if(j&&Array.isArray(j.t))DIR=j}catch(e){}
+DIR.m=DIR.m||{};
+const saveDir=()=>{try{localStorage.setItem('prog_dir',JSON.stringify(DIR))}catch(e){}try{if(db)db.collection('ajustes').doc('directorio').set({json:JSON.stringify(DIR)})}catch(e){}};
+try{db.collection('ajustes').onSnapshot(snap=>{(snap.docs||snap).forEach(d=>{if(d.id!=='directorio')return;const x=d.data?d.data():d;try{const j=JSON.parse(x.json);if(j&&Array.isArray(j.t)){DIR=j;DIR.m=DIR.m||{};try{localStorage.setItem('prog_dir',x.json)}catch(e){}}}catch(e){}})})}catch(e){}
+const ROLES=[['eso','ESO'],['pri','Primaria'],['enc','Encargada de curso'],['tut','Tutora personal']];
+const U={sel:{},g:GR[0],to:'to',edit:false,msg:''};
+const tById=id=>DIR.t.find(x=>x.id===id);
+function addTo(list,label){const c=ML.cp;if(!c)return;const k=U.to;const have=mails(c[k]);let n=0,sin=0;
+  list.forEach(t=>{if(!t.e||!okMail(t.e)){sin++;return}if(!have.some(h=>h.toLowerCase()===t.e.toLowerCase())){have.push(t.e);n++}});
+  c[k]=have.join(', ');U.msg=(n?'Añadidas '+n+' direcciones ('+label+')':'Ya estaban todas ('+label+')')+(sin?' · '+sin+' sin correo':'');render()}
+const mlC0=mlCompose;
+mlCompose=function(){const card=mlC0.apply(this,arguments);try{
+  const ta=card.querySelector('textarea');if(!ta)return card;
+  const det=document.createElement('details');det.className='dirp';det.open=!!U.open;det.addEventListener('toggle',()=>{U.open=det.open});
+  const sm=document.createElement('summary');sm.textContent='👥 Destinatarios rápidos (profesorado y tutoras)';det.append(sm);
+  const box=el('div',{style:'padding:6px 0'});det.append(box);
+  const chip=(lbl,fn,cnt)=>el('button',{class:'btn sm',onclick:fn},lbl+(cnt!=null?' ('+cnt+')':''));
+  // dónde añadir
+  box.append(el('div',{class:'row2',style:'gap:6px;margin-bottom:6px'},el('span',{class:'mut'},'Añadir en:'),
+    el('select',{onchange:e=>{U.to=e.target.value}},el('option',{value:'to',selected:U.to==='to'},'Para'),el('option',{value:'cc',selected:U.to==='cc'},'Cc'))));
+  const by=r=>DIR.t.filter(t=>t.r&&t.r[r]);
+  box.append(el('div',{class:'row2',style:'gap:6px;flex-wrap:wrap'},
+    chip('Todo el profesorado',()=>addTo(DIR.t,'todo el profesorado'),DIR.t.length),
+    chip('Profesoras de ESO',()=>addTo(by('eso'),'ESO'),by('eso').length),
+    chip('Profesoras de Primaria',()=>addTo(by('pri'),'Primaria'),by('pri').length),
+    chip('Encargadas de curso',()=>addTo(by('enc'),'encargadas de curso'),by('enc').length),
+    chip('Tutoras personales',()=>addTo(by('tut'),'tutoras personales'),by('tut').length)));
+  if(!DIR.t.length)box.append(el('div',{class:'mut',style:'margin:6px 0'},'Aún no hay profesorado. Pulsa «Gestionar profesorado» para añadirlo.'));
+  // alumnas
+  box.append(el('div',{style:'font-weight:700;margin:10px 0 4px'},'Escribir a la tutora personal de…'));
+  box.append(el('div',{class:'row2',style:'gap:6px;margin-bottom:4px'},...GR.map(g=>el('button',{class:'btn sm'+(U.g===g?' pri':''),onclick:()=>{U.g=g;render()}},g))));
+  const lst=el('div',{style:'max-height:220px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:4px 8px'});
+  (AL[U.g]||[]).forEach(a=>{const tt=tById(DIR.m[a.id]);
+    lst.append(el('div',{class:'row2',style:'gap:8px;padding:3px 0;flex-wrap:nowrap'},
+      el('input',{type:'checkbox',checked:!!U.sel[a.id],onchange:e=>{if(e.target.checked)U.sel[a.id]=1;else delete U.sel[a.id];render()}}),
+      el('span',{style:'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'},a.n),
+      el('select',{style:'max-width:150px',title:'Tutora personal de '+a.n,onchange:e=>{if(e.target.value)DIR.m[a.id]=e.target.value;else delete DIR.m[a.id];saveDir();render()}},el('option',{value:''},'— sin asignar —'),...DIR.t.filter(t=>t.r&&t.r.tut||t.id===DIR.m[a.id]).map(t=>el('option',{value:t.id,selected:t.id===DIR.m[a.id]},t.n)))))});
+  if(!(AL[U.g]||[]).length)lst.append(el('div',{class:'mut'},'No hay alumnas en este grupo.'));
+  box.append(lst);
+  const ids=Object.keys(U.sel);
+  box.append(el('div',{class:'row2',style:'gap:6px;margin-top:6px'},
+    el('button',{class:'btn pri sm',onclick:()=>{const ts=[];const miss=[];ids.forEach(id=>{const t=tById(DIR.m[id]);if(t){if(!ts.includes(t))ts.push(t)}else miss.push(id)});
+      if(miss.length)toast(miss.length+' alumna(s) sin tutora asignada');if(ts.length)addTo(ts,'tutoras de '+ids.length+' alumna(s)')}},ids.length?'Añadir las tutoras de las '+ids.length+' seleccionadas':'Marca una o varias alumnas'),
+    ids.length?el('button',{class:'btn sm',onclick:()=>{U.sel={};render()}},'Quitar marcas'):null));
+  if(U.msg){box.append(el('div',{class:'mut',style:'margin-top:4px'},U.msg));U.msg=''}
+  // gestionar
+  box.append(el('button',{class:'btn sm',style:'margin-top:10px',onclick:()=>{U.edit=!U.edit;render()}},U.edit?'✓ Cerrar gestión':'✏️ Gestionar profesorado'));
+  if(U.edit){const ed=el('div',{style:'margin-top:8px'});
+    DIR.t.forEach(t=>{ed.append(el('div',{style:'border-top:1px solid var(--bd);padding:6px 0'},
+      el('div',{class:'row2',style:'gap:6px;flex-wrap:nowrap'},el('input',{type:'text',value:t.n,placeholder:'Nombre',style:'flex:1;min-width:0',oninput:e=>{t.n=e.target.value},onchange:()=>{saveDir()}}),el('input',{type:'email',value:t.e||'',placeholder:'correo@colegioaderiz.com',style:'flex:1.3;min-width:0',oninput:e=>{t.e=e.target.value.trim()},onchange:()=>{saveDir()}}),el('button',{class:'btn sm',title:'Eliminar',onclick:()=>{DIR.t=DIR.t.filter(x=>x!==t);Object.keys(DIR.m).forEach(k=>{if(DIR.m[k]===t.id)delete DIR.m[k]});saveDir();render()}},'🗑')),
+      el('div',{class:'row2',style:'gap:10px;margin-top:4px;font-size:12.5px'},...ROLES.map(([k,l])=>el('label',{style:'display:flex;gap:4px;align-items:center;cursor:pointer'},el('input',{type:'checkbox',checked:!!(t.r&&t.r[k]),onchange:e=>{t.r=t.r||{};t.r[k]=e.target.checked;saveDir();render()}}),l)))))});
+    const nn=el('input',{type:'text',placeholder:'Nombre',style:'flex:1;min-width:0'}),ne=el('input',{type:'email',placeholder:'correo',style:'flex:1.3;min-width:0'});
+    ed.append(el('div',{class:'row2',style:'gap:6px;margin-top:6px;flex-wrap:nowrap'},nn,ne,el('button',{class:'btn pri sm',onclick:()=>{if(!nn.value.trim()){toast('Pon un nombre');return}DIR.t.push({id:'p'+Date.now().toString(36),n:nn.value.trim(),e:ne.value.trim(),r:{}});saveDir();render()}},'Añadir')));
+    ed.append(el('div',{class:'mut',style:'margin-top:6px;font-size:12px'},'Estos datos se guardan en tu cuenta (no en el código de la web). La tutora personal de cada alumna se elige en la lista de arriba.'));
+    box.append(ed)}
+  ta.before(det);
+}catch(e){}return card};
+})();
+
+/* ---- Repaso de actualidad: tarjeta nueva ---- */
+;(function(){
+const old=window.actCard;if(typeof old!=='function')return;
+const dAgo=iso=>Math.round((new Date(TODAY+'T12:00:00Z')-new Date(String(iso).slice(0,10)+'T12:00:00Z'))/864e5);
+window.actCard=function(){
+  if(!ACT.loaded&&!ACT.busy)setTimeout(()=>actLoad(false),0);
+  const ms=(ACT.th&&ACT.th.messages)||[];const m=ms[ms.length-1];
+  const c=el('div',{class:'card pad act2'});
+  const hd=el('div',{class:'a2h'},el('h3',{},'📰 Repaso de actualidad'),el('span',{class:'a2b'},
+    el('button',{class:'btn sm',title:'Buscar el último repaso',onclick:()=>actLoad(true)},'↻'),
+    el('button',{class:'btn sm',onclick:()=>{ML.q='subject:"repaso de actualidad"';ML.box=ML.q;ML.cat='all';ML.th=null;ML.tid='';ML.loaded=false;tab='mail';render()}},'Ver todos')));
+  c.append(hd);
+  if(ACT.busy&&!m){c.append(el('div',{class:'a2m'},'Buscando el último repaso…'));return c}
+  if(ACT.err){const row=el('div',{class:'a2m'},'No se puede leer Gmail ahora. ');row.append(el('button',{class:'btn sm',onclick:()=>actLoad(true)},'Reintentar'));
+    if(window.__gmcp&&document.getElementById('gconn'))row.append(el('button',{class:'btn sm pri',style:'margin-left:6px',onclick:()=>document.getElementById('gconn').click()},'Conectar Google'));
+    c.append(row);return c}
+  if(!m){c.append(el('div',{class:'a2m'},'Todavía no hay ningún correo «REPASO DE ACTUALIDAD».'));return c}
+  const n=dAgo(m.date);const when=n<=0?'hoy':n===1?'ayer':'hace '+n+' días';
+  const who=String((m.addressDisplayNames&&m.addressDisplayNames[0]&&m.addressDisplayNames[0].displayName)||m.sender||'').replace(/<.*>/,'').trim();
+  c.append(el('div',{class:'a2s'},el('b',{},fdt(m.date)),el('span',{class:'a2w'+(n>4?' old':'')},when),who?el('span',{class:'a2f'},'· '+who):null));
+  let tx=String(m.plaintextBody||'').split(/\*?AVISO LEGAL/i)[0].replace(/[*_]/g,'').replace(/\s+/g,' ').trim();
+  if(tx.length>3)c.append(el('div',{class:'a2t'},tx.length>220?tx.slice(0,217)+'…':tx));
+  const L=[];ms.forEach(x=>(x.attachments||[]).forEach((a,i)=>L.push([x,a,i])));
+  if(L.length){const g=el('div',{class:'a2g'});
+    L.forEach(([x,a,i])=>{const fn0=a.filename||a.name||'adjunto';const lab=repLab(x,fn0,true);
+      const t=el('div',{class:'a2c'},el('div',{class:'a2i'},dIc(a.mimeType||'')),
+        el('div',{class:'a2n'},el('b',{},lab),el('small',{title:fn0},fn0.replace(/\.pdf$/i,'').replace(/\s+/g,' ').slice(0,34)+(a.size?' · '+fsz(a.size):''))),
+        el('button',{class:'btn pri sm',onclick:e=>(canView(a)?attView(x,a,i,e.currentTarget):mlDown(x,a,e.currentTarget,i))},canView(a)?'Abrir':'Descargar'),
+        canView(a)?el('button',{class:'btn sm',title:'Descargar',onclick:e=>mlDown(x,a,e.currentTarget,i)},'⬇'):null);
+      g.append(t)});c.append(g)}
+  else c.append(el('div',{class:'a2m'},'El último correo no trae archivos adjuntos.'));
+  const url=m.viewUrl&&String(m.viewUrl).startsWith('https://')?m.viewUrl:'';
+  if(url)c.append(el('a',{href:url,target:'_blank',rel:'noopener',class:'a2l'},'Abrir el correo en Gmail ↗'));
+  return c};
 })();
 </script></body></html>
