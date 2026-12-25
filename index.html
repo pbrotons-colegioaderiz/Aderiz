@@ -4760,7 +4760,7 @@ window.actCard=function(){
   if(L.length){const g=el('div',{class:'a2g'});
     L.forEach(([x,a,i])=>{const fn0=a.filename||a.name||'adjunto';const lab=repLab(x,fn0,true);
       const t=el('div',{class:'a2c'},el('div',{class:'a2i'},dIc(a.mimeType||'')),
-        el('div',{class:'a2n'},el('b',{},lab),el('small',{title:fn0},fn0.replace(/\.pdf$/i,'').replace(/\s+/g,' ').slice(0,34)+(a.size?' · '+fsz(a.size):''))),
+        el('div',{class:'a2n'},el('b',{},lab)),
         el('button',{class:'btn pri sm',onclick:e=>(canView(a)?attView(x,a,i,e.currentTarget):mlDown(x,a,e.currentTarget,i))},canView(a)?'Abrir':'Descargar'),
         canView(a)?el('button',{class:'btn sm',title:'Descargar',onclick:e=>mlDown(x,a,e.currentTarget,i)},'⬇'):null);
       g.append(t)});c.append(g)}
