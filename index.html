@@ -1334,14 +1334,14 @@ body.sidenav #angel{left:calc(var(--nw,62px) + 8px)}
 #angel .ag-scene{position:relative;width:100%;height:100%;perspective:260px}
 #angel .ag-fl{position:absolute;left:10px;top:4px;width:44px;height:54px;transform-style:preserve-3d;will-change:transform}
 #angel .ag-b{position:absolute;left:0;top:0;transform:translateZ(4px)}
-#angel .ag-w{position:absolute;top:8px;width:30px;height:30px;z-index:0;transform:translateZ(-4px);transform-style:preserve-3d;will-change:transform}
-#angel .ag-w.l{left:-17px;transform-origin:93% 90%;--s:1}
-#angel .ag-w.r{right:-17px;transform-origin:7% 90%;--s:-1}
+#angel .ag-w{position:absolute;top:2px;width:38px;height:38px;z-index:0;transform:translateZ(-4px);transform-style:preserve-3d;will-change:transform}
+#angel .ag-w.l{left:-22px;transform-origin:93% 90%;--s:1}
+#angel .ag-w.r{right:-22px;transform-origin:7% 90%;--s:-1}
 #angel .ag-w.r svg{transform:scaleX(-1)}
 #angel .ag-halo{transform-origin:22px 4px}
 #angel .ag-sh{position:absolute;left:8px;bottom:-9px;width:28px;height:5px;border-radius:50%;background:rgba(60,20,30,.25);filter:blur(2px);will-change:transform}
 @media(prefers-reduced-motion:no-preference){#angel .ag-fl{animation:agbob 3.2s ease-in-out infinite,agsway 6s ease-in-out infinite!important}#angel .ag-w{animation:agflap .75s ease-in-out infinite alternate!important}#angel .ag-halo{animation:aghalo 2.4s ease-in-out infinite!important}#angel .ag-sh{animation:agsh 3.2s ease-in-out infinite!important}#angel:hover .ag-w,#angel:active .ag-w{animation-duration:.35s!important}}
-@keyframes agflap{from{transform:translateZ(-4px) rotateY(calc(var(--s) * 4deg)) rotateZ(calc(var(--s) * 10deg))}to{transform:translateZ(-4px) rotateY(calc(var(--s) * -30deg)) rotateZ(calc(var(--s) * -10deg))}}
+@keyframes agflap{from{transform:translateZ(-4px) rotateY(calc(var(--s) * 4deg)) rotateZ(calc(var(--s) * 34deg))}to{transform:translateZ(-4px) rotateY(calc(var(--s) * -26deg)) rotateZ(calc(var(--s) * 12deg))}}
 @keyframes agbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes agsway{0%,100%{rotate:y -12deg}50%{rotate:y 12deg}}
 @keyframes aghalo{0%,100%{opacity:.85}50%{opacity:1}}
@@ -4994,8 +4994,8 @@ if(document.getElementById('angel'))return;
 const AR={miguel:{n:'San Miguel',c:'#c0392b',c2:'#8f2418',h:'#5b3a29',h2:'#3f281c',lema:'¿Quién como Dios?'},gabriel:{n:'San Gabriel',c:'#2f6fbf',c2:'#1f4f8f',h:'#e0b04a',h2:'#c9923b',lema:'Fortaleza de Dios'},rafael:{n:'San Rafael',c:'#2e8b57',c2:'#1f6a40',h:'#a8683a',h2:'#865228',lema:'Dios sana'}};
 const gk=()=>{try{const v=localStorage.getItem('prog_angel');return (AR[v]||v==='todos')?v:'gabriel'}catch(e){return 'gabriel'}};
 window.ANGELES=AR;window.angelKey=gk;
-const feather=`<path d="M28 27C22 12 16 5 6 2c-1 0-1.500 1-1 2C3 5.500 2.500 7 3.500 8 1.500 10.500 2 13 4 13.500 3 16 4 18.500 6.500 18.500c0 3 2.500 5 5.500 4.500 1.500 2.500 6 3.500 10 2.500 2 1 4.500 2 6 1.500z" fill="url(#agw)" stroke="#d9bd78" stroke-width="1" stroke-linejoin="round"/><path d="M27 26C20 17 14 9 5.500 4M26 26C19 20 12 16 4.500 13M25 26c-6-2-11-4-17-7.500M24 26c-5 0-9-.5-13-3" fill="none" stroke="#e8d6a3" stroke-width=".9" stroke-linecap="round"/>`;
-const wing=`<svg viewBox="0 0 30 30" width="30" height="30" style="overflow:visible">${feather}</svg>`;
+const feather=`<path d="M30 17C30 8 22 2 13 3 6 4 2 9 3 15 1 20 1 27 5.500 29.500 9 31 12.500 28.500 12.500 24c.5 3 3.500 3.500 5.500 1 1 .8 3.500.8 4.500-1.500 3-.5 5-2 7.500-6.500z" fill="url(#agw)" stroke="#d9bd78" stroke-width="1" stroke-linejoin="round"/><path d="M28 17C22 18.500 16 21 12 23.500M28 17c-4 1.500-8 3.500-10.500 7M27 14C20 10.500 12 11 6 15.500" fill="none" stroke="#e8d6a3" stroke-width=".9" stroke-linecap="round"/>`;
+const wing=`<svg viewBox="0 0 32 32" width="38" height="38" style="overflow:visible">${feather}</svg>`;
 function one(k,i){const a=AR[k];
 return `<div class="ag-scene" style="--d:-${(i||0)*1.1}s"><div class="ag-fl"><div class="ag-w l">${wing}</div><div class="ag-w r">${wing}</div><svg class="ag-b" viewBox="0 0 44 54" width="44" height="54" style="overflow:visible"><defs><linearGradient id="agw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1e5c8"/></linearGradient><radialGradient id="agh" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffeedd"/><stop offset="1" stop-color="#f3c4a0"/></radialGradient><linearGradient id="agr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dde2"/><stop offset=".4" stop-color="#fff"/><stop offset="1" stop-color="#e2d8de"/></linearGradient><radialGradient id="agg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#e8b93a"/></radialGradient></defs>
 <ellipse class="ag-halo" cx="22" cy="4" rx="8" ry="2.400" fill="none" stroke="url(#agg)" stroke-width="2.200"/>
