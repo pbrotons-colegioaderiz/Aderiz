@@ -4758,7 +4758,7 @@ window.actCard=function(){
   if(tx.length>3)c.append(el('div',{class:'a2t'},tx.length>220?tx.slice(0,217)+'…':tx));
   const L=[];ms.forEach(x=>(x.attachments||[]).forEach((a,i)=>L.push([x,a,i])));
   if(L.length){const g=el('div',{class:'a2g'});
-    L.forEach(([x,a,i])=>{const fn0=a.filename||a.name||'adjunto';const lab=repLab(x,fn0,true);
+    L.forEach(([x,a,i])=>{const fn0=a.filename||a.name||'adjunto';const lab=repLab(x,fn0,true).replace(/^Castellano$/,'Español');
       const t=el('div',{class:'a2c'},el('div',{class:'a2i'},dIc(a.mimeType||'')),
         el('div',{class:'a2n'},el('b',{},lab)),
         el('button',{class:'btn pri sm',onclick:e=>(canView(a)?attView(x,a,i,e.currentTarget):mlDown(x,a,e.currentTarget,i))},canView(a)?'Abrir':'Descargar'),
